@@ -3,1056 +3,688 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>捷運客服案件智慧整理系統</title>
+<title>捷運客服案件智慧整理與公文工作站</title>
 <style>
-  /* 全域色彩變數設定：專業海洋藍灰配色 (Slate Ocean) */
   :root {
-    --bg-main: #eef2f6;
-    --text-main: #1e293b;
-    --text-sub: #475569;
-    --card-form: #ffffff;
-    --card-preview: #f8fafc;
-    --border-soft: #cbd5e1;
-    --accent-primary: #0f4c81;
-    --accent-secondary: #2b6cb0;
-    --accent-teal: #0d9488;
-    --accent-amber: #d97706;
-    --accent-danger: #dc2626;
+    --bg-main: #eef2f6; --text-main: #1e293b; --text-sub: #475569;
+    --card-form: #ffffff; --card-preview: #f8fafc; --border-soft: #cbd5e1;
+    --accent-primary: #0f4c81; --accent-secondary: #2b6cb0;
+    --accent-teal: #0d9488; --accent-amber: #d97706; --accent-danger: #dc2626;
   }
-
   * { box-sizing: border-box; }
-
   body {
     font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
-    background: var(--bg-main);
-    margin: 0;
-    padding: 20px;
-    color: var(--text-main);
-    line-height: 1.6;
+    background: var(--bg-main); margin: 0; padding: 16px; color: var(--text-main); line-height: 1.6;
   }
-
-  /* 頂部標題與即時時鐘區 */
   .top-wrapper {
-    max-width: 1440px;
-    margin: 0 auto 16px auto;
+    max-width: 1440px; margin: 0 auto 14px auto;
     background: linear-gradient(135deg, #0f4c81 0%, #1e6091 100%);
-    color: #fff;
-    border-radius: 18px;
-    padding: 20px 24px;
+    color: #fff; border-radius: 18px; padding: 18px 24px;
     box-shadow: 0 8px 20px rgba(15, 76, 129, 0.15);
-    position: relative;
-    min-height: 92px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+    position: relative; min-height: 98px;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
   }
-
   #clockBox {
-    position: absolute;
-    top: 16px;
-    left: 20px;
-    padding: 8px 14px;
-    background: rgba(255, 255, 255, 0.14);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: 12px;
-    text-align: left;
+    position: absolute; top: 14px; left: 20px; padding: 7px 14px;
+    background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 12px; text-align: left;
   }
-
   #dateLine { font-size: 13px; color: #e2e8f0; }
   #timeLine { font-size: 20px; font-weight: 700; color: #fff; }
-
+  .top-right-btns { position: absolute; top: 16px; right: 20px; display: flex; gap: 8px; }
   .toolbox-toggle-btn {
-    position: absolute;
-    top: 18px;
-    right: 20px;
-    background: rgba(255, 255, 255, 0.18);
-    color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    border-radius: 12px;
-    padding: 10px 16px;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: 0.2s;
+    background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 12px; padding: 9px 14px; font-size: 13.5px; font-weight: 700; cursor: pointer;
+  }
+  .toolbox-toggle-btn:hover { background: rgba(255,255,255,0.3); }
+
+  /* 標題與可點擊上傳的嘿美圓形大頭貼 */
+  .brand-title-wrap {
+    display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap;
+  }
+  .avatar-uploader {
+    position: relative; width: 58px; height: 58px; border-radius: 50%;
+    border: 3px solid rgba(255, 255, 255, 0.92);
+    background: rgba(255,255,255,0.2);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    cursor: pointer; overflow: hidden;
+    display: flex; justify-content: center; align-items: center;
+    flex-shrink: 0; transition: transform 0.2s;
+  }
+  .avatar-uploader:hover { transform: scale(1.06); }
+  .avatar-uploader img { width: 100%; height: 100%; object-fit: cover; display: none; }
+  .avatar-placeholder { font-size: 26px; line-height: 1; }
+  .avatar-hint {
+    font-size: 11px; color: #e2e8f0; margin-top: 2px; cursor: pointer; text-decoration: underline;
   }
 
-  .toolbox-toggle-btn:hover { background: rgba(255, 255, 255, 0.3); }
+  h1 { margin: 0; text-align: center; font-size: 24px; font-weight: 700; }
+  .subtitle { font-size: 13px; color: #cbd5e1; margin-top: 3px; text-align: center; }
 
-  h1 { margin: 0; text-align: center; font-size: 28px; font-weight: 700; }
-  .subtitle { font-size: 14px; color: #cbd5e1; margin-top: 4px; }
-
-  .layout {
-    max-width: 1440px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
+  /* 下班倒數計時橫條 */
+  .countdown-strip {
+    max-width: 1440px; margin: 0 auto 14px auto;
+    background: #fff; border: 1px solid var(--border-soft); border-radius: 14px;
+    padding: 10px 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    box-shadow: 0 3px 10px rgba(15,23,42,0.04);
   }
+  .cd-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .cd-btn {
+    background: #f1f5f9; border: 1px solid #cbd5e1; color: var(--text-main);
+    border-radius: 999px; padding: 5px 11px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+  .cd-btn.active { background: var(--accent-primary); border-color: var(--accent-primary); color: #fff; }
+  .cd-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .cd-time-big { font-size: 22px; font-weight: 800; color: var(--accent-primary); font-variant-numeric: tabular-nums; }
+  .cd-bar { width: 120px; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .cd-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #0284c7, #0d9488); transition: width 0.5s; }
 
-  /* 工具包折疊抽屜區塊 */
+  .layout { max-width: 1440px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+  .main-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .tab-btn {
+    background: #fff; border: 2px solid var(--border-soft); border-radius: 14px;
+    padding: 12px 10px; font-size: 14.5px; font-weight: 700; color: var(--text-sub); cursor: pointer; text-align: center;
+  }
+  .tab-btn.active { background: var(--accent-primary); border-color: var(--accent-primary); color: #fff; }
+  .tab-panel { display: none; flex-direction: column; gap: 16px; }
+  .tab-panel.active { display: flex; }
+
   .toolbox-drawer {
-    background: #fff;
-    border-radius: 16px;
-    padding: 20px;
-    border: 1px solid var(--border-soft);
-    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
-    display: none;
+    background: #fff; border-radius: 16px; padding: 18px; border: 1px solid var(--border-soft);
+    box-shadow: 0 6px 18px rgba(15,23,42,0.08); display: none;
   }
-
   .toolbox-drawer.show { display: block; }
-
-  .toolbox-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 14px;
-  }
-
-  .toolbox-col {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    padding: 12px 14px;
-  }
-
-  .toolbox-col h3 {
-    margin: 0 0 10px 0;
-    font-size: 15px;
-    color: var(--accent-primary);
-    border-bottom: 1px solid #cbd5e1;
-    padding-bottom: 6px;
-  }
-
-  .toolbox-links { display: flex; flex-direction: column; gap: 6px; }
-  .toolbox-links a {
-    display: block;
-    text-decoration: none;
-    color: var(--text-main);
-    font-size: 13.5px;
-    padding: 5px 8px;
-    border-radius: 8px;
-  }
+  .toolbox-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .toolbox-col { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 12px; }
+  .toolbox-col h3 { margin: 0 0 8px 0; font-size: 14px; color: var(--accent-primary); border-bottom: 1px solid #cbd5e1; padding-bottom: 5px; }
+  .toolbox-links a { display: block; text-decoration: none; color: var(--text-main); font-size: 13px; padding: 4px 6px; border-radius: 6px; }
   .toolbox-links a:hover { background: #e0f2fe; color: var(--accent-primary); font-weight: 700; }
 
-  /* 頂部即時統計看板 */
-  .stats-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .stats-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
   .stat-card {
-    background: #fff;
-    border-radius: 14px;
-    padding: 16px 20px;
-    border: 1px solid var(--border-soft);
-    border-left: 5px solid var(--accent-primary);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    background: #fff; border-radius: 14px; padding: 14px 16px;
+    border: 1px solid var(--border-soft); border-left: 5px solid var(--accent-primary);
+    display: flex; justify-content: space-between; align-items: center;
   }
   .stat-card.metro { border-left-color: #0284c7; }
   .stat-card.light { border-left-color: #0d9488; }
   .stat-card.pending { border-left-color: #d97706; }
-  .stat-label { font-size: 14px; font-weight: 700; color: var(--text-sub); }
-  .stat-value { font-size: 28px; font-weight: 800; color: var(--text-main); }
+  .stat-label { font-size: 13.5px; font-weight: 700; color: var(--text-sub); }
+  .stat-value { font-size: 24px; font-weight: 800; color: var(--text-main); }
 
-  /* 網格與卡片 */
-  .grid-2 { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 18px; }
-  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 
-  .card {
-    border-radius: 16px;
-    padding: 22px;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
-    border: 1px solid var(--border-soft);
-    background: var(--card-form);
-  }
+  .card { border-radius: 16px; padding: 18px; box-shadow: 0 4px 14px rgba(15,23,42,0.05); border: 1px solid var(--border-soft); background: #fff; }
   .card-preview { background: var(--card-preview); }
-  .card h2 {
-    margin: 0 0 16px 0;
-    font-size: 19px;
-    color: var(--accent-primary);
-    border-bottom: 2px solid #e2e8f0;
-    padding-bottom: 10px;
-  }
-
-  .section-title { font-size: 14px; font-weight: 700; margin: 12px 0 6px; }
+  .card h2 { margin: 0 0 12px 0; font-size: 17.5px; color: var(--accent-primary); border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+  .section-title { font-size: 13.5px; font-weight: 700; margin: 10px 0 5px; }
   .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
-  input[type="text"], select, textarea {
-    width: 100%;
-    border: 1px solid #cbd5e1;
-    border-radius: 10px;
-    padding: 10px 12px;
-    font-size: 14px;
-    font-family: inherit;
-    background: #fff;
-    color: var(--text-main);
+  input[type="text"], input[type="number"], select, textarea {
+    width: 100%; border: 1px solid #cbd5e1; border-radius: 10px;
+    padding: 9px 11px; font-size: 14px; font-family: inherit; background: #fff; color: var(--text-main);
   }
+  textarea { resize: vertical; min-height: 125px; }
 
-  input[type="text"]:focus, select:focus, textarea:focus {
-    outline: none;
-    border-color: var(--accent-secondary);
-    box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.15);
-  }
-
-  textarea { resize: vertical; min-height: 155px; line-height: 1.7; }
-
-  /* 按鈕 */
-  .btn {
-    border: none;
-    border-radius: 10px;
-    padding: 9px 14px;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: 0.15s;
-    white-space: nowrap;
-  }
-  .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+  .btn { border: none; border-radius: 10px; padding: 8px 13px; font-size: 13.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
   .btn-main { background: var(--accent-primary); color: #fff; }
   .btn-sub { background: var(--accent-secondary); color: #fff; }
   .btn-teal { background: var(--accent-teal); color: #fff; }
+  .btn-amber { background: var(--accent-amber); color: #fff; }
   .btn-danger { background: var(--accent-danger); color: #fff; }
   .btn-outline { background: #fff; color: var(--accent-primary); border: 1px solid var(--accent-primary); }
 
-  /* 提示框與預覽 */
-  .preview-box, .tip-box, .quick-box, .cleaner-box {
-    background: #fff;
-    border-radius: 12px;
-    padding: 14px;
-    border: 1px solid #e2e8f0;
-  }
-  .preview-line { font-weight: 700; font-size: 17px; color: var(--accent-primary); }
-  .tip-box { font-size: 13.5px; color: var(--text-sub); }
-  .tip-box strong { color: var(--text-main); }
+  .tip-box { background: #fff; border-radius: 12px; padding: 12px; border: 1px solid #e2e8f0; font-size: 13px; color: var(--text-sub); }
   .tip-warning { background: #fffbeb; border-color: #fde68a; color: #92400e; }
   .tip-danger { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
   .tip-success { background: #f0fdf4; border-color: #bbf7d0; color: #166534; }
   .tip-info { background: #eff6ff; border-color: #bfdbfe; color: #1e40af; }
   .hidden { display: none !important; }
 
-  /* 範例庫與短句 */
   .template-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
   .tpl-btn {
-    text-align: left;
-    background: #f8fafc;
-    border: 1px solid #cbd5e1;
-    border-left: 4px solid var(--accent-secondary);
-    border-radius: 10px;
-    padding: 10px 12px;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--text-main);
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
+    text-align: left; background: #f8fafc; border: 1px solid #cbd5e1;
+    border-left: 4px solid var(--accent-secondary); border-radius: 10px;
+    padding: 9px 11px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    display: flex; flex-direction: column; gap: 2px;
   }
-  .tpl-btn span { font-size: 11.5px; font-weight: 400; color: var(--text-sub); }
-  .tpl-btn:hover { background: #eff6ff; border-color: var(--accent-primary); }
+  .tpl-btn span { font-size: 11px; font-weight: 400; color: var(--text-sub); }
 
-  .quick-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-  .quick-buttons button {
-    border: 1px solid #cbd5e1;
-    background: #f1f5f9;
-    color: var(--text-main);
-    border-radius: 999px;
-    padding: 6px 14px;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .quick-buttons button:hover { background: #e0f2fe; color: var(--accent-primary); }
+  .quick-buttons { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 6px; }
+  .quick-buttons button { border: 1px solid #cbd5e1; background: #f1f5f9; border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+  .cleaner-box { margin-top: 12px; background: #fff; border-radius: 12px; padding: 12px; border: 1px solid #e2e8f0; }
+  .cleaner-box textarea { min-height: 65px; font-size: 13px; margin-bottom: 8px; }
 
-  .cleaner-box { margin-top: 14px; }
-  .cleaner-box textarea { min-height: 75px; font-size: 13px; margin-bottom: 8px; }
+  .stats-table-wrap { overflow-x: auto; margin-bottom: 14px; border: 1px solid #cbd5e1; border-radius: 12px; }
+  .stats-table { width: 100%; border-collapse: collapse; text-align: center; font-size: 13px; min-width: 560px; }
+  .stats-table th, .stats-table td { padding: 8px; border-bottom: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; }
+  .stats-table th { background: #e2e8f0; }
 
-  .edit-banner {
-    background: #fffbeb;
-    border: 1px solid #fcd34d;
-    color: #92400e;
-    border-radius: 10px;
-    padding: 10px 14px;
-    font-size: 14px;
-    font-weight: 700;
-    margin-bottom: 12px;
-    display: none;
-  }
-  .edit-banner.show { display: block; }
-
-  /* 統計表格與紀錄卡片 */
-  .stats-table-wrap { overflow-x: auto; margin-bottom: 16px; border: 1px solid #cbd5e1; border-radius: 12px; background: #f8fafc; }
-  .stats-table { width: 100%; border-collapse: collapse; text-align: center; font-size: 13.5px; }
-  .stats-table th, .stats-table td { padding: 9px 10px; border-bottom: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; }
-  .stats-table th { background: #e2e8f0; font-weight: 700; }
-  .stats-table tr:last-child td, .stats-table tr:last-child th { border-bottom: none; font-weight: 800; background: #eff6ff; color: var(--accent-primary); }
-
-  .list-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
-  .search-group { display: flex; gap: 8px; flex: 1; min-width: 260px; }
-  .record-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
-
-  .record-card {
-    background: #f8fafc;
-    border-radius: 14px;
-    padding: 15px;
-    border: 1px solid #cbd5e1;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .record-card.priority { border-left: 5px solid var(--accent-amber); }
+  .record-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-top: 12px; }
+  .record-card { background: #f8fafc; border-radius: 14px; padding: 14px; border: 1px solid #cbd5e1; display: flex; flex-direction: column; gap: 8px; word-break: break-word; }
   .record-card.closed { opacity: 0.65; background: #f1f5f9; }
-  .record-top { display: flex; justify-content: space-between; align-items: center; }
-  .record-no { font-weight: 800; font-size: 15px; color: var(--accent-primary); }
-  .record-time { font-size: 12.5px; color: var(--text-sub); }
-  .record-badges { display: flex; flex-wrap: wrap; gap: 6px; }
-
-  .badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; margin-right: 4px; }
   .badge-metro { background: #e0f2fe; color: #0369a1; }
   .badge-light { background: #ccfbf1; color: #0f766e; }
-  .badge-cat { background: #e2e8f0; color: #334155; }
-  .badge-case { background: #dbeafe; color: #1d4ed8; }
-  .badge-follow { background: #fef3c7; color: #b45309; }
-  .badge-closed { background: #e2e8f0; color: #64748b; }
+  .badge-closed { background: #e2e8f0; color: #475569; }
 
-  .record-summary {
-    font-size: 13.5px;
-    white-space: pre-wrap;
-    word-break: break-word;
-    background: #fff;
-    padding: 10px 12px;
-    border-radius: 10px;
-    border: 1px solid #e2e8f0;
-    flex: 1;
-    max-height: 180px;
-    overflow-y: auto;
-  }
+  .phrase-item { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+  .phrase-tag { display: inline-block; background: #e0f2fe; color: var(--accent-primary); font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 6px; margin-bottom: 4px; }
+  .sop-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  .sop-item { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; font-size: 13.5px; display: flex; align-items: flex-start; gap: 8px; cursor: pointer; }
+  .sop-item.checked { opacity: 0.55; text-decoration: line-through; background: #f1f5f9; }
 
-  .record-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-  .record-actions .btn { padding: 6px 10px; font-size: 12px; }
-  .footer-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; margin-top: 14px; }
+  .toast { position: fixed; right: 20px; bottom: 20px; z-index: 9999; background: #0f4c81; color: #fff; padding: 10px 16px; border-radius: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: 0.2s; }
+  .toast.show { opacity: 1; }
 
-  .toast {
-    position: fixed;
-    right: 24px;
-    bottom: 24px;
-    z-index: 9999;
-    background: #0f4c81;
-    color: #fff;
-    padding: 12px 18px;
-    border-radius: 12px;
-    box-shadow: 0 8px 22px rgba(15, 76, 129, 0.28);
-    font-size: 14px;
-    font-weight: 700;
-    opacity: 0;
-    transform: translateY(10px);
-    pointer-events: none;
-    transition: opacity 0.2s, transform 0.2s;
-  }
-  .toast.show { opacity: 1; transform: translateY(0); }
-
-  @media (max-width: 1200px) {
-    .toolbox-grid { grid-template-columns: repeat(3, 1fr); }
-    .grid-2 { grid-template-columns: 1fr; }
-    .stats-bar { grid-template-columns: repeat(2, 1fr); }
-  }
+  @media (max-width: 1100px) { .grid-2 { grid-template-columns: 1fr; } .toolbox-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 768px) {
-    body { padding: 12px; }
-    #clockBox, .toolbox-toggle-btn { position: static; width: 100%; text-align: center; margin-bottom: 8px; }
-    h1 { font-size: 22px; }
-    .toolbox-grid, .template-grid { grid-template-columns: 1fr; }
-    .grid-4, .stats-bar { grid-template-columns: 1fr 1fr; }
+    body { padding: 10px; }
+    #clockBox, .top-right-btns { position: static; width: 100%; justify-content: center; text-align: center; margin-bottom: 8px; }
+    h1 { font-size: 20px; }
+    .avatar-uploader { width: 48px; height: 48px; }
+    .main-tabs { grid-template-columns: repeat(2, 1fr); }
+    .grid-4, .grid-3, .stats-bar, .template-grid, .toolbox-grid { grid-template-columns: 1fr; }
+    .countdown-strip { flex-direction: column; align-items: flex-start; }
   }
-  @media (max-width: 480px) {
-    .grid-4, .stats-bar { grid-template-columns: 1fr; }
-  }
+  @media (max-width: 480px) { .main-tabs { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 
-  <!-- 頂部標題與時鐘 -->
   <div class="top-wrapper">
-    <div id="clockBox">
-      <div id="dateLine">載入中...</div>
-      <div id="timeLine">--:--:--</div>
+    <div id="clockBox"><div id="dateLine">載入中...</div><div id="timeLine">--:--:--</div></div>
+    <div class="brand-title-wrap">
+      <label class="avatar-uploader" title="點擊更換／上傳大頭貼（自動存於瀏覽器，免另外上傳圖檔）">
+        <input type="file" id="avatarInput" accept="image/*" style="display:none;" onchange="handleAvatarUpload(event)">
+        <img id="hedwigImg" alt="嘿美大頭貼">
+        <span class="avatar-placeholder" id="avatarPlaceholder">🦉</span>
+      </label>
+      <h1>🚇 捷運客服案件智慧整理與公文工作站</h1>
     </div>
-    <h1>🚇 捷運客服案件智慧整理系統</h1>
-    <div class="subtitle">標準案件分類・後送常用範本・關鍵字自動判斷・交班分類統計</div>
-    <button type="button" class="toolbox-toggle-btn" onclick="toggleToolbox()">🧰 常用工具包（展開/收合）</button>
+    <div class="subtitle">進線建檔・下班倒數・公文回覆稿產生器・結案話術庫・班別作業SOP・自動存檔與CSV匯出</div>
+    <div class="top-right-btns">
+      <button type="button" class="toolbox-toggle-btn" onclick="toggleToolbox()">🧰 常用工具包</button>
+    </div>
+  </div>
+
+  <!-- 四班別下班倒數橫條 -->
+  <div class="countdown-strip">
+    <div class="cd-left">
+      <strong style="font-size:13.5px; color:var(--accent-primary);">⏰ 下班倒數班別：</strong>
+      <button type="button" class="cd-btn" id="sh0" onclick="setShift(7,16,'sh0')">07:00-16:00</button>
+      <button type="button" class="cd-btn" id="sh1" onclick="setShift(10,19,'sh1')">10:00-19:00</button>
+      <button type="button" class="cd-btn" id="sh2" onclick="setShift(11,20,'sh2')">11:00-20:00</button>
+      <button type="button" class="cd-btn" id="sh3" onclick="setShift(14,23,'sh3')">14:00-23:00</button>
+    </div>
+    <div class="cd-right">
+      <span id="cdStatus" style="font-size:13px; font-weight:700; color:var(--text-sub);">計算中...</span>
+      <span class="cd-time-big" id="cdClock">--:--:--</span>
+      <div class="cd-bar"><div class="cd-fill" id="cdFill"></div></div>
+      <span id="cdPct" style="font-size:12.5px; font-weight:700; color:var(--accent-teal);">0%</span>
+    </div>
   </div>
 
   <div class="layout">
-    <!-- 整合工具包快速入口抽屜 -->
-    <div id="toolboxDrawer" class="toolbox-drawer show">
+    <div id="toolboxDrawer" class="toolbox-drawer">
       <div class="toolbox-grid">
-        <div class="toolbox-col">
-          <h3>內部系統⚙️</h3>
-          <div class="toolbox-links">
-            <a href="https://tw-ecp-krtc.qbicloud.com/ecp/" target="_blank">➹ 話機系統</a>
-            <a href="http://prod.krtco.com.tw/erp/ds/jsp/dsjjeip.jsp" target="_blank">➹ EIP系統</a>
-            <a href="http://erp.krtc.com.tw/erp/login" target="_blank">➹ ERP系統</a>
-            <a href="http://192.168.220.3:8888/index_M.asp" target="_blank">➹ 後送平台</a>
-            <a href="http://mail.krtco.com.tw/cgi-bin/start?m=1807420578&wrap=1" target="_blank">➹ CCMAIL</a>
-            <a href="https://wwwback.krtc.com.tw/manage/" target="_blank">➹ 意見信箱</a>
-          </div>
-        </div>
-        <div class="toolbox-col">
-          <h3>FB小編工具🐋</h3>
-          <div class="toolbox-links">
-            <a href="https://tw.piliapp.com/emoji/list/" target="_blank">➹ Emoji列表</a>
-            <a href="https://tw.piliapp.com/symbol/" target="_blank">➹ 特殊符號列表</a>
-            <a href="https://facemood.grtimed.com" target="_blank">➹ 顏文字列表</a>
-            <a href="https://picsee.io/" target="_blank">➹ PicSee - 縮網址用</a>
-            <a href="https://www.canva.com/" target="_blank">➹ Canva - 製圖工具</a>
-          </div>
-        </div>
-        <div class="toolbox-col">
-          <h3>捷運/輕軌🚉</h3>
-          <div class="toolbox-links">
-            <a href="https://www.krtc.com.tw/" target="_blank">➹ 高捷官網</a>
-            <a href="https://www.facebook.com/krtco" target="_blank">➹ 高捷x輕軌 FB</a>
-            <a href="https://www.krtc.com.tw/Guide/guide_map" target="_blank">➹ 路線導覽圖</a>
-            <a href="https://www.krtc.com.tw/Service/convenient_service_more?id=6351b132e7144cebbc23ddf0fd2bbc06" target="_blank">➹ 捷運站置物櫃資訊</a>
-            <a href="https://www.krtc.com.tw/Guide/regulations?id=ae2699c603ab44e1ababb4708383f22e" target="_blank">➹ 捷運 - 旅客須知</a>
-            <a href="https://www.krtc.com.tw/KLRT/regulations?id=3080d37ea96242579f14d8cdab6c6228" target="_blank">➹ 輕軌 - 旅客須知</a>
-            <a href="https://activity.krtc.com.tw/InWebArea/Train_Default.aspx" target="_blank">➹ 高雄輕軌列車動態查詢</a>
-          </div>
-        </div>
-        <div class="toolbox-col">
-          <h3>MeNGo月票🥭</h3>
-          <div class="toolbox-links">
-            <a href="https://www.men-go.tw/" target="_blank">➹ MeNGo官網</a>
-            <a href="https://www.facebook.com/MenGoTw" target="_blank">➹ MeNGo粉專</a>
-          </div>
-        </div>
-        <div class="toolbox-col">
-          <h3>其它網站🪧</h3>
-          <div class="toolbox-links">
-            <a href="https://www.google.com.tw/maps" target="_blank">➹ Google地圖</a>
-            <a href="https://www.i-pass.com.tw/" target="_blank">➹ 一卡通官網</a>
-            <a href="https://www.easycard.com.tw" target="_blank">➹ 悠遊卡官網</a>
-            <a href="https://mtbu.kcg.gov.tw/" target="_blank">➹ 捷運工程局官網</a>
-            <a href="https://www.mofan.co.com/" target="_blank">➹ 墨凡商場官網</a>
-            <a href="https://www.facebook.com/MoFanCenter" target="_blank">➹ 墨凡商場粉專</a>
-            <a href="https://www.youbike.com.tw/region/main/" target="_blank">➹ Youbike官網</a>
-            <a href="https://www.railway.gov.tw/tra-tip-web/tip" target="_blank">➹ 臺鐵官網</a>
-            <a href="https://www.thsrc.com.tw/" target="_blank">➹ 高鐵官網</a>
-            <a href="https://tw.piliapp.com/time/?theme=digital" target="_blank">➹ 現在時間</a>
-          </div>
-        </div>
+        <div class="toolbox-col"><h3>內部系統⚙️</h3><div class="toolbox-links">
+          <a href="https://tw-ecp-krtc.qbicloud.com/ecp/" target="_blank">➹ 話機系統</a>
+          <a href="http://prod.krtco.com.tw/erp/ds/jsp/dsjjeip.jsp" target="_blank">➹ EIP系統</a>
+          <a href="http://erp.krtc.com.tw/erp/login" target="_blank">➹ ERP系統</a>
+          <a href="http://192.168.220.3:8888/index_M.asp" target="_blank">➹ 後送平台</a>
+          <a href="https://wwwback.krtc.com.tw/manage/" target="_blank">➹ 意見信箱</a>
+        </div></div>
+        <div class="toolbox-col"><h3>FB小編工具🐋</h3><div class="toolbox-links">
+          <a href="https://tw.piliapp.com/emoji/list/" target="_blank">➹ Emoji列表</a>
+          <a href="https://picsee.io/" target="_blank">➹ PicSee縮網址</a>
+          <a href="https://www.canva.com/" target="_blank">➹ Canva製圖</a>
+        </div></div>
+        <div class="toolbox-col"><h3>捷運/輕軌🚉</h3><div class="toolbox-links">
+          <a href="https://www.krtc.com.tw/" target="_blank">➹ 高捷官網</a>
+          <a href="https://www.krtc.com.tw/Guide/guide_map" target="_blank">➹ 路線導覽圖</a>
+          <a href="https://activity.krtc.com.tw/InWebArea/Train_Default.aspx" target="_blank">➹ 輕軌動態查詢</a>
+        </div></div>
+        <div class="toolbox-col"><h3>MeNGo月票🥭</h3><div class="toolbox-links">
+          <a href="https://www.men-go.tw/" target="_blank">➹ MeNGo官網</a>
+          <a href="https://www.facebook.com/MenGoTw" target="_blank">➹ MeNGo粉專</a>
+        </div></div>
+        <div class="toolbox-col"><h3>其它網站🪧</h3><div class="toolbox-links">
+          <a href="https://www.i-pass.com.tw/" target="_blank">➹ 一卡通官網</a>
+          <a href="https://www.easycard.com.tw" target="_blank">➹ 悠遊卡官網</a>
+          <a href="https://www.railway.gov.tw/tra-tip-web/tip" target="_blank">➹ 臺鐵官網</a>
+          <a href="https://www.thsrc.com.tw/" target="_blank">➹ 高鐵官網</a>
+        </div></div>
       </div>
     </div>
 
-    <!-- 即時數據統計看板 -->
-    <div class="stats-bar">
-      <div class="stat-card"><span class="stat-label">📋 今日總案件數</span><span class="stat-value" id="statTotal">0</span></div>
-      <div class="stat-card metro"><span class="stat-label">🚇 捷運系統案件</span><span class="stat-value" id="statMetro">0</span></div>
-      <div class="stat-card light"><span class="stat-label">🚊 輕軌系統案件</span><span class="stat-value" id="statLight">0</span></div>
-      <div class="stat-card pending"><span class="stat-label">⏳ 待追蹤未結案</span><span class="stat-value" id="statPending" style="color:#d97706;">0</span></div>
-    </div>
+    <nav class="main-tabs">
+      <button type="button" class="tab-btn active" onclick="switchMainTab('tab-record', this)">☎ 1. 進線紀錄與後送建檔</button>
+      <button type="button" class="tab-btn" onclick="switchMainTab('tab-doc', this)">📝 2. 公文與回覆稿產生器</button>
+      <button type="button" class="tab-btn" onclick="switchMainTab('tab-phrases', this)">💬 3. 結案與簡訊話術庫</button>
+      <button type="button" class="tab-btn" onclick="switchMainTab('tab-sop', this)">📋 4. 班別業務與作業SOP</button>
+    </nav>
 
-    <!-- 上半部：左側表單輸入區 + 右側範本區 -->
-    <div class="grid-2">
+    <!-- 分頁 1 -->
+    <div id="tab-record" class="tab-panel active">
+      <div class="stats-bar">
+        <div class="stat-card"><span class="stat-label">📋 今日總案件數</span><span class="stat-value" id="statTotal">0</span></div>
+        <div class="stat-card metro"><span class="stat-label">🚇 捷運系統案件</span><span class="stat-value" id="statMetro">0</span></div>
+        <div class="stat-card light"><span class="stat-label">🚊 輕軌系統案件</span><span class="stat-value" id="statLight">0</span></div>
+        <div class="stat-card pending"><span class="stat-label">⏳ 待處理未結案</span><span class="stat-value" id="statPending" style="color:#d97706;">0</span></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>☎ 快速新增進線與後送紀錄（localStorage 自動存檔）</h2>
+          <div class="grid-4">
+            <div><div class="section-title">系統別</div><select id="systemType" onchange="updateTemplate()"><option value="捷運">捷運</option><option value="輕軌">輕軌</option></select></div>
+            <div><div class="section-title">案件類型</div><select id="category" onchange="updateTemplate()"><option value="●營運-">●營運-</option><option value="●票證-">●票證-</option><option value="●車站設施-">●車站設施-</option><option value="●列車設備-">●列車設備-</option><option value="●空調-">●空調-</option><option value="●人員-">●人員-</option><option value="●其他-">●其他-</option></select></div>
+            <div><div class="section-title">進線管道</div><select id="channelType"><option value="進線電話">進線電話</option><option value="意見信箱">意見信箱</option><option value="臉書私訊">臉書私訊</option><option value="市府陳情信">市府陳情信</option><option value="手寫意見表">手寫意見表</option></select></div>
+            <div><div class="section-title">轉派單位</div><select id="targetUnit"><option value="不轉派">不轉派</option><option value="T11運務">T11運務</option><option value="T13車務">T13車務</option><option value="T14站務">T14站務</option><option value="T15票務">T15票務</option><option value="T2維修">T2維修</option><option value="D2財務">D2財務</option><option value="L1輕軌">L1輕軌</option><option value="S1工安">S1工安</option></select></div>
+          </div>
+
+          <div class="grid-3" style="margin-top:4px;">
+            <div><div class="section-title">處理狀態</div><select id="caseType" onchange="handleCaseTypeChange()"><option value="一般諮詢">一般諮詢</option><option value="開後送">開後送</option><option value="遺失物協尋">遺失物協尋</option><option value="受傷理賠">受傷理賠</option></select></div>
+            <div><div class="section-title">制式格式預覽</div><div class="row"><input type="text" id="templateText" readonly style="flex:1; background:#f1f5f9; font-weight:700; color:#0f4c81;"><button type="button" class="btn btn-main" onclick="copyTemplate()">複製</button></div></div>
+            <div><div class="section-title">電子票證卡號（10/11/16碼）</div><input type="text" id="cardNumber" placeholder="輸入純數字卡號" maxlength="20" oninput="validateCard()"></div>
+          </div>
+
+          <div id="cardWarning" class="tip-box hidden" style="margin-top:8px;"></div>
+          <div class="section-title">話務／後送內容紀錄</div>
+          <textarea id="callContent" placeholder="請輸入旅客詢問或反映內容..."></textarea>
+
+          <div id="followupReminderWrap" class="tip-box tip-warning hidden" style="margin-top:8px;"><strong>【開後送提醒】</strong> 姓名不可填全名；FB 私訊開後送請選「意見信箱」；異音振動需同時轉派維修處及工安處。</div>
+          <div id="injuryReminderWrap" class="tip-box tip-danger hidden" style="margin-top:8px;"><strong>【受傷理賠提醒】</strong> 理賠約 5～7 個工作天；請先用公文陳核確認回覆內容後再致電旅客。</div>
+
+          <div style="margin-top:10px;">
+            <div class="section-title">⚡ 常用簡短回覆（點擊插入）</div>
+            <div class="quick-buttons">
+              <button type="button" onclick="appendText('詢問月票相關事宜，已向旅客說明完成。')">詢問月票</button>
+              <button type="button" onclick="appendText('詢問遺失物協尋事宜，已協助查詢並回覆。')">遺失物</button>
+              <button type="button" onclick="appendText('進線後掛斷電話。')">進線後掛斷電話</button>
+              <button type="button" onclick="appendText('「Garmin手錶悠遊卡」X站順/逆行感應顯示不支援票種')">Garmin手錶悠遊卡</button>
+            </div>
+          </div>
+
+          <div class="row" style="justify-content:flex-end; margin-top:12px;">
+            <button type="button" class="btn btn-main" onclick="saveRecord()">💾 儲存紀錄</button>
+            <button type="button" class="btn btn-danger" onclick="resetForm()">清空表單</button>
+          </div>
+        </div>
+
+        <div class="card card-preview">
+          <h2>📑 後送常用範例庫（共 8 則・一鍵帶入）</h2>
+          <div class="template-grid">
+            <button type="button" class="tpl-btn" onclick="applyPresetCase(0)">反映輕軌/捷運車廂悶熱(車號）<span>輕軌｜●空調-｜T2維修</span></button>
+            <button type="button" class="tpl-btn" onclick="applyPresetCase(1)">反映悠遊卡遭捷運鎖卡<span>捷運｜●票證-｜T15票務</span></button>
+            <button type="button" class="tpl-btn" onclick="applyPresetCase(2)">反映捷運/輕軌駕駛長未留意旅客上下車<span>捷運｜●人員-｜T13車務</span></button>
+            <button type="button" class="tpl-btn" onclick="applyPresetCase(3)">嘉獎XX站XX人員<span>捷運｜●車站設施-｜T14站務</span></button>
+            <button type="button" class="tpl-btn" onclick="applyPresetCase(4)">反映票卡遭輕軌鎖卡欲申請解卡費<span>輕軌｜●票證-｜L1輕軌</span></button>
+            <button type="button" class="tpl-btn" onclick="applyPresetCase(5)">反映於XX站摔傷欲申請理賠<span>捷運｜●營運-｜T14站務</span></button>
+            <button type="button" class="tpl-btn" onclick="applyPresetCase(6)">反映輕軌售票機異常未找零欲申請退費<span>輕軌｜●票證-｜L1輕軌</span></button>
+            <button type="button" class="tpl-btn" onclick="applyPresetCase(7)">反映輕軌加值機異常欲申請退費<span>輕軌｜●票證-｜L1輕軌</span></button>
+          </div>
+
+          <div class="cleaner-box">
+            <div class="section-title" style="margin-top:0;">🧹 文字格式清理器</div>
+            <textarea id="cleanInput" placeholder="貼上文字清除空格或轉 <br/> 換行..."></textarea>
+            <div class="row">
+              <button type="button" class="btn btn-sub" onclick="cleanSpaces()">清除空格</button>
+              <button type="button" class="btn btn-teal" onclick="convertLineBreaks()">轉 &lt;br/&gt;</button>
+              <button type="button" class="btn btn-outline" onclick="copyById('cleanInput')">複製結果</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="card">
-        <h2>☎ 快速新增進線紀錄</h2>
-        <div id="editBanner" class="edit-banner">✏️ 目前為「修改模式」，更新後將會覆蓋原本該筆紀錄。</div>
-
-        <div class="grid-4">
-          <div>
-            <div class="section-title">系統別</div>
-            <select id="systemType" onchange="updateTemplate()">
-              <option value="捷運">捷運</option>
-              <option value="輕軌">輕軌</option>
-            </select>
-          </div>
-          <div>
-            <div class="section-title">案件類型</div>
-            <select id="category" onchange="updateTemplate()">
-              <option value="●營運-">●營運-</option>
-              <option value="●票證-">●票證-</option>
-              <option value="●車站設施-">●車站設施-</option>
-              <option value="●列車設備-">●列車設備-</option>
-              <option value="●空調-">●空調-</option>
-              <option value="●人員-">●人員-</option>
-              <option value="●其他-">●其他-</option>
-            </select>
-          </div>
-          <div>
-            <div class="section-title">處理狀態</div>
-            <select id="caseType" onchange="handleCaseTypeChange(); updateTemplate()">
-              <option value="一般諮詢">一般諮詢</option>
-              <option value="開後送">開後送</option>
-              <option value="遺失物協尋">遺失物協尋</option>
-              <option value="受傷理賠">受傷理賠</option>
-            </select>
-          </div>
-          <div>
-            <div class="section-title">案件序號</div>
-            <input type="text" id="recordOrder" readonly style="background:#f1f5f9;">
-          </div>
-        </div>
-
-        <div class="grid-2" style="margin-top:6px;">
-          <div>
-            <div class="section-title">制式格式預覽</div>
-            <div class="row">
-              <div style="flex:1; min-width:130px;">
-                <input type="text" id="templateText" readonly style="background:#f1f5f9; font-weight:700; color:#0f4c81;">
-              </div>
-              <button type="button" class="btn btn-main" onclick="copyTemplate()">複製格式</button>
-              <button type="button" class="btn btn-outline" onclick="insertTemplateToContent()">插入內容</button>
-            </div>
-          </div>
-          <div>
-            <div class="section-title">電子票證卡號（悠遊卡10/16碼・一卡通11/16碼）</div>
-            <div class="row">
-              <div style="flex:1; min-width:130px;">
-                <input type="text" id="cardNumber" placeholder="輸入純數字卡號" maxlength="20" oninput="validateCard()">
-              </div>
-              <button type="button" class="btn btn-sub" onclick="validateCard()">檢查</button>
-            </div>
-          </div>
-        </div>
-
-        <div id="cardWarning" class="tip-box hidden" style="margin-top:10px;"></div>
-        <div id="smartKeywordTip" class="tip-box tip-info hidden" style="margin-top:10px;"></div>
-
-        <div class="section-title">話務／後送內容紀錄（可直接輸入或點擊右側常用範例一鍵帶入）</div>
-        <textarea id="callContent" placeholder="請輸入旅客詢問或反映內容..." oninput="detectKeywords()"></textarea>
-
-        <div id="followupReminderWrap" class="tip-box tip-warning hidden" style="margin-top:10px;">
-          <strong>【開後送資料核對提醒】</strong><br>
-          1. 申請退費才留全名，僅確認搭乘紀錄詢問姓氏即可。<br>
-          2. 確認發生時間、車站／車廂位置、退費領取站點、領取人與聯繫電話。
-        </div>
-
-        <div id="injuryReminderWrap" class="tip-box tip-danger hidden" style="margin-top:10px;">
-          <strong>【受傷理賠關懷與立案提醒】</strong><br>
-          1. 關心旅客目前身體狀況並建議先就醫，妥善保留診斷證明與收據。<br>
-          2. 記錄穿著特徵、發生時間與地點，立案後約需 3～5 個工作天由窗口查證回覆。
-        </div>
-
-        <div class="quick-box" style="margin-top:12px;">
-          <div class="section-title" style="margin-top:0;">⚡ 常用簡短回覆（點擊插入）</div>
-          <div class="quick-buttons">
-            <button type="button" onclick="appendText('詢問月票相關事宜，已向旅客說明完成。')">詢問月票</button>
-            <button type="button" onclick="appendText('詢問遺失物協尋事宜，已協助查詢並回覆。')">遺失物</button>
-            <button type="button" onclick="appendText('進線後掛斷電話。')">進線後掛斷電話</button>
-          </div>
-        </div>
-
-        <div class="footer-actions">
-          <button type="button" class="btn btn-main" id="saveBtn" onclick="saveRecord()">💾 儲存紀錄</button>
-          <button type="button" class="btn btn-teal hidden" id="updateBtn" onclick="updateRecord()">✅ 更新紀錄</button>
-          <button type="button" class="btn btn-outline hidden" id="cancelEditBtn" onclick="cancelEdit()">取消修改</button>
-          <button type="button" class="btn btn-danger" onclick="resetForm()">清空表單</button>
-        </div>
-      </div>
-
-      <!-- 右側：後送常用範例一鍵套用 & 實用小工具 -->
-      <div class="card card-preview">
-        <h2>📑 後送常用範例庫（點擊一鍵套用）</h2>
-        <div class="tip-box tip-info" style="margin-bottom:12px;">
-          點擊下方任一情境按鈕，系統將自動選擇對應的<strong>系統別、案件類型（●分類-）、處理狀態</strong>並帶入標準公文句型。
-        </div>
-
-        <div class="template-grid">
-          <button type="button" class="tpl-btn" onclick="applyPresetCase(0)">1. 輕軌售票機找零異常退費<span>輕軌｜●票證-｜開後送（含票號與保全查核）</span></button>
-          <button type="button" class="tpl-btn" onclick="applyPresetCase(1)">2. 站內階梯踩空跌倒理賠諮詢<span>捷運｜●營運-｜受傷理賠（含就醫與穿著特徵）</span></button>
-          <button type="button" class="tpl-btn" onclick="applyPresetCase(2)">3. 輕軌車廂未開空調悶熱反映<span>輕軌｜●空調-｜開後送（意見信箱／限辦日期）</span></button>
-          <button type="button" class="tpl-btn" onclick="applyPresetCase(3)">4. 悠遊聯名卡搭捷運後遭鎖卡<span>捷運｜●票證-｜開後送（區分信用卡與票證卡號）</span></button>
-          <button type="button" class="tpl-btn" onclick="applyPresetCase(4)">5. 列車關門夾傷與衣物沾油漬<span>捷運｜●人員-｜開後送（駕駛長留意進出車廂）</span></button>
-          <button type="button" class="tpl-btn" onclick="applyPresetCase(5)">6. 外縣市敬老卡輕軌鎖卡郵寄解卡<span>輕軌｜●票證-｜開後送（確認搭乘紀錄與郵寄）</span></button>
-        </div>
-
-        <div class="preview-box" style="margin-top:14px;">
-          <div class="section-title" style="margin-top:0;">目前制式格式</div>
-          <div class="preview-line" id="previewTemplate">●營運-</div>
-        </div>
-
-        <div class="tip-box" style="margin-top:12px;">
-          <strong>💳 【卡號防呆驗證規則】</strong><br>
-          • <strong>悠遊卡</strong>：10 碼（外觀卡號）或 16 碼<br>
-          • <strong>一卡通</strong>：11 碼（外觀卡號）或 16 碼<br>
-          • <strong>信用卡警示</strong>：16 碼且開頭為 <strong>3、4、5</strong> 時，系統會提醒可能誤填為信用卡號。
-        </div>
-
-        <div class="cleaner-box">
-          <div class="section-title" style="margin-top:0;">🧹 旅客來信「空格與空行」一鍵清理</div>
-          <textarea id="cleanInput" placeholder="貼上從信箱或系統複製的雜亂斷行文字，一鍵清除所有多餘空格與空行..."></textarea>
+        <h2>📚 今日進線紀錄與統計（支援一鍵匯出 CSV）</h2>
+        <div class="stats-table-wrap"><table class="stats-table" id="categoryStatsTable"><thead><tr><th>系統別</th><th>●營運-</th><th>●票證-</th><th>●車站設施-</th><th>●列車設備-</th><th>●空調-</th><th>●人員-</th><th>●其他-</th><th>合計</th></tr></thead><tbody id="categoryStatsBody"></tbody></table></div>
+        <div class="row" style="justify-content:space-between;">
+          <input type="text" id="searchInput" style="max-width:300px;" placeholder="🔍 搜尋關鍵字或卡號..." oninput="renderRecords()">
           <div class="row">
-            <button type="button" class="btn btn-sub" onclick="cleanAndCopyText()">清除空格空行並複製</button>
-            <button type="button" class="btn btn-outline" onclick="cleanAndInsertText()">清理後直接填入左側內容</button>
-            <button type="button" class="btn btn-danger" onclick="document.getElementById('cleanInput').value=''">清空</button>
+            <button type="button" class="btn btn-amber" onclick="exportToCSV()">📥 匯出 CSV</button>
+            <button type="button" class="btn btn-outline" onclick="copyStatsTable()">📊 複製統計表</button>
+            <button type="button" class="btn btn-danger" onclick="clearAllRecords()">🗑️ 清空全部</button>
           </div>
+        </div>
+        <div id="recordList" class="record-grid"></div>
+      </div>
+    </div>
+
+    <!-- 分頁 2 -->
+    <div id="tab-doc" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>📝 意見信箱／意見表／1999陳情公文產生器</h2>
+          <div class="grid-3">
+            <div>
+              <div class="section-title">案件類型</div>
+              <select id="docType" onchange="onDocTypeChange()">
+                <option value="email">官網旅客意見信箱</option>
+                <option value="form">車站旅客意見表</option>
+                <option value="1999">市府1999人民陳情案件</option>
+              </select>
+            </div>
+            <div>
+              <div class="section-title">來信／來文日期</div>
+              <input type="text" id="docDate" value="115.12.19" placeholder="例：115.12.19" oninput="generateOfficialDoc()">
+            </div>
+            <div>
+              <div class="section-title">主旨括號分類 ()</div>
+              <select id="docCategory" onchange="generateOfficialDoc()">
+                <option value="其他-">其他-</option>
+                <option value="人員管理與服務-">人員管理與服務-</option>
+                <option value="營運-">營運-</option>
+                <option value="電聯車部分-">電聯車部分-</option>
+                <option value="周邊環境-">周邊環境-</option>
+                <option value="車站設施-">車站設施-</option>
+                <option value="票證-">票證-</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div><div class="section-title">來信主旨／補充說明（接在分類後面）</div><input type="text" id="docSubject" placeholder="例：反映空調溫度" oninput="generateOfficialDoc()"></div>
+            <div><div class="section-title">後送案編</div><input type="text" id="docForwardNo" placeholder="無則留白" oninput="generateOfficialDoc()"></div>
+          </div>
+          <div class="section-title">旅客意見內容</div>
+          <textarea id="docContent" style="min-height:90px;" placeholder="貼上旅客反映內容..." oninput="generateOfficialDoc()"></textarea>
+          <div class="section-title">客服回覆內容（一、的說明）</div>
+          <textarea id="docReplyBody" style="min-height:100px;" placeholder="輸入回覆給旅客的說明..." oninput="generateOfficialDoc()"></textarea>
+        </div>
+
+        <div class="card card-preview">
+          <h2>📄 自動生成結果（一鍵複製）</h2>
+          <div class="section-title">1. 公文主旨</div>
+          <div class="row">
+            <input type="text" id="outDocTitle" readonly style="flex:1; font-weight:700; color:#0f4c81;">
+            <button type="button" class="btn btn-main" onclick="copyById('outDocTitle')">複製主旨</button>
+          </div>
+          <div class="section-title">2. 公文 HTML 內文</div>
+          <textarea id="outDocHtml" readonly style="min-height:135px; font-family:monospace; font-size:12px;"></textarea>
+          <button type="button" class="btn btn-sub" style="margin-top:6px;" onclick="copyById('outDocHtml')">複製 HTML</button>
+          <div class="section-title" style="margin-top:14px;">3. 完整回覆稿（意見信箱結案呈核公文後，貼至意見信箱平台使用）</div>
+          <textarea id="outFullReply" readonly style="min-height:185px; font-size:13px;"></textarea>
+          <button type="button" class="btn btn-teal" style="margin-top:6px;" onclick="copyById('outFullReply')">複製完整回覆稿</button>
         </div>
       </div>
     </div>
 
-    <!-- 下半部：今日進線紀錄管理與交班統計表 -->
-    <div class="card">
-      <h2>📚 今日進線紀錄與交班分類統計</h2>
-
-      <div class="stats-table-wrap">
-        <table class="stats-table" id="categoryStatsTable">
-          <thead>
-            <tr>
-              <th>系統別</th><th>●營運-</th><th>●票證-</th><th>●車站設施-</th><th>●列車設備-</th><th>●空調-</th><th>●人員-</th><th>●其他-</th><th>合計</th>
-            </tr>
-          </thead>
-          <tbody id="categoryStatsBody"></tbody>
-        </table>
+    <!-- 分頁 3 -->
+    <div id="tab-phrases" class="tab-panel">
+      <div class="grid-2">
+        <div class="card"><h2>💬 後送平台結案話術庫</h2><div id="closingPhrasesList"></div></div>
+        <div class="card card-preview"><h2>📱 退費簡訊與特殊情境話術</h2><div id="smsPhrasesList"></div></div>
       </div>
+    </div>
 
-      <div class="list-toolbar">
-        <div class="search-group">
-          <input type="text" id="searchInput" placeholder="🔍 搜尋關鍵字、站名、分類或卡號..." oninput="renderRecords()">
-          <select id="filterStatus" style="max-width:160px;" onchange="renderRecords()">
-            <option value="all">全部狀態</option>
-            <option value="follow">僅看待追蹤</option>
-            <option value="open">未結案案件</option>
-            <option value="closed">已結案案件</option>
-          </select>
+    <!-- 分頁 4 -->
+    <div id="tab-sop" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="row" style="justify-content:space-between; border-bottom:2px solid #e2e8f0; padding-bottom:8px; margin-bottom:10px;">
+            <h2 style="margin:0; border:none; padding:0;">⏰ 每日班別業務檢核清單</h2>
+            <button type="button" class="btn btn-outline" onclick="resetSopChecks()">重置今日勾選</button>
+          </div>
+          <div class="section-title">🌅 總機業務</div><ul class="sop-list" id="sopMorningList"></ul>
+          <div class="section-title">🌇 午班業務</div><ul class="sop-list" id="sopAfternoonList"></ul>
+          <div class="section-title">📩 意見信箱＋意見表＋臉書小編</div><ul class="sop-list" id="sopOtherList"></ul>
         </div>
-
-        <div class="row">
-          <button type="button" class="btn btn-outline" onclick="copyStatsTable()">📊 複製統計表</button>
-          <button type="button" class="btn btn-sub" onclick="copyAllRecords()">📋 複製全部文字</button>
-          <button type="button" class="btn btn-danger" onclick="clearAllRecords()">🗑️ 清空全部紀錄</button>
+        <div class="card card-preview">
+          <h2>📌 案件處理關鍵提醒事項</h2>
+          <div class="tip-box tip-warning" style="margin-bottom:10px;"><strong>1. 後送平台記得結案：</strong><br>回覆民眾或呈核完畢後，記得回到後送平台將案件狀態改為「結案」並存檔，避免遺漏在未結案清單中。</div>
+          <div class="tip-box" style="margin-bottom:10px;"><strong>2. 多部門轉派案件確認：</strong><br>若案件同時轉派兩個以上單位（例如異音振動轉維修與工安），須確認「每個部門」皆已回覆結案後才辦理客服結案。</div>
+          <div class="tip-box" style="margin-bottom:10px;"><strong>3. 簡訊與個資核對提醒：</strong><br>發送退費簡訊前，請再次核對金額、日期及領取站點是否取消夜班；後送欄位姓名不可填全名或電話。</div>
+          <div class="tip-box"><strong>4. 時效與交接追蹤：</strong><br>陳情信與需寄 Mail 或開後送之案件，限辦日請提前一日作業；致電未接或需二次回覆案件，記得於平台與追蹤檔登打歷程。</div>
         </div>
       </div>
-
-      <div id="recordList" class="record-grid"></div>
     </div>
   </div>
 
   <div id="toast" class="toast"></div>
 
 <script>
-  const STORAGE_KEY = "metroServiceCases_v6";
+  const STORAGE_KEY = "metroServiceCases_v11";
+  const SHIFT_KEY = "metroShift_v1";
+  const SOP_KEY = "metroSopChecks_v1";
+  const AVATAR_KEY = "metroAvatarBase64_v1";
   const CATEGORIES = ["●營運-", "●票證-", "●車站設施-", "●列車設備-", "●空調-", "●人員-", "●其他-"];
-  let editingRecordId = null;
 
-  const PRESET_CASES = [
-    {
-      systemType: "輕軌", category: "●票證-", caseType: "開後送", cardNumber: "",
-      content: "旅客來信反映115.12.07上午10：40-45左右於C29樹德家商站逆行月台欲購買至C21A內惟藝術中心站之25元單程票一張(票號：2026120700058000012)，投入50元後機台僅找零5元，按退幣鈕亦無反應，欲詢問是否能協助退回20元費用，以上煩請輕軌處協助查證，謝謝。【退費站點：R13凹子底站；通話中一旁的C30駐點保全有表示於現場查看機台初步判斷無異常；旅客特徵：女性；通話結束後已先通報行控；已請旅客保留單程票據。】"
-    },
-    {
-      systemType: "捷運", category: "●營運-", caseType: "受傷理賠", cardNumber: "1003102508446872",
-      content: "旅客進線反映115.10.12 上午08:42持一卡通(卡號：1003XXXXXXXX6872)由O5美麗島站搭乘至O2鹽埕埔站，自2號出口電扶梯上樓後，因當時步伐較快，於階梯處不慎踩空跌倒，當下因趕上班故未至服務台通報。後發現患部疼痛，自行前往骨科就診，經診斷為左側臀部、大腿及腳踝處挫傷瘀青，隔日起床後另發現腹部疼痛，就醫檢查亦為挫傷。因需要申請保險理賠，故來電詢問公司是否可開立相關事故證明以及是否符合公共意外責任險理賠資格，以上煩請站務中心及財會處協助查證，謝謝。【旅客特徵：女性綁馬尾、戴眼鏡、穿淺藍色外套及深藍色褲子。】"
-    },
-    {
-      systemType: "輕軌", category: "●空調-", caseType: "開後送", cardNumber: "1003102601955231",
-      content: "旅客來信反映115.12.01下午22:10持TPASS卡(卡號：1003XXXXXXXX5231)，於C5夢時代站搭乘輕軌逆行方向列車，惟上車後(旅客位於最後一節車廂)感到車廂內十分悶熱疑似未開空調，致旅客身體不適，望請協助確認列車空調是否正常運轉，以上煩請維修處協助查證，謝謝。【備註：1.此為旅客意見信箱；2.限辦日期:115.12.08；3.因旅客已下車，未留意車號，依旅客提供時間點列車疑似為12車。】"
-    },
-    {
-      systemType: "捷運", category: "●票證-", caseType: "開後送", cardNumber: "8381078708839798",
-      content: "旅客進線反映115.11.22約下午09：30-10：00之間持悠遊聯名卡(信用卡卡號：5408XXXXXXXX7398；悠遊卡卡號：8381XXXXXXXX9798)搭乘捷運從R17世運站至R10美麗島站，出站時票卡亦有扣款30元，惟近期至新竹搭乘台鐵時遭人員告知鎖卡，望請協助解卡，以上煩請票務中心協助查證，謝謝。【解卡地點：市府轉運站悠遊卡服務中心。】"
-    },
-    {
-      systemType: "捷運", category: "●人員-", caseType: "開後送", cardNumber: "1501102504265129",
-      content: "旅客來信反映與七歲孩子持一卡通(卡號：1501XXXXXXXX5129)於115.12.05上午11：53左右於R12後驛站月台欲搭乘往小港方向列車，當時旅客已經進車廂，孩子一隻腳剛踏進車廂，這時關門警示音響起，孩子受到驚嚇往後退，因與旅客手牽手，將旅客拉往車外，導致孩子僅夾住包包，惟旅客手及腳皆被門夾住，夾住後車門立刻彈開，旅客與孩子沒有受傷，旅客大腿跟小腿都沾到大片黑色的油漬。旅客描述進車廂時有往駕駛長方向看，駕駛長應有發現到旅客及孩子剛要進車廂，旅客希望駕駛長多加留意旅客進出車廂之狀況，並建議車門關閉時、警示音響起後，再次確認旅客是否已上車完畢再關閉車門，以上煩請車務中心協助查證，謝謝。【備註：1、此為旅客意見信箱。2、穿著特徵：旅客：白色點點上衣、淺色牛仔褲；孩子：黑色帽子、淺綠色上衣、淺灰色長褲。3、旅客無提及保險理賠。】"
-    },
-    {
-      systemType: "輕軌", category: "●票證-", caseType: "開後送", cardNumber: "8431813100",
-      content: "旅客進線反映115.11.04-115.12.06期間持新竹敬老悠遊卡(卡號：8431XXXX00)搭乘高雄輕軌(站點已不記得)，近日搭乘台鐵時人員告知遭輕軌鎖卡，因其為外縣市旅客，後續欲透過郵寄解卡，故望請先確認票卡搭乘紀錄，以上煩請輕軌處協助查證，謝謝。"
-    }
-  ];
-
-  const KEYWORD_RULES = [
-    { category: "●票證-", keywords: ["刷卡", "一卡通", "悠遊卡", "加值", "扣款", "定期票", "月票", "退費", "解卡", "票價", "單程票", "鎖卡"] },
-    { category: "●車站設施-", keywords: ["電梯", "電扶梯", "手扶梯", "閘門", "廁所", "洗手間", "售票機", "月台", "漏水"] },
-    { category: "●列車設備-", keywords: ["車門", "廣播", "螢幕", "對講機", "座椅", "拉環", "車廂燈"] },
-    { category: "●空調-", keywords: ["冷氣", "空調", "太冷", "太熱", "悶熱", "溫度"] },
-    { category: "●人員-", keywords: ["站務員", "保全", "司機員", "駕駛長", "態度", "服務人員", "禮貌"] },
-    { category: "●營運-", keywords: ["誤點", "班距", "首班車", "末班車", "遺失", "掉在", "轉乘", "跌倒"] }
-  ];
-
-  function toggleToolbox() {
-    document.getElementById("toolboxDrawer").classList.toggle("show");
+  // 嘿美大頭貼上傳與 localStorage 自動記憶
+  function loadSavedAvatar() {
+    try {
+      const dataUrl = localStorage.getItem(AVATAR_KEY);
+      if (dataUrl) {
+        const img = document.getElementById("hedwigImg");
+        img.src = dataUrl;
+        img.style.display = "block";
+        document.getElementById("avatarPlaceholder").style.display = "none";
+      }
+    } catch (e) {}
   }
-
-  function showToast(message) {
-    const toast = document.getElementById("toast");
-    toast.textContent = message;
-    toast.classList.add("show");
-    clearTimeout(showToast.timer);
-    showToast.timer = setTimeout(() => toast.classList.remove("show"), 2200);
-  }
-
-  function getCleanedText() {
-    return document.getElementById("cleanInput").value.replace(/[\s\u3000]+/g, "");
-  }
-
-  function cleanAndCopyText() {
-    const cleaned = getCleanedText();
-    if (!cleaned) return showToast("⚠️ 請先在清理框貼上文字");
-    document.getElementById("cleanInput").value = cleaned;
-    navigator.clipboard.writeText(cleaned).then(() => showToast("🧹 已清除空格空行並複製！"));
-  }
-
-  function cleanAndInsertText() {
-    const cleaned = getCleanedText();
-    if (!cleaned) return showToast("⚠️ 請先在清理框貼上文字");
-    document.getElementById("cleanInput").value = cleaned;
-    appendText(cleaned);
-    showToast("🧹 已清理並填入左側話務內容！");
-  }
-
-  function applyPresetCase(index) {
-    const preset = PRESET_CASES[index];
-    if (!preset) return;
-    document.getElementById("systemType").value = preset.systemType;
-    document.getElementById("category").value = preset.category;
-    document.getElementById("caseType").value = preset.caseType;
-    document.getElementById("cardNumber").value = preset.cardNumber;
-    document.getElementById("callContent").value = preset.content;
-    updateTemplate();
-    handleCaseTypeChange();
-    validateCard();
-    showToast(`✅ 已套用範例「${preset.category}（${preset.caseType}）」`);
-  }
-
-  function updateClock() {
-    const now = new Date();
-    const y = now.getFullYear();
-    const m = String(now.getMonth() + 1).padStart(2, "0");
-    const d = String(now.getDate()).padStart(2, "0");
-    const h = String(now.getHours()).padStart(2, "0");
-    const min = String(now.getMinutes()).padStart(2, "0");
-    const s = String(now.getSeconds()).padStart(2, "0");
-    document.getElementById("dateLine").textContent = `${y}/${m}/${d}`;
-    document.getElementById("timeLine").textContent = `${h}:${min}:${s}`;
-  }
-
-  function getRecords() {
-    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
-    catch (e) { return []; }
-  }
-
-  function setRecords(records) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-    updateStats();
-  }
-
-  function getNextOrder() {
-    const records = getRecords();
-    return records.length === 0 ? 1 : Math.max(...records.map(r => Number(r.order))) + 1;
-  }
-
-  function updateOrderPreview() {
-    if (editingRecordId) {
-      const target = getRecords().find(r => r.id === editingRecordId);
-      document.getElementById("recordOrder").value = target ? target.order : "";
+  function handleAvatarUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      showToast("⚠️ 請選擇圖片檔案（JPG/PNG）");
       return;
     }
-    document.getElementById("recordOrder").value = getNextOrder();
-  }
-
-  function updateTemplate() {
-    const category = document.getElementById("category").value;
-    document.getElementById("templateText").value = category;
-    document.getElementById("previewTemplate").textContent = category;
-  }
-
-  function handleCaseTypeChange() {
-    const caseType = document.getElementById("caseType").value;
-    document.getElementById("followupReminderWrap").classList.toggle("hidden", caseType !== "開後送");
-    document.getElementById("injuryReminderWrap").classList.toggle("hidden", caseType !== "受傷理賠");
-  }
-
-  function detectKeywords() {
-    const content = document.getElementById("callContent").value;
-    const tipBox = document.getElementById("smartKeywordTip");
-    if (!content.trim()) return tipBox.classList.add("hidden");
-
-    if (content.includes("輕軌")) document.getElementById("systemType").value = "輕軌";
-
-    for (const rule of KEYWORD_RULES) {
-      const matched = rule.keywords.find(kw => content.includes(kw));
-      if (matched) {
-        document.getElementById("category").value = rule.category;
-        updateTemplate();
-        tipBox.classList.remove("hidden");
-        tipBox.innerHTML = `💡 <strong>智慧分類提示</strong>：偵測到關鍵字「<strong>${matched}</strong>」，已自動切換為「<strong>${rule.category}</strong>」。`;
-        return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const dataUrl = e.target.result;
+      try {
+        localStorage.setItem(AVATAR_KEY, dataUrl);
+      } catch (err) {
+        showToast("圖片較大，本次可顯示但重整後可能需重選");
       }
-    }
-    tipBox.classList.add("hidden");
-  }
-
-  function copyTemplate() {
-    const text = document.getElementById("templateText").value;
-    navigator.clipboard.writeText(text).then(() => showToast(`已複製 ${text}`));
-  }
-
-  function insertTemplateToContent() {
-    const textarea = document.getElementById("callContent");
-    const template = document.getElementById("templateText").value;
-    if (!textarea.value.trim()) textarea.value = template;
-    else if (!textarea.value.startsWith(template)) textarea.value = `${template}${textarea.value}`;
-  }
-
-  function appendText(text) {
-    const textarea = document.getElementById("callContent");
-    textarea.value = textarea.value.trim() ? `${textarea.value}\n${text}` : text;
-    detectKeywords();
-  }
-
-  function validateCard() {
-    const value = document.getElementById("cardNumber").value.trim();
-    const box = document.getElementById("cardWarning");
-    if (!value) { box.className = "tip-box hidden"; box.textContent = ""; return; }
-    if (!/^\d+$/.test(value)) { box.className = "tip-box tip-danger"; box.textContent = "⚠️ 卡號格式錯誤：只能輸入純數字，請重新確認。"; return; }
-
-    const len = value.length;
-    const firstDigit = value.charAt(0);
-    if (len === 16 && ["3", "4", "5"].includes(firstDigit)) {
-      box.className = "tip-box tip-danger";
-      box.textContent = "🚨 警示：此 16 碼卡號開頭為 3 / 4 / 5，可能是信用卡號！請向旅客確認電子票證內碼。";
-    } else if (len === 10) {
-      box.className = "tip-box tip-success";
-      box.textContent = "✅ 卡號驗證通過：符合「悠遊卡（10 碼）」標準長度。";
-    } else if (len === 11) {
-      box.className = "tip-box tip-success";
-      box.textContent = "✅ 卡號驗證通過：符合「一卡通（11 碼）」標準長度。";
-    } else if (len === 16) {
-      box.className = "tip-box tip-success";
-      box.textContent = "✅ 卡號驗證通過：符合「悠遊卡／一卡通（16 碼）」標準長度（非信用卡開頭）。";
-    } else {
-      box.className = "tip-box tip-warning";
-      box.textContent = `ℹ️ 目前輸入 ${len} 碼，非悠遊卡（10／16 碼）或一卡通（11／16 碼）常見長度，請再與旅客核對卡面資訊。`;
-    }
-  }
-
-  function saveRecord() {
-    const content = document.getElementById("callContent").value.trim();
-    const template = document.getElementById("templateText").value.trim();
-    if (!content) { showToast("⚠️ 請先輸入話務內容或套用範例再儲存！"); return document.getElementById("callContent").focus(); }
-
-    const now = new Date();
-    const timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
-    const systemType = document.getElementById("systemType").value;
-    const category = document.getElementById("category").value;
-    const caseType = document.getElementById("caseType").value;
-    const cardNumber = document.getElementById("cardNumber").value.trim();
-    const order = getNextOrder();
-
-    const record = {
-      id: Date.now(), order, time: timeStr, systemType, category, caseType, cardNumber,
-      content: content.startsWith("●") ? content : `${template}${content}`,
-      needFollow: ["開後送", "遺失物協尋", "受傷理賠"].includes(caseType),
-      isClosed: false
+      const img = document.getElementById("hedwigImg");
+      img.src = dataUrl;
+      img.style.display = "block";
+      document.getElementById("avatarPlaceholder").style.display = "none";
+      showToast("✅ 已更新並記住大頭貼！");
     };
-
-    const records = getRecords();
-    records.push(record);
-    setRecords(records);
-    renderRecords();
-    resetForm();
-    showToast("✅ 已成功儲存進線紀錄！");
+    reader.readAsDataURL(file);
   }
 
-  function updateRecord() {
-    if (!editingRecordId) return;
-    const content = document.getElementById("callContent").value.trim();
-    if (!content) return showToast("⚠️ 話務內容不可為空白！");
+  let shiftCfg = { s: 7, e: 16, id: "sh0" };
+  try { const sv = JSON.parse(localStorage.getItem(SHIFT_KEY)); if (sv) shiftCfg = sv; } catch (e) {}
+  function setShift(s, e, id) {
+    shiftCfg = { s, e, id }; localStorage.setItem(SHIFT_KEY, JSON.stringify(shiftCfg));
+    ["sh0","sh1","sh2","sh3"].forEach(k => document.getElementById(k).classList.toggle("active", k === id));
+    updCountdown();
+  }
+  function updCountdown() {
+    const now = new Date();
+    const st = new Date(now); st.setHours(shiftCfg.s, 0, 0, 0);
+    const ed = new Date(now); ed.setHours(shiftCfg.e, 0, 0, 0);
+    const fmt = sec => `${String(Math.floor(sec/3600)).padStart(2,"0")}:${String(Math.floor((sec%3600)/60)).padStart(2,"0")}:${String(sec%60).padStart(2,"0")}`;
+    if (now < st) {
+      document.getElementById("cdStatus").textContent = `距 ${String(shiftCfg.s).padStart(2,"0")}:00 上班還有`;
+      document.getElementById("cdClock").textContent = fmt(Math.floor((st-now)/1000));
+      document.getElementById("cdFill").style.width = "0%"; document.getElementById("cdPct").textContent = "0%";
+    } else if (now >= ed) {
+      document.getElementById("cdStatus").textContent = "🎉 已下班，辛苦了！";
+      document.getElementById("cdClock").textContent = "00:00:00";
+      document.getElementById("cdFill").style.width = "100%"; document.getElementById("cdPct").textContent = "100%";
+    } else {
+      const pct = Math.min(100, Math.round(((now-st)/(ed-st))*100));
+      document.getElementById("cdStatus").textContent = `距 ${String(shiftCfg.e).padStart(2,"0")}:00 下班還剩`;
+      document.getElementById("cdClock").textContent = fmt(Math.floor((ed-now)/1000));
+      document.getElementById("cdFill").style.width = `${pct}%`; document.getElementById("cdPct").textContent = `${pct}%`;
+    }
+  }
 
-    const records = getRecords();
-    const target = records.find(r => r.id === editingRecordId);
-    if (!target) return;
+  const PRESET_CASES = [
+    { systemType:"輕軌", category:"●空調-", channelType:"意見信箱", targetUnit:"T2維修", caseType:"開後送", content:"旅客來信反映於XX站搭乘輕軌列車，感到車廂內十分悶熱疑似未開空調，以上煩請維修處協助查證，謝謝。【備註：疑似車號XX車】" },
+    { systemType:"捷運", category:"●票證-", channelType:"進線電話", targetUnit:"T15票務", caseType:"開後送", content:"旅客進線反映持悠遊卡搭乘捷運後，後續搭乘台鐵時遭告知鎖卡，望請協助解卡，以上煩請票務中心協助查證，謝謝。【解卡地點：XX站】" },
+    { systemType:"捷運", category:"●人員-", channelType:"意見信箱", targetUnit:"T13車務", caseType:"開後送", content:"旅客來信反映於XX站月台欲進車廂時，關門警示音響起即關門，希望駕駛長多加留意旅客上下車狀況，以上煩請車務中心協助查證，謝謝。" },
+    { systemType:"捷運", category:"●車站設施-", channelType:"意見信箱", targetUnit:"T14站務", caseType:"開後送", content:"旅客來信反映XX站人員服務十分用心且環境整潔，特此來信表揚予以嘉獎，以上煩請站務中心協助查證，謝謝。" },
+    { systemType:"輕軌", category:"●票證-", channelType:"進線電話", targetUnit:"L1輕軌", caseType:"開後送", content:"旅客進線反映票卡遭輕軌鎖卡，欲申請確認搭乘紀錄及退還解卡費事宜，以上煩請輕軌處協助查證，謝謝。" },
+    { systemType:"捷運", category:"●營運-", channelType:"進線電話", targetUnit:"T14站務", caseType:"受傷理賠", content:"旅客進線反映於XX站內不慎摔傷並已就醫，欲詢問保險理賠申請事宜，以上煩請站務中心及財會處協助查證，謝謝。" },
+    { systemType:"輕軌", category:"●票證-", channelType:"進線電話", targetUnit:"L1輕軌", caseType:"開後送", content:"旅客進線反映於輕軌XX站購票機投入金額後異常未找零，欲申請退費，以上煩請輕軌處協助查證，謝謝。【退費站點：XX站】" },
+    { systemType:"輕軌", category:"●票證-", channelType:"進線電話", targetUnit:"L1輕軌", caseType:"開後送", content:"旅客進線反映於輕軌XX站操作加值機異常未成功入帳，欲申請退費，以上煩請輕軌處協助查證，謝謝。【退費站點：XX站】" }
+  ];
 
-    target.systemType = document.getElementById("systemType").value;
-    target.category = document.getElementById("category").value;
-    target.caseType = document.getElementById("caseType").value;
-    target.cardNumber = document.getElementById("cardNumber").value.trim();
-    target.content = content;
+  const CLOSING_PHRASES = [
+    { tag:"意見信箱", text:"本案【客服中心】已依主辦單位查證結果，E-mail回覆民眾，結案。" },
+    { tag:"致電回覆", text:"本案【客服中心】已依主辦單位查證結果，致電回覆民眾，結案。" },
+    { tag:"簡訊回覆", text:"本案【客服中心】已依主辦單位查證結果，簡訊回覆民眾，結案。" },
+    { tag:"臉書私訊", text:"本案【客服中心】已依主辦單位查證結果，臉書私訊回覆民眾，結案。" },
+    { tag:"交通局陳情", text:"本案【客服中心】已依主辦單位查證結果，回覆予交通局，結案。" },
+    { tag:"不需回覆", text:"本案【客服中心】已有主辦單位查證結果，不需回覆民眾，結案。" },
+    { tag:"受傷理賠公文", text:"本案【客服中心】已依主辦單位查證結果，開立公文，待公文呈核完成後聯繫旅客，先行結案。" }
+  ];
 
-    setRecords(records);
-    renderRecords();
-    cancelEdit();
-    showToast("✅ 紀錄已更新完成！");
+  const SMS_PHRASES = [
+    { tag:"車站領取退費簡訊", text:"您好，有關您加值失敗乙案，經查屬實，*XX/XX起*可持票卡及身份證件至R15生態園區站(服務時間:07:00~22:00)領取100元退費，另因您於加值過程中移開票卡導致加值失敗，建請日後於設備加值未完成前，請勿移動票卡，謝謝。高雄捷運公司敬覆" },
+    { tag:"匯款退費簡訊 (1/2)", text:"您好，有關您加值失敗乙案，經查屬實，煩請將您的匯款帳戶封面(下方墊張白紙，並在空白處簽名及身分證字號)E-mail至以下2個信箱:1. krtc7938888@krtco.com.tw 2. krtc7938888@yahoo.com.tw ，主旨:ATIM加值失敗序號XX之匯款資料。(1/2)" },
+    { tag:"匯款退費簡訊 (2/2)", text:"並請在Mail後進線客服中心07-7938888(服務時間:07:00-23:00)告知客服人員以利匯款退費XX元予您，謝謝。高雄捷運公司敬覆(2/2)" }
+  ];
+
+  const SOP_MORNING = [
+    "早上到班整理小白板",
+    "07:00 統計前日話務進線量（CB202）回報群組",
+    "08:00 開啟總機（17:00 關閉總機）",
+    "08:00 後（假日09:00後）發送退費簡訊",
+    "09:30-10:00 統整早10未結案案件，並於第4、5天上午寄送後送跟催信",
+    "15:30-16:00 印出二線結案單轉交"
+  ];
+  const SOP_AFTERNOON = [
+    "17:00 後登打當日總機報表並擦除小白板",
+    "18:00 前確認 CCMAIL 新進陳情信",
+    "18:00 後確認認同卡與 AVM 退費表",
+    "20:00 登打 R16 旅諮與蜜柑店業績總表",
+    "22:50 彙整後送案件分析表寄主管"
+  ];
+  const SOP_OTHER = [
+    "15:00 左右簽收車站手寫意見表（核對訖點M3與封籤、蓋章押日期、分類建檔）",
+    "意見信箱：處理中/英文版來信並呈核公文",
+    "臉書小編：回覆私訊留言"
+  ];
+
+  function showToast(m) { const t=document.getElementById("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(showToast.t); showToast.t=setTimeout(()=>t.classList.remove("show"),1800); }
+  function toggleToolbox() { document.getElementById("toolboxDrawer").classList.toggle("show"); }
+  function switchMainTab(id, el) { document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active")); el.classList.add("active"); document.querySelectorAll(".tab-panel").forEach(p=>p.classList.remove("active")); document.getElementById(id).classList.add("active"); }
+  function updateClock() { const n=new Date(); document.getElementById("dateLine").textContent=`${n.getFullYear()}/${String(n.getMonth()+1).padStart(2,"0")}/${String(n.getDate()).padStart(2,"0")}`; document.getElementById("timeLine").textContent=`${String(n.getHours()).padStart(2,"0")}:${String(n.getMinutes()).padStart(2,"0")}:${String(n.getSeconds()).padStart(2,"0")}`; }
+  function updateTemplate() { document.getElementById("templateText").value = document.getElementById("category").value; }
+  function copyTemplate() { navigator.clipboard.writeText(document.getElementById("templateText").value).then(()=>showToast("已複製分類前綴")); }
+  function copyById(id) { navigator.clipboard.writeText(document.getElementById(id).value).then(()=>showToast("已複製到剪貼簿")); }
+  function copyText(t) { navigator.clipboard.writeText(t).then(()=>showToast("已複製話術")); }
+  function handleCaseTypeChange() { const v=document.getElementById("caseType").value; document.getElementById("followupReminderWrap").classList.toggle("hidden",v!=="開後送"); document.getElementById("injuryReminderWrap").classList.toggle("hidden",v!=="受傷理賠"); }
+  function appendText(t) { const el=document.getElementById("callContent"); el.value = el.value.trim() ? `${el.value}\n${t}` : t; }
+  function cleanSpaces() { const el=document.getElementById("cleanInput"); el.value=el.value.replace(/[\s\u3000]+/g,""); showToast("已清除空格"); }
+  function convertLineBreaks() { const el=document.getElementById("cleanInput"); el.value=el.value.replace(/\r?\n/g,"<br/>"); showToast("已轉為 <br/>"); }
+  function validateCard() { const v=document.getElementById("cardNumber").value.trim(), b=document.getElementById("cardWarning"); if(!v){b.className="tip-box hidden";return;} if(!/^\d+$/.test(v)){b.className="tip-box tip-danger";b.textContent="⚠️ 只能輸入純數字";return;} if(v.length===16&&["3","4","5"].includes(v[0])){b.className="tip-box tip-danger";b.textContent="🚨 可能是信用卡號！請確認票證內碼";}else if([10,11,16].includes(v.length)){b.className="tip-box tip-success";b.textContent="✅ 符合電子票證常見長度";}else{b.className="tip-box tip-warning";b.textContent=`目前 ${v.length} 碼`;} }
+  function applyPresetCase(i) { const p=PRESET_CASES[i]; document.getElementById("systemType").value=p.systemType; document.getElementById("category").value=p.category; document.getElementById("channelType").value=p.channelType; document.getElementById("targetUnit").value=p.targetUnit; document.getElementById("caseType").value=p.caseType; document.getElementById("callContent").value=p.content; updateTemplate(); handleCaseTypeChange(); showToast("已套用範例"); }
+
+  function getRecs() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]"); } catch(e){ return []; } }
+  function setRecs(r) { localStorage.setItem(STORAGE_KEY, JSON.stringify(r)); updateStats(); }
+  function saveRecord() {
+    const c=document.getElementById("callContent").value.trim(); if(!c) return showToast("⚠️ 請輸入內容（不可空白送出）");
+    const n=new Date(), recs=getRecs();
+    const dateStr = `${n.getFullYear()}/${String(n.getMonth()+1).padStart(2,"0")}/${String(n.getDate()).padStart(2,"0")}`;
+    recs.push({
+      id:Date.now(), order:recs.length+1, date:dateStr,
+      time:`${String(n.getHours()).padStart(2,"0")}:${String(n.getMinutes()).padStart(2,"0")}`,
+      systemType:document.getElementById("systemType").value,
+      category:document.getElementById("category").value,
+      channelType:document.getElementById("channelType").value,
+      targetUnit:document.getElementById("targetUnit").value,
+      caseType:document.getElementById("caseType").value,
+      cardNumber:document.getElementById("cardNumber").value.trim(),
+      content:c, isClosed:false
+    });
+    setRecs(recs); renderRecords(); resetForm(); showToast("✅ 已儲存至瀏覽器（重整不遺失）");
+  }
+  function toggleClose(id) { const recs=getRecs(), t=recs.find(r=>r.id===id); if(t){ t.isClosed=!t.isClosed; setRecs(recs); renderRecords(); } }
+  function deleteRec(id) { if(!confirm("確定刪除這筆紀錄？")) return; setRecs(getRecs().filter(r=>r.id!==id)); renderRecords(); showToast("已刪除"); }
+  function resetForm() { document.getElementById("callContent").value=""; document.getElementById("cardNumber").value=""; document.getElementById("cardWarning").className="tip-box hidden"; }
+  function clearAllRecords() { if(!confirm("確定清空所有紀錄？此動作無法復原。")) return; localStorage.removeItem(STORAGE_KEY); updateStats(); renderRecords(); showToast("已清空全部紀錄"); }
+
+  function exportToCSV() {
+    const recs = getRecs();
+    if (!recs.length) return showToast("⚠️ 目前沒有紀錄可匯出");
+    const esc = v => `"${String(v ?? "").replace(/"/g, '""').replace(/\r?\n/g, " ")}"`;
+    const headers = ["通數","日期","時間","系統別","案件類型","進線管道","轉派單位","處理狀態","票證卡號","狀態","內容紀錄"];
+    const rows = recs.map(r => [r.order, r.date || "", r.time, r.systemType, r.category, r.channelType, r.targetUnit, r.caseType, r.cardNumber ? `'${r.cardNumber}` : "", r.isClosed ? "已結案" : "未結案", r.content].map(esc).join(","));
+    const csvContent = "\uFEFF" + headers.join(",") + "\n" + rows.join("\n");
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const n = new Date();
+    const fname = `捷運客服進線紀錄_${n.getFullYear()}${String(n.getMonth()+1).padStart(2,"0")}${String(n.getDate()).padStart(2,"0")}.csv`;
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = fname; a.click();
+    showToast(`📥 已匯出 ${fname}`);
   }
 
   function updateStats() {
-    const records = getRecords();
-    document.getElementById("statTotal").textContent = records.length;
-    document.getElementById("statMetro").textContent = records.filter(r => r.systemType === "捷運").length;
-    document.getElementById("statLight").textContent = records.filter(r => r.systemType === "輕軌").length;
-    document.getElementById("statPending").textContent = records.filter(r => r.needFollow && !r.isClosed).length;
-    renderCategoryStatsTable(records);
+    const recs=getRecs();
+    document.getElementById("statTotal").textContent=recs.length;
+    document.getElementById("statMetro").textContent=recs.filter(r=>r.systemType==="捷運").length;
+    document.getElementById("statLight").textContent=recs.filter(r=>r.systemType==="輕軌").length;
+    document.getElementById("statPending").textContent=recs.filter(r=>!r.isClosed).length;
+    const mC={}, lC={}; CATEGORIES.forEach(c=>{mC[c]=0;lC[c]=0;});
+    recs.forEach(r=>{ if(CATEGORIES.includes(r.category)){ if(r.systemType==="捷運") mC[r.category]++; else lC[r.category]++; } });
+    document.getElementById("categoryStatsBody").innerHTML = `<tr><th>捷運</th>${CATEGORIES.map(c=>`<td>${mC[c]}</td>`).join("")}<td>${Object.values(mC).reduce((a,b)=>a+b,0)}</td></tr><tr><th>輕軌</th>${CATEGORIES.map(c=>`<td>${lC[c]}</td>`).join("")}<td>${Object.values(lC).reduce((a,b)=>a+b,0)}</td></tr>`;
   }
-
-  function renderCategoryStatsTable(records) {
-    const tbody = document.getElementById("categoryStatsBody");
-    const metroCounts = {}, lightCounts = {};
-    CATEGORIES.forEach(c => { metroCounts[c] = 0; lightCounts[c] = 0; });
-
-    records.forEach(r => {
-      if (CATEGORIES.includes(r.category)) {
-        if (r.systemType === "捷運") metroCounts[r.category]++;
-        if (r.systemType === "輕軌") lightCounts[r.category]++;
-      }
-    });
-
-    const metroSum = CATEGORIES.reduce((acc, c) => acc + metroCounts[c], 0);
-    const lightSum = CATEGORIES.reduce((acc, c) => acc + lightCounts[c], 0);
-
-    tbody.innerHTML =
-      `<tr><th>捷運</th>${CATEGORIES.map(c => `<td>${metroCounts[c]}</td>`).join("")}<td><strong>${metroSum}</strong></td></tr>` +
-      `<tr><th>輕軌</th>${CATEGORIES.map(c => `<td>${lightCounts[c]}</td>`).join("")}<td><strong>${lightSum}</strong></td></tr>` +
-      `<tr><th>合計</th>${CATEGORIES.map(c => `<td>${metroCounts[c] + lightCounts[c]}</td>`).join("")}<td>${metroSum + lightSum}</td></tr>`;
-  }
-
-  function copyStatsTable() {
-    const rows = Array.from(document.querySelectorAll("#categoryStatsTable tr"));
-    const tsv = rows.map(row => Array.from(row.children).map(cell => cell.innerText.trim()).join("\t")).join("\n");
-    navigator.clipboard.writeText(tsv).then(() => showToast("📊 已複製來電統計表！"));
-  }
-
+  function copyStatsTable() { navigator.clipboard.writeText(Array.from(document.querySelectorAll("#categoryStatsTable tr")).map(r=>Array.from(r.children).map(c=>c.innerText).join("\t")).join("\n")).then(()=>showToast("已複製統計表")); }
   function renderRecords() {
-    const container = document.getElementById("recordList");
-    const keyword = document.getElementById("searchInput").value.trim().toLowerCase();
-    const statusFilter = document.getElementById("filterStatus").value;
-    let records = getRecords().filter(r => {
-      const matchKeyword = !keyword || r.content.toLowerCase().includes(keyword) || r.category.toLowerCase().includes(keyword) || (r.cardNumber && r.cardNumber.includes(keyword));
-      if (!matchKeyword) return false;
-      if (statusFilter === "follow") return r.needFollow && !r.isClosed;
-      if (statusFilter === "open") return !r.isClosed;
-      if (statusFilter === "closed") return r.isClosed;
-      return true;
-    });
-
-    records.sort((a, b) => {
-      if (a.isClosed !== b.isClosed) return a.isClosed ? 1 : -1;
-      if (a.needFollow !== b.needFollow) return a.needFollow ? -1 : 1;
-      return a.order - b.order;
-    });
-
-    container.innerHTML = "";
-    if (records.length === 0) {
-      container.innerHTML = `<div class="preview-box" style="grid-column: 1 / -1; text-align:center; color:#64748b;">目前尚無符合條件的進線紀錄，可點擊上方「後送常用範例」或「常用簡短回覆」快速測試！</div>`;
-      return updateOrderPreview();
-    }
-
-    records.forEach(record => {
-      const sysBadge = record.systemType === "捷運" ? `<span class="badge badge-metro">捷運</span>` : `<span class="badge badge-light">輕軌</span>`;
-      const followBadge = (record.needFollow && !record.isClosed) ? `<span class="badge badge-follow">⏳ 待追蹤</span>` : "";
-      const closedBadge = record.isClosed ? `<span class="badge badge-closed">✔ 已結案</span>` : "";
-      const cardInfo = record.cardNumber ? `<div style="font-size:12px; color:#0f4c81; font-weight:700;">💳 票證卡號：${escapeHtml(record.cardNumber)}</div>` : "";
-
-      const cardDiv = document.createElement("div");
-      cardDiv.className = `record-card ${(record.needFollow && !record.isClosed) ? "priority" : ""} ${record.isClosed ? "closed" : ""}`;
-      cardDiv.innerHTML = `
-        <div class="record-top"><span class="record-no">第 ${record.order} 通</span><span class="record-time">🕒 ${escapeHtml(record.time)}</span></div>
-        <div class="record-badges">${sysBadge}<span class="badge badge-cat">${escapeHtml(record.category)}</span><span class="badge badge-case">${escapeHtml(record.caseType)}</span>${followBadge}${closedBadge}</div>
-        ${cardInfo}
-        <div class="record-summary">${escapeHtml(record.content)}</div>
-        <div class="record-actions">
-          <button type="button" class="btn btn-main" onclick="editRecord(${record.id})">修改</button>
-          <button type="button" class="btn btn-sub" onclick="toggleFollow(${record.id})">${record.needFollow ? "取消追蹤" : "標記追蹤"}</button>
-          <button type="button" class="btn btn-teal" onclick="toggleClose(${record.id})">${record.isClosed ? "重開案件" : "結案"}</button>
-          <button type="button" class="btn btn-outline" onclick="copyRecord(${record.id})">複製</button>
-          <button type="button" class="btn btn-danger" onclick="deleteRecord(${record.id})">刪除</button>
+    const kw=document.getElementById("searchInput").value.trim().toLowerCase();
+    const list=getRecs().filter(r=>!kw||r.content.toLowerCase().includes(kw)||(r.cardNumber&&r.cardNumber.includes(kw)));
+    document.getElementById("recordList").innerHTML = list.map(r=>`
+      <div class="record-card ${r.isClosed?"closed":""}">
+        <div class="row" style="justify-content:space-between;"><strong>第 ${r.order} 通</strong> (${r.time}) <span><span class="badge ${r.systemType==="捷運"?"badge-metro":"badge-light"}">${r.systemType}</span>${r.isClosed?`<span class="badge badge-closed">已結案</span>`:""}</span></div>
+        <div style="font-size:12px; color:#475569;">${r.category}｜${r.channelType}｜${r.targetUnit}</div>
+        <div style="font-size:13.5px;">${escapeHtml(r.content)}</div>
+        <div class="row" style="margin-top:4px;">
+          <button type="button" class="btn btn-teal" style="padding:4px 9px; font-size:12px;" onclick="toggleClose(${r.id})">${r.isClosed?"重開":"結案"}</button>
+          <button type="button" class="btn btn-danger" style="padding:4px 9px; font-size:12px;" onclick="deleteRec(${r.id})">刪除</button>
         </div>
-      `;
-      container.appendChild(cardDiv);
-    });
-    updateOrderPreview();
+      </div>`).join("") || `<div class="tip-box">尚無符合條件的紀錄</div>`;
+  }
+  function escapeHtml(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+  function onDocTypeChange() {
+    const t = document.getElementById("docType").value, dEl = document.getElementById("docDate");
+    dEl.value = t === "email" ? "115.12.19" : (t === "form" ? "115.12.16" : "2026.12.17");
+    generateOfficialDoc();
+  }
+  function generateOfficialDoc() {
+    const t = document.getElementById("docType").value;
+    const d = document.getElementById("docDate").value.trim() || (t === "1999" ? "2026.12.17" : (t === "form" ? "115.12.16" : "115.12.19"));
+    const cat = document.getElementById("docCategory").value, s = document.getElementById("docSubject").value.trim();
+    const f = document.getElementById("docForwardNo").value.trim() || "無", c = document.getElementById("docContent").value, r = document.getElementById("docReplyBody").value;
+    let label = t === "form" ? "車站旅客意見表反映事項" : (t === "1999" ? "市府1999人民陳情案件" : "官網旅客意見信箱反映事項");
+    const titleStr = `${d}${label} (${cat}${s})`;
+    document.getElementById("outDocTitle").value = titleStr;
+    document.getElementById("outDocHtml").value = `<div style="font-family:'標楷體',sans-serif;"><p><b>主旨：</b>${titleStr}</p><p><b>內容：</b>${escapeHtml(c).replace(/\n/g,"<br/>")}</p><p><b>後送案編：</b>${escapeHtml(f)}</p><p><b>回覆內容：</b>${escapeHtml(r).replace(/\n/g,"<br/>")}</p></div>`;
+    document.getElementById("outFullReply").value = `您好：\n\n首先感謝您於百忙之中來信予以指教，對於您來信內容，回覆如下：\n\n一、${r}\n\n二、因民眾來信非常踴躍，導致信箱回覆系統忙碌，無法及時回覆各位旅客之來信，為避免造成您之久候，若您尚有其他急需回覆之相關疑問或建議，歡迎您可於服務時間內來電本公司客服話務中心洽詢(07-7938888，服務時間:07:00~23:00)，將有專業、親切之客服人員專人為您提供完整、詳細之服務及解答，謝謝。\n\n三、本公司將以期能提供所有旅客更為安全、可靠、便捷、舒適之大眾運輸服務為目標，再次感謝您對高雄捷運之支持與鼓勵，祝您一切順心愉快。\n\n高雄捷運公司 敬覆\n(本公司之回覆信件帳號為系統自動設定，請勿回信予該帳號，謝謝)`;
   }
 
-  function editRecord(id) {
-    const target = getRecords().find(r => r.id === id);
-    if (!target) return;
-    editingRecordId = id;
-    document.getElementById("systemType").value = target.systemType;
-    document.getElementById("category").value = target.category;
-    document.getElementById("caseType").value = target.caseType;
-    document.getElementById("cardNumber").value = target.cardNumber || "";
-    document.getElementById("callContent").value = target.content;
-    updateTemplate(); handleCaseTypeChange(); validateCard(); updateOrderPreview();
+  function getSopState() { try { return JSON.parse(localStorage.getItem(SOP_KEY) || "{}"); } catch(e){ return {}; } }
+  function toggleSop(key, checked) { const st = getSopState(); st[key] = checked; localStorage.setItem(SOP_KEY, JSON.stringify(st)); }
+  function resetSopChecks() { if(!confirm("確定重置今日所有檢核勾選？")) return; localStorage.removeItem(SOP_KEY); renderPhrasesAndSop(); showToast("已重置勾選狀態"); }
 
-    document.getElementById("editBanner").classList.add("show");
-    document.getElementById("saveBtn").classList.add("hidden");
-    document.getElementById("updateBtn").classList.remove("hidden");
-    document.getElementById("cancelEditBtn").classList.remove("hidden");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  function renderPhrasesAndSop() {
+    document.getElementById("closingPhrasesList").innerHTML = CLOSING_PHRASES.map(p=>`<div class="phrase-item"><div><span class="phrase-tag">${p.tag}</span><div>${p.text}</div></div><button type="button" class="btn btn-outline" onclick="copyText('${p.text}')">複製</button></div>`).join("");
+    document.getElementById("smsPhrasesList").innerHTML = SMS_PHRASES.map(p=>`<div class="phrase-item"><div><span class="phrase-tag">${p.tag}</span><div>${p.text}</div></div><button type="button" class="btn btn-sub" onclick="copyText('${p.text}')">複製</button></div>`).join("");
+    const st = getSopState();
+    const mk = (arr, prefix) => arr.map((t, i) => {
+      const k = `${prefix}_${i}`, ck = !!st[k];
+      return `<label class="sop-item ${ck?"checked":""}"><input type="checkbox" ${ck?"checked":""} onchange="this.parentElement.classList.toggle('checked',this.checked); toggleSop('${k}',this.checked)"><span>${t}</span></label>`;
+    }).join("");
+    document.getElementById("sopMorningList").innerHTML = mk(SOP_MORNING, "m");
+    document.getElementById("sopAfternoonList").innerHTML = mk(SOP_AFTERNOON, "a");
+    document.getElementById("sopOtherList").innerHTML = mk(SOP_OTHER, "o");
   }
 
-  function cancelEdit() {
-    editingRecordId = null;
-    document.getElementById("editBanner").classList.remove("show");
-    document.getElementById("saveBtn").classList.remove("hidden");
-    document.getElementById("updateBtn").classList.add("hidden");
-    document.getElementById("cancelEditBtn").classList.add("hidden");
-    resetForm();
-  }
-
-  function toggleFollow(id) {
-    const records = getRecords();
-    const target = records.find(r => r.id === id);
-    if (!target) return;
-    target.needFollow = !target.needFollow;
-    setRecords(records); renderRecords();
-  }
-
-  function toggleClose(id) {
-    const records = getRecords();
-    const target = records.find(r => r.id === id);
-    if (!target) return;
-    target.isClosed = !target.isClosed;
-    if (target.isClosed) target.needFollow = false;
-    setRecords(records); renderRecords();
-  }
-
-  function copyRecord(id) {
-    const target = getRecords().find(r => r.id === id);
-    if (!target) return;
-    const text = `[第${target.order}通｜${target.time}｜${target.systemType}]\n${target.content}${target.cardNumber ? `\n卡號：${target.cardNumber}` : ""}`;
-    navigator.clipboard.writeText(text).then(() => showToast("已複製單筆紀錄"));
-  }
-
-  function deleteRecord(id) {
-    if (!confirm("確定要刪除這筆進線紀錄嗎？")) return;
-    setRecords(getRecords().filter(r => r.id !== id));
-    if (editingRecordId === id) cancelEdit();
-    renderRecords(); showToast("已刪除紀錄");
-  }
-
-  function copyAllRecords() {
-    const records = getRecords().sort((a, b) => a.order - b.order);
-    if (!records.length) return showToast("目前沒有紀錄可複製");
-    const text = records.map(r => `【第${r.order}通】${r.time}｜${r.systemType}｜${r.category}｜${r.isClosed ? "已結案" : "處理中"}\n${r.content}${r.cardNumber ? `\n卡號：${r.cardNumber}` : ""}`).join("\n\n==============================\n\n");
-    navigator.clipboard.writeText(text).then(() => showToast("已複製全部進線紀錄"));
-  }
-
-  function clearAllRecords() {
-    if (!confirm("確定要清空所有進線紀錄嗎？此動作無法復原！")) return;
-    localStorage.removeItem(STORAGE_KEY);
-    cancelEdit(); updateStats(); renderRecords(); showToast("已清空全部紀錄");
-  }
-
-  function resetForm() {
-    if (!editingRecordId) {
-      document.getElementById("systemType").value = "捷運";
-      document.getElementById("category").value = "●營運-";
-      document.getElementById("caseType").value = "一般諮詢";
-    }
-    document.getElementById("cardNumber").value = "";
-    document.getElementById("callContent").value = "";
-    document.getElementById("cardWarning").className = "tip-box hidden";
-    document.getElementById("smartKeywordTip").className = "tip-box hidden";
-    updateTemplate(); handleCaseTypeChange(); updateOrderPreview();
-  }
-
-  function escapeHtml(str) {
-    return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  }
-
-  updateClock();
-  setInterval(updateClock, 1000);
-  updateTemplate();
-  handleCaseTypeChange();
-  updateStats();
-  renderRecords();
+  loadSavedAvatar();
+  updateClock(); setInterval(updateClock, 1000);
+  setShift(shiftCfg.s, shiftCfg.e, shiftCfg.id); setInterval(updCountdown, 1000);
+  updateTemplate(); updateStats(); renderRecords(); generateOfficialDoc(); renderPhrasesAndSop();
 </script>
+<!-- 程式碼完整結尾標記 -->
 </body>
 </html>
