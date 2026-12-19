@@ -21,7 +21,7 @@
     background: linear-gradient(135deg, #0f4c81 0%, #1e6091 100%);
     color: #fff; border-radius: 18px; padding: 18px 24px;
     box-shadow: 0 8px 20px rgba(15, 76, 129, 0.15);
-    position: relative; min-height: 92px;
+    position: relative; min-height: 98px;
     display: flex; flex-direction: column; justify-content: center; align-items: center;
   }
   #clockBox {
@@ -37,6 +37,27 @@
     border-radius: 12px; padding: 9px 14px; font-size: 13.5px; font-weight: 700; cursor: pointer;
   }
   .toolbox-toggle-btn:hover { background: rgba(255,255,255,0.3); }
+
+  /* 標題與可點擊上傳的嘿美圓形大頭貼 */
+  .brand-title-wrap {
+    display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap;
+  }
+  .avatar-uploader {
+    position: relative; width: 58px; height: 58px; border-radius: 50%;
+    border: 3px solid rgba(255, 255, 255, 0.92);
+    background: rgba(255,255,255,0.2);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    cursor: pointer; overflow: hidden;
+    display: flex; justify-content: center; align-items: center;
+    flex-shrink: 0; transition: transform 0.2s;
+  }
+  .avatar-uploader:hover { transform: scale(1.06); }
+  .avatar-uploader img { width: 100%; height: 100%; object-fit: cover; display: none; }
+  .avatar-placeholder { font-size: 26px; line-height: 1; }
+  .avatar-hint {
+    font-size: 11px; color: #e2e8f0; margin-top: 2px; cursor: pointer; text-decoration: underline;
+  }
+
   h1 { margin: 0; text-align: center; font-size: 24px; font-weight: 700; }
   .subtitle { font-size: 13px; color: #cbd5e1; margin-top: 3px; text-align: center; }
 
@@ -158,26 +179,31 @@
   .toast { position: fixed; right: 20px; bottom: 20px; z-index: 9999; background: #0f4c81; color: #fff; padding: 10px 16px; border-radius: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: 0.2s; }
   .toast.show { opacity: 1; }
 
-  /* 手機版 RWD 強化：避免按鈕重疊與水平捲軸 */
   @media (max-width: 1100px) { .grid-2 { grid-template-columns: 1fr; } .toolbox-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 768px) {
     body { padding: 10px; }
     #clockBox, .top-right-btns { position: static; width: 100%; justify-content: center; text-align: center; margin-bottom: 8px; }
     h1 { font-size: 20px; }
+    .avatar-uploader { width: 48px; height: 48px; }
     .main-tabs { grid-template-columns: repeat(2, 1fr); }
     .grid-4, .grid-3, .stats-bar, .template-grid, .toolbox-grid { grid-template-columns: 1fr; }
     .countdown-strip { flex-direction: column; align-items: flex-start; }
   }
-  @media (max-width: 480px) {
-    .main-tabs { grid-template-columns: 1fr; }
-  }
+  @media (max-width: 480px) { .main-tabs { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 
   <div class="top-wrapper">
     <div id="clockBox"><div id="dateLine">載入中...</div><div id="timeLine">--:--:--</div></div>
-    <h1>🚇 捷運客服案件智慧整理與公文工作站</h1>
+    <div class="brand-title-wrap">
+      <label class="avatar-uploader" title="點擊更換／上傳大頭貼（自動存於瀏覽器，免另外上傳圖檔）">
+        <input type="file" id="avatarInput" accept="image/*" style="display:none;" onchange="handleAvatarUpload(event)">
+        <img id="hedwigImg" alt="嘿美大頭貼">
+        <span class="avatar-placeholder" id="avatarPlaceholder">🦉</span>
+      </label>
+      <h1>🚇 捷運客服案件智慧整理與公文工作站</h1>
+    </div>
     <div class="subtitle">進線建檔・下班倒數・公文回覆稿產生器・結案話術庫・班別作業SOP・自動存檔與CSV匯出</div>
     <div class="top-right-btns">
       <button type="button" class="toolbox-toggle-btn" onclick="toggleToolbox()">🧰 常用工具包</button>
@@ -241,7 +267,7 @@
       <button type="button" class="tab-btn" onclick="switchMainTab('tab-sop', this)">📋 4. 班別業務與作業SOP</button>
     </nav>
 
-    <!-- 分頁 1：進線紀錄與 CSV 匯出 -->
+    <!-- 分頁 1 -->
     <div id="tab-record" class="tab-panel active">
       <div class="stats-bar">
         <div class="stat-card"><span class="stat-label">📋 今日總案件數</span><span class="stat-value" id="statTotal">0</span></div>
@@ -329,7 +355,7 @@
       </div>
     </div>
 
-    <!-- 分頁 2：公文與回覆稿產生器 -->
+    <!-- 分頁 2 -->
     <div id="tab-doc" class="tab-panel">
       <div class="grid-2">
         <div class="card">
@@ -387,7 +413,7 @@
       </div>
     </div>
 
-    <!-- 分頁 3：話術庫 -->
+    <!-- 分頁 3 -->
     <div id="tab-phrases" class="tab-panel">
       <div class="grid-2">
         <div class="card"><h2>💬 後送平台結案話術庫</h2><div id="closingPhrasesList"></div></div>
@@ -395,7 +421,7 @@
       </div>
     </div>
 
-    <!-- 分頁 4：SOP 與提醒事項 -->
+    <!-- 分頁 4 -->
     <div id="tab-sop" class="tab-panel">
       <div class="grid-2">
         <div class="card">
@@ -421,16 +447,50 @@
   <div id="toast" class="toast"></div>
 
 <script>
-  // ====== 本地端儲存（localStorage）鍵名管理 ======
   const STORAGE_KEY = "metroServiceCases_v11";
   const SHIFT_KEY = "metroShift_v1";
   const SOP_KEY = "metroSopChecks_v1";
+  const AVATAR_KEY = "metroAvatarBase64_v1";
   const CATEGORIES = ["●營運-", "●票證-", "●車站設施-", "●列車設備-", "●空調-", "●人員-", "●其他-"];
 
-  // 四班別下班倒數
+  // 嘿美大頭貼上傳與 localStorage 自動記憶
+  function loadSavedAvatar() {
+    try {
+      const dataUrl = localStorage.getItem(AVATAR_KEY);
+      if (dataUrl) {
+        const img = document.getElementById("hedwigImg");
+        img.src = dataUrl;
+        img.style.display = "block";
+        document.getElementById("avatarPlaceholder").style.display = "none";
+      }
+    } catch (e) {}
+  }
+  function handleAvatarUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      showToast("⚠️ 請選擇圖片檔案（JPG/PNG）");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const dataUrl = e.target.result;
+      try {
+        localStorage.setItem(AVATAR_KEY, dataUrl);
+      } catch (err) {
+        showToast("圖片較大，本次可顯示但重整後可能需重選");
+      }
+      const img = document.getElementById("hedwigImg");
+      img.src = dataUrl;
+      img.style.display = "block";
+      document.getElementById("avatarPlaceholder").style.display = "none";
+      showToast("✅ 已更新並記住大頭貼！");
+    };
+    reader.readAsDataURL(file);
+  }
+
   let shiftCfg = { s: 7, e: 16, id: "sh0" };
   try { const sv = JSON.parse(localStorage.getItem(SHIFT_KEY)); if (sv) shiftCfg = sv; } catch (e) {}
-
   function setShift(s, e, id) {
     shiftCfg = { s, e, id }; localStorage.setItem(SHIFT_KEY, JSON.stringify(shiftCfg));
     ["sh0","sh1","sh2","sh3"].forEach(k => document.getElementById(k).classList.toggle("active", k === id));
@@ -520,7 +580,6 @@
   function validateCard() { const v=document.getElementById("cardNumber").value.trim(), b=document.getElementById("cardWarning"); if(!v){b.className="tip-box hidden";return;} if(!/^\d+$/.test(v)){b.className="tip-box tip-danger";b.textContent="⚠️ 只能輸入純數字";return;} if(v.length===16&&["3","4","5"].includes(v[0])){b.className="tip-box tip-danger";b.textContent="🚨 可能是信用卡號！請確認票證內碼";}else if([10,11,16].includes(v.length)){b.className="tip-box tip-success";b.textContent="✅ 符合電子票證常見長度";}else{b.className="tip-box tip-warning";b.textContent=`目前 ${v.length} 碼`;} }
   function applyPresetCase(i) { const p=PRESET_CASES[i]; document.getElementById("systemType").value=p.systemType; document.getElementById("category").value=p.category; document.getElementById("channelType").value=p.channelType; document.getElementById("targetUnit").value=p.targetUnit; document.getElementById("caseType").value=p.caseType; document.getElementById("callContent").value=p.content; updateTemplate(); handleCaseTypeChange(); showToast("已套用範例"); }
 
-  // ====== 進線紀錄 CRUD ＋ 一鍵匯出 CSV ======
   function getRecs() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]"); } catch(e){ return []; } }
   function setRecs(r) { localStorage.setItem(STORAGE_KEY, JSON.stringify(r)); updateStats(); }
   function saveRecord() {
@@ -545,7 +604,6 @@
   function resetForm() { document.getElementById("callContent").value=""; document.getElementById("cardNumber").value=""; document.getElementById("cardWarning").className="tip-box hidden"; }
   function clearAllRecords() { if(!confirm("確定清空所有紀錄？此動作無法復原。")) return; localStorage.removeItem(STORAGE_KEY); updateStats(); renderRecords(); showToast("已清空全部紀錄"); }
 
-  // 進階功能：一鍵匯出 CSV（含 UTF-8 BOM 防 Excel 亂碼）
   function exportToCSV() {
     const recs = getRecs();
     if (!recs.length) return showToast("⚠️ 目前沒有紀錄可匯出");
@@ -588,7 +646,6 @@
   }
   function escapeHtml(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 
-  // ====== 公文產生器 ======
   function onDocTypeChange() {
     const t = document.getElementById("docType").value, dEl = document.getElementById("docDate");
     dEl.value = t === "email" ? "115.12.19" : (t === "form" ? "115.12.16" : "2026.12.17");
@@ -606,7 +663,6 @@
     document.getElementById("outFullReply").value = `您好：\n\n首先感謝您於百忙之中來信予以指教，對於您來信內容，回覆如下：\n\n一、${r}\n\n二、因民眾來信非常踴躍，導致信箱回覆系統忙碌，無法及時回覆各位旅客之來信，為避免造成您之久候，若您尚有其他急需回覆之相關疑問或建議，歡迎您可於服務時間內來電本公司客服話務中心洽詢(07-7938888，服務時間:07:00~23:00)，將有專業、親切之客服人員專人為您提供完整、詳細之服務及解答，謝謝。\n\n三、本公司將以期能提供所有旅客更為安全、可靠、便捷、舒適之大眾運輸服務為目標，再次感謝您對高雄捷運之支持與鼓勵，祝您一切順心愉快。\n\n高雄捷運公司 敬覆\n(本公司之回覆信件帳號為系統自動設定，請勿回信予該帳號，謝謝)`;
   }
 
-  // ====== 話術庫與 SOP（勾選狀態自動存入 localStorage） ======
   function getSopState() { try { return JSON.parse(localStorage.getItem(SOP_KEY) || "{}"); } catch(e){ return {}; } }
   function toggleSop(key, checked) { const st = getSopState(); st[key] = checked; localStorage.setItem(SOP_KEY, JSON.stringify(st)); }
   function resetSopChecks() { if(!confirm("確定重置今日所有檢核勾選？")) return; localStorage.removeItem(SOP_KEY); renderPhrasesAndSop(); showToast("已重置勾選狀態"); }
@@ -624,6 +680,7 @@
     document.getElementById("sopOtherList").innerHTML = mk(SOP_OTHER, "o");
   }
 
+  loadSavedAvatar();
   updateClock(); setInterval(updateClock, 1000);
   setShift(shiftCfg.s, shiftCfg.e, shiftCfg.id); setInterval(updCountdown, 1000);
   updateTemplate(); updateStats(); renderRecords(); generateOfficialDoc(); renderPhrasesAndSop();
