@@ -33,7 +33,7 @@
 
   .hud-top { position: fixed; top: 12px; left: 14px; right: 14px; z-index: 100; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; pointer-events: none; }
   .hud-pill { pointer-events: auto; background: rgba(255,255,255,0.14); backdrop-filter: blur(8px); border: 1px solid rgba(255,204,213,0.4); border-radius: 999px; padding: 6px 14px; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; }
-  .hud-btn { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.3); border-radius: 999px; padding: 4px 11px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .hud-btn { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.3); border-radius: 999px; padding: 4px 11px; font-size: 12px; font-weight: 700; cursor: pointer; transition: 0.2s; }
   .hud-btn.active { background: #ff8fa3; border-color: #ff8fa3; color: #1a0b24; }
 
   .galaxy-hub { position: relative; z-index: 2; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 76px 12px 64px; }
@@ -112,24 +112,19 @@
   .q-opt { width: 100%; text-align: left; background: #fff; border: 2px solid #e6cfc3; border-radius: 10px; padding: 10px 14px; margin-top: 8px; font-weight: 700; cursor: pointer; }
   .q-opt.ok { background: #d1fae5; border-color: var(--mint); } .q-opt.ng { background: #fee2e2; border-color: #ef4444; }
 
-  /* 6x6 甜點數獨 */
   .sudoku-6 { display: grid; grid-template-columns: repeat(6, 54px); gap: 5px; justify-content: center; margin: 14px auto; }
   .su-cell { width: 54px; height: 54px; border-radius: 10px; border: 2px solid #e6cfc3; background: #fffaf5; font-size: 26px; display: flex; justify-content: center; align-items: center; cursor: pointer; user-select: none; }
   .su-cell.fixed { background: #ffe6eb; border-color: #f48fb1; cursor: default; }
-  .su-cell.br-r { margin-right: 6px; }
-  .su-cell.br-b { margin-bottom: 6px; }
+  .su-cell.br-r { margin-right: 6px; } .su-cell.br-b { margin-bottom: 6px; }
 
-  /* 喵音記憶力 */
   .seq-grid { display: grid; grid-template-columns: repeat(2, 130px); gap: 12px; justify-content: center; margin: 16px auto; }
   .seq-pad { height: 110px; border-radius: 18px; border: 3px solid #f0d5c8; background: #fffaf5; font-size: 42px; cursor: pointer; }
   .seq-pad.lit { background: #fde047; border-color: #f59e0b; box-shadow: 0 0 24px #fbbf24; }
 
-  /* 塔羅牌 */
   .tarot-spread { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin: 16px 0; }
   .t-card { width: 148px; height: 224px; border-radius: 16px; cursor: pointer; background: linear-gradient(145deg,#4c1d45,#d94e67); border: 3px solid #fde047; color: #fff; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 12px; text-align: center; }
   .t-card.revealed { background: #fff8f3; color: var(--text-dark); border-color: var(--berry); }
 
-  /* 貓咪猜密碼（1A2B 邏輯推理） */
   .mm-slots { display: flex; justify-content: center; gap: 12px; margin: 14px 0; }
   .mm-slot { width: 64px; height: 64px; border-radius: 16px; border: 3px dashed #f48fb1; background: #fffaf5; font-size: 32px; display: flex; justify-content: center; align-items: center; cursor: pointer; }
   .mm-palette { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 12px 0; }
@@ -158,13 +153,13 @@
 <div class="hud-top" id="hudTop">
   <div class="hud-pill">🐱 Chiu Chiu 貓咪甜點小舖｜點選貓耳圓球開玩</div>
   <div class="hud-pill">
-    <button type="button" class="hud-btn" onclick="setTheme('purr', this)">晚安呼嚕</button>
+    <button type="button" class="hud-btn active" onclick="setTheme('purr', this)">晚安呼嚕</button>
     <button type="button" class="hud-btn" onclick="setTheme('morning', this)">草莓晨光</button>
     <button type="button" class="hud-btn" onclick="setTheme('noon', this)">奶油午茶</button>
     <button type="button" class="hud-btn active" id="orbitToggle" onclick="toggleOrbit()">漫步：開</button>
     <button type="button" class="hud-btn" id="purrBtn" onclick="togglePurr()">呼嚕音：關</button>
     <button type="button" class="hud-btn" id="bgmBtn" onclick="toggleBgm()">貓鈴樂：關</button>
-    <button type="button" class="hud-btn" id="sfxBtn" onclick="toggleSfx()">喵音效：開</button>
+    <button type="button" class="hud-btn active" id="sfxBtn" onclick="toggleSfx()">喵音效：開</button>
   </div>
 </div>
 
@@ -242,7 +237,6 @@
         <div class="q-box" id="qBox"></div>
       </div>
 
-      <!-- 升級：6x6 甜點大數獨 -->
       <div id="p6" class="panel">
         <div class="bar-row"><h3>🍰 甜點 6×6 大數獨</h3><div style="display:flex; gap:6px;"><button class="btn-sub" onclick="checkSudoku()">🐾 檢查答案</button><button class="btn-main" onclick="initSudoku()">換新盤面</button></div></div>
         <p style="text-align:center; margin:0; font-size:13.5px;">點擊空格循環切換 🧈 / 🍓 / 🍪 / 🐱 / 🐟 / 🍵，讓<strong>每行、每列、每個 2×3 區塊</strong>都不重複！</p>
@@ -261,7 +255,6 @@
         <div id="tarotResult" style="text-align:center;"></div>
       </div>
 
-      <!-- 新增：貓咪猜密碼（1A2B 邏輯推理） -->
       <div id="p9" class="panel">
         <div class="bar-row">
           <h3>🔐 貓咪猜密碼（1A2B 邏輯推理）</h3>
@@ -286,7 +279,7 @@
 <div id="toast" class="toast"></div>
 
 <script>
-  const KEY = "chiuChiuCatShop_v4";
+  const KEY = "chiuChiuCatShop_v5";
   let sfxOn = true, orbitOn = true, orbitPaused = false, purrOn = false, bgmOn = false, purrCtx = null, bgmTimer = null;
   let app = { score: 0, pets: 0 };
   try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) app = { ...app, ...s }; } catch (e) {}
@@ -294,28 +287,71 @@
   function addPts(n) { app.score += n; saveApp(); }
   function toast(m) { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 2000); }
 
+  // 更柔和的「喵嗚」聲（若有上傳無版權 meow.mp3 到同資料夾會優先播放真實貓叫，否則使用柔和低通濾波合成音）
   function meow(high = false) {
     if (!sfxOn) return;
-    try {
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = "triangle"; const b = high ? 620 : 480;
-      o.frequency.setValueAtTime(b, ctx.currentTime); o.frequency.exponentialRampToValueAtTime(b+240, ctx.currentTime+0.12); o.frequency.exponentialRampToValueAtTime(b-60, ctx.currentTime+0.28);
-      g.gain.setValueAtTime(0.09, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+0.3);
-      o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime+0.3);
-    } catch (e) {}
+    const realMeow = new Audio("meow.mp3");
+    realMeow.volume = 0.55;
+    realMeow.play().catch(() => {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+        o.type = "sine";
+        f.type = "lowpass";
+        f.frequency.value = 1800;
+        const base = high ? 580 : 460;
+        o.frequency.setValueAtTime(base, ctx.currentTime);
+        o.frequency.exponentialRampToValueAtTime(base + 220, ctx.currentTime + 0.14);
+        o.frequency.exponentialRampToValueAtTime(base - 50, ctx.currentTime + 0.34);
+        g.gain.setValueAtTime(0.001, ctx.currentTime);
+        g.gain.linearRampToValueAtTime(0.11, ctx.currentTime + 0.06);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.36);
+        o.connect(f); f.connect(g); g.connect(ctx.destination);
+        o.start(); o.stop(ctx.currentTime + 0.38);
+      } catch (e) {}
+    });
   }
-  function toggleSfx() { sfxOn = !sfxOn; document.getElementById("sfxBtn").textContent = sfxOn ? "喵音效：開" : "喵音效：關"; }
+
+  // 修復：切換「喵音效」時同步切換按鈕顏色（active）
+  function toggleSfx() {
+    sfxOn = !sfxOn;
+    const btn = document.getElementById("sfxBtn");
+    btn.textContent = sfxOn ? "喵音效：開" : "喵音效：關";
+    btn.classList.toggle("active", sfxOn);
+    if (sfxOn) meow(true);
+  }
+
+  // 升級：柔和低頻濾波版貓咪呼嚕音（不再像刺耳電流雜音）
   function togglePurr() {
     const b = document.getElementById("purrBtn");
     if (!purrOn) {
       purrCtx = new (window.AudioContext || window.webkitAudioContext)();
-      const o = purrCtx.createOscillator(), l = purrCtx.createOscillator(), lg = purrCtx.createGain(), mg = purrCtx.createGain();
-      o.type = "sawtooth"; o.frequency.value = 26; l.frequency.value = 2.2; lg.gain.value = 0.03; mg.gain.value = 0.035;
-      l.connect(lg); lg.connect(mg.gain); o.connect(mg); mg.connect(purrCtx.destination); o.start(); l.start();
+      const o = purrCtx.createOscillator();
+      const filter = purrCtx.createBiquadFilter();
+      const lfo = purrCtx.createOscillator();
+      const lg = purrCtx.createGain();
+      const mg = purrCtx.createGain();
+
+      o.type = "sine";
+      o.frequency.value = 52;
+      filter.type = "lowpass";
+      filter.frequency.value = 140;
+
+      lfo.type = "sine";
+      lfo.frequency.value = 1.6;
+      lg.gain.value = 0.04;
+      mg.gain.value = 0.05;
+
+      lfo.connect(lg); lg.connect(mg.gain);
+      o.connect(filter); filter.connect(mg); mg.connect(purrCtx.destination);
+      o.start(); lfo.start();
       purrOn = true; b.textContent = "呼嚕音：開"; b.classList.add("active");
-    } else { if (purrCtx) purrCtx.close(); purrOn = false; b.textContent = "呼嚕音：關"; b.classList.remove("active"); }
+    } else {
+      if (purrCtx) purrCtx.close();
+      purrOn = false; b.textContent = "呼嚕音：關"; b.classList.remove("active");
+    }
   }
+
   function toggleBgm() {
     const b = document.getElementById("bgmBtn");
     if (!bgmOn) {
