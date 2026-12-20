@@ -3,547 +3,688 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chiu Chiu 貓咪甜點小舖</title>
+<title>捷運客服案件智慧整理與公文工作站</title>
 <style>
   :root {
-    --sky-1: #1f122d; --sky-2: #3d1f4f; --sky-3: #12091c;
-    --berry: #d94e67; --berry-dark: #b8374e; --cream: #fff8f3;
-    --text-dark: #4a3525; --mint: #10b981;
+    --bg-main: #eef2f6; --text-main: #1e293b; --text-sub: #475569;
+    --card-form: #ffffff; --card-preview: #f8fafc; --border-soft: #cbd5e1;
+    --accent-primary: #0f4c81; --accent-secondary: #2b6cb0;
+    --accent-teal: #0d9488; --accent-amber: #d97706; --accent-danger: #dc2626;
   }
-  body.theme-morning { --sky-1: #5a385c; --sky-2: #e89cb1; --sky-3: #362045; }
-  body.theme-noon { --sky-1: #2b4c6f; --sky-2: #60a5fa; --sky-3: #152840; }
-  body.theme-purr { --sky-1: #140b24; --sky-2: #2b1542; --sky-3: #090412; }
   * { box-sizing: border-box; }
   body {
-    margin: 0; padding: 0; min-height: 100vh;
     font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
-    background: radial-gradient(circle at 50% 45%, var(--sky-2) 0%, var(--sky-1) 52%, var(--sky-3) 100%);
-    color: #fff; overflow-x: hidden; transition: background 0.6s;
+    background: var(--bg-main); margin: 0; padding: 16px; color: var(--text-main); line-height: 1.6;
   }
-  .stars {
-    position: fixed; inset: 0; pointer-events: none; z-index: 0;
-    background-image:
-      radial-gradient(2px 2px at 15% 20%, #fff, transparent),
-      radial-gradient(1.5px 1.5px at 78% 14%, #ffe4e6, transparent),
-      radial-gradient(2px 2px at 42% 72%, #fef3c7, transparent),
-      radial-gradient(2px 2px at 25% 85%, #fff, transparent);
-    background-size: 320px 320px; animation: twinkle 5s infinite alternate;
+  .top-wrapper {
+    max-width: 1440px; margin: 0 auto 14px auto;
+    background: linear-gradient(135deg, #0f4c81 0%, #1e6091 100%);
+    color: #fff; border-radius: 18px; padding: 18px 24px;
+    box-shadow: 0 8px 20px rgba(15, 76, 129, 0.15);
+    position: relative; min-height: 98px;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
   }
-  @keyframes twinkle { 0% { opacity: 0.5; } 100% { opacity: 1; } }
-
-  .hud-top { position: fixed; top: 12px; left: 14px; right: 14px; z-index: 100; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; pointer-events: none; }
-  .hud-pill { pointer-events: auto; background: rgba(255,255,255,0.14); backdrop-filter: blur(8px); border: 1px solid rgba(255,204,213,0.4); border-radius: 999px; padding: 6px 14px; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; }
-  .hud-btn { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.3); border-radius: 999px; padding: 4px 11px; font-size: 12px; font-weight: 700; cursor: pointer; transition: 0.2s; }
-  .hud-btn.active { background: #ff8fa3; border-color: #ff8fa3; color: #1a0b24; }
-
-  .galaxy-hub { position: relative; z-index: 2; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 76px 12px 64px; }
-  .solar-stage { position: relative; width: 760px; height: 480px; max-width: 100%; display: flex; justify-content: center; align-items: center; }
-  .orbit-ring { position: absolute; border: 1.5px dashed rgba(255,204,213,0.28); border-radius: 50%; pointer-events: none; }
-  .ring-1 { width: 280px; height: 180px; } .ring-2 { width: 470px; height: 300px; } .ring-3 { width: 690px; height: 430px; }
-
-  .sun-cat {
-    position: relative; z-index: 15; width: 112px; height: 112px; border-radius: 50%;
-    background: radial-gradient(circle at 32% 30%, #ffe6eb, #f48fb1 68%, #d94e67);
-    box-shadow: 0 0 40px rgba(244,143,177,0.72); border: 3px solid rgba(255,255,255,0.65);
-    display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: pointer; user-select: none;
+  #clockBox {
+    position: absolute; top: 14px; left: 20px; padding: 7px 14px;
+    background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 12px; text-align: left;
   }
-  .sun-cat::before, .sun-cat::after { content: ""; position: absolute; top: -11px; border-left: 13px solid transparent; border-right: 13px solid transparent; border-bottom: 22px solid #ffccd5; }
-  .sun-cat::before { left: 12px; transform: rotate(-20deg); } .sun-cat::after { right: 12px; transform: rotate(20deg); }
-  .sun-cat .icon { font-size: 44px; line-height: 1; } .sun-cat .tag { font-size: 11px; font-weight: 800; color: #5c192b; }
+  #dateLine { font-size: 13px; color: #e2e8f0; }
+  #timeLine { font-size: 20px; font-weight: 700; color: #fff; }
+  .top-right-btns { position: absolute; top: 16px; right: 20px; display: flex; gap: 8px; }
+  .toolbox-toggle-btn {
+    background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 12px; padding: 9px 14px; font-size: 13.5px; font-weight: 700; cursor: pointer;
+  }
+  .toolbox-toggle-btn:hover { background: rgba(255,255,255,0.3); }
 
-  .planet-node { position: absolute; z-index: 20; cursor: pointer; display: flex; flex-direction: column; align-items: center; transform: translate(-50%,-50%); transition: transform 0.2s; user-select: none; }
-  .planet-node:hover { transform: translate(-50%,-50%) scale(1.16); z-index: 30; }
-  .p-orb { width: 66px; height: 66px; border-radius: 50%; position: relative; display: flex; justify-content: center; align-items: center; font-size: 28px; box-shadow: inset -8px -8px 16px rgba(0,0,0,0.3), 0 0 18px rgba(255,204,213,0.38); border: 2px solid rgba(255,255,255,0.4); }
-  .p-orb::before, .p-orb::after { content: ""; position: absolute; top: -7px; border-left: 8px solid transparent; border-right: 8px solid transparent; border-bottom: 13px solid #ffccd5; pointer-events: none; }
-  .p-orb::before { left: 7px; transform: rotate(-22deg); } .p-orb::after { right: 7px; transform: rotate(22deg); }
-  .p-label { margin-top: 5px; background: rgba(255,248,243,0.96); color: #4a3525; padding: 2px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800; white-space: nowrap; border: 1px solid #f48fb1; }
+  /* 標題與可點擊上傳的嘿美圓形大頭貼 */
+  .brand-title-wrap {
+    display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap;
+  }
+  .avatar-uploader {
+    position: relative; width: 58px; height: 58px; border-radius: 50%;
+    border: 3px solid rgba(255, 255, 255, 0.92);
+    background: rgba(255,255,255,0.2);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    cursor: pointer; overflow: hidden;
+    display: flex; justify-content: center; align-items: center;
+    flex-shrink: 0; transition: transform 0.2s;
+  }
+  .avatar-uploader:hover { transform: scale(1.06); }
+  .avatar-uploader img { width: 100%; height: 100%; object-fit: cover; display: none; }
+  .avatar-placeholder { font-size: 26px; line-height: 1; }
+  .avatar-hint {
+    font-size: 11px; color: #e2e8f0; margin-top: 2px; cursor: pointer; text-decoration: underline;
+  }
 
-  .magic-box { position: fixed; top: 82px; left: 24px; z-index: 40; cursor: pointer; display: flex; flex-direction: column; align-items: center; }
-  .mb-ring { width: 58px; height: 58px; border-radius: 18px; background: linear-gradient(135deg,#f59e0b,#d97706); border: 3px solid #fef3c7; display: flex; justify-content: center; align-items: center; font-size: 28px; }
-  .hud-bottom { position: fixed; bottom: 12px; left: 14px; right: 14px; z-index: 100; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; pointer-events: none; }
+  h1 { margin: 0; text-align: center; font-size: 24px; font-weight: 700; }
+  .subtitle { font-size: 13px; color: #cbd5e1; margin-top: 3px; text-align: center; }
 
-  .mobile-grid { display: none; width: 100%; max-width: 520px; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
-  .m-card { background: rgba(255,255,255,0.14); border: 1.5px solid rgba(255,204,213,0.45); border-radius: 16px; padding: 12px 6px; text-align: center; cursor: pointer; }
-  .m-card .ico { font-size: 30px; display: block; } .m-card .nm { font-size: 12.5px; font-weight: 700; }
+  /* 下班倒數計時橫條 */
+  .countdown-strip {
+    max-width: 1440px; margin: 0 auto 14px auto;
+    background: #fff; border: 1px solid var(--border-soft); border-radius: 14px;
+    padding: 10px 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    box-shadow: 0 3px 10px rgba(15,23,42,0.04);
+  }
+  .cd-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .cd-btn {
+    background: #f1f5f9; border: 1px solid #cbd5e1; color: var(--text-main);
+    border-radius: 999px; padding: 5px 11px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+  .cd-btn.active { background: var(--accent-primary); border-color: var(--accent-primary); color: #fff; }
+  .cd-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .cd-time-big { font-size: 22px; font-weight: 800; color: var(--accent-primary); font-variant-numeric: tabular-nums; }
+  .cd-bar { width: 120px; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .cd-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #0284c7, #0d9488); transition: width 0.5s; }
 
-  .preview-backdrop { position: fixed; inset: 0; z-index: 300; background: rgba(20,10,28,0.68); backdrop-filter: blur(5px); display: none; justify-content: center; align-items: center; padding: 18px; }
-  .preview-backdrop.show { display: flex; }
-  .preview-card { width: 100%; max-width: 440px; position: relative; background: #fff8f3; border: 3px solid #f48fb1; border-radius: 26px; padding: 28px 24px 22px; color: #4a3525; }
-  .pv-cat-ears { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-size: 30px; background: #fff8f3; padding: 0 12px; border-radius: 999px; border: 2px solid #f48fb1; }
-  .pv-orbit-badge { display: inline-block; background: #ffe6eb; border: 1px solid #f48fb1; color: #b8374e; font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px; }
-  .pv-box { background: #fff; border: 2px dashed #f3c4cf; border-radius: 16px; padding: 12px 16px; margin-bottom: 18px; }
-  .pv-actions { display: flex; gap: 12px; }
-  .pv-btn-back { flex: 0.9; background: #f3e8e2; color: #4a3525; border: 1.5px solid #dec8bc; border-radius: 14px; padding: 11px; font-weight: 800; cursor: pointer; }
-  .pv-btn-go { flex: 1.6; background: linear-gradient(90deg,#d94e67,#f472b6); color: #fff; border: none; border-radius: 14px; padding: 11px; font-size: 15px; font-weight: 800; cursor: pointer; }
+  .layout { max-width: 1440px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+  .main-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .tab-btn {
+    background: #fff; border: 2px solid var(--border-soft); border-radius: 14px;
+    padding: 12px 10px; font-size: 14.5px; font-weight: 700; color: var(--text-sub); cursor: pointer; text-align: center;
+  }
+  .tab-btn.active { background: var(--accent-primary); border-color: var(--accent-primary); color: #fff; }
+  .tab-panel { display: none; flex-direction: column; gap: 16px; }
+  .tab-panel.active { display: flex; }
 
-  .workspace { display: none; position: relative; z-index: 50; min-height: 100vh; background: var(--cream); color: var(--text-dark); padding: 16px; }
-  .workspace.active { display: block; }
-  .ws-inner { max-width: 1060px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
-  .ws-head { background: linear-gradient(135deg,#d94e67,#f07188); color: #fff; border-radius: 18px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-  .btn-white { background: #fff; color: var(--berry-dark); border: none; border-radius: 999px; padding: 7px 14px; font-weight: 800; cursor: pointer; }
-  .btn-main { background: var(--berry); color: #fff; border: none; border-radius: 10px; padding: 9px 16px; font-weight: 700; cursor: pointer; }
-  .btn-sub { background: #f3e8e2; color: var(--text-dark); border: 1px solid #dec8bc; border-radius: 10px; padding: 7px 12px; font-weight: 700; cursor: pointer; }
-  .btn-sub.active { background: var(--berry); color: #fff; border-color: var(--berry); }
+  .toolbox-drawer {
+    background: #fff; border-radius: 16px; padding: 18px; border: 1px solid var(--border-soft);
+    box-shadow: 0 6px 18px rgba(15,23,42,0.08); display: none;
+  }
+  .toolbox-drawer.show { display: block; }
+  .toolbox-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .toolbox-col { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 12px; }
+  .toolbox-col h3 { margin: 0 0 8px 0; font-size: 14px; color: var(--accent-primary); border-bottom: 1px solid #cbd5e1; padding-bottom: 5px; }
+  .toolbox-links a { display: block; text-decoration: none; color: var(--text-main); font-size: 13px; padding: 4px 6px; border-radius: 6px; }
+  .toolbox-links a:hover { background: #e0f2fe; color: var(--accent-primary); font-weight: 700; }
 
-  .stage-card { background: #fff; border: 2px solid #f3d5dc; border-radius: 20px; padding: 20px; }
-  .panel { display: none; } .panel.active { display: block; }
-  .bar-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 2px dashed #f3d5dc; padding-bottom: 10px; margin-bottom: 14px; }
-  .tag { background: #fef3c7; border: 1px solid #fde68a; border-radius: 10px; padding: 5px 11px; font-weight: 700; font-size: 13.5px; }
+  .stats-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .stat-card {
+    background: #fff; border-radius: 14px; padding: 14px 16px;
+    border: 1px solid var(--border-soft); border-left: 5px solid var(--accent-primary);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .stat-card.metro { border-left-color: #0284c7; }
+  .stat-card.light { border-left-color: #0d9488; }
+  .stat-card.pending { border-left-color: #d97706; }
+  .stat-label { font-size: 13.5px; font-weight: 700; color: var(--text-sub); }
+  .stat-value { font-size: 24px; font-weight: 800; color: var(--text-main); }
 
-  .order-box { background: #ffe6eb; border: 2px solid #f9bec9; border-radius: 14px; padding: 12px; text-align: center; margin-bottom: 12px; }
-  .step-dot { display: inline-block; background: #fff; border: 1px solid #f3b8c4; padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 700; margin: 3px; }
-  .step-dot.done { background: var(--mint); border-color: var(--mint); color: #fff; }
-  .grid-6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .ing-btn { background: #fffaf5; border: 2px solid #f0d5c8; border-radius: 14px; padding: 12px 6px; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; }
+  .grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 
-  .mem-grid { display: grid; gap: 7px; justify-content: center; margin: 0 auto; }
-  .mg-4 { grid-template-columns: repeat(4, minmax(60px, 96px)); } .mg-6 { grid-template-columns: repeat(6, minmax(44px, 72px)); } .mg-8 { grid-template-columns: repeat(8, minmax(34px, 56px)); }
-  .mem-c { aspect-ratio: 1/1; background: linear-gradient(135deg,#f48fb1,#d94e67); color:#fff; border-radius: 10px; display:flex; justify-content:center; align-items:center; font-size:22px; cursor:pointer; user-select:none; }
-  .mem-c.flipped, .mem-c.matched { background: #fff8f3; border: 2px solid var(--berry); color: var(--text-dark); }
-  .mem-c.matched { background: #ecfdf5; border-color: var(--mint); }
+  .card { border-radius: 16px; padding: 18px; box-shadow: 0 4px 14px rgba(15,23,42,0.05); border: 1px solid var(--border-soft); background: #fff; }
+  .card-preview { background: var(--card-preview); }
+  .card h2 { margin: 0 0 12px 0; font-size: 17.5px; color: var(--accent-primary); border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+  .section-title { font-size: 13.5px; font-weight: 700; margin: 10px 0 5px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
-  .rec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .sl-box { background: #fffaf5; border: 1px solid #f0d5c8; border-radius: 12px; padding: 10px 14px; margin-bottom: 8px; }
-  .sl-box input { width: 100%; accent-color: var(--berry); }
-  .res-box { background: #ffe6eb; border: 2px solid #f9bec9; border-radius: 16px; padding: 16px; text-align: center; }
+  input[type="text"], input[type="number"], select, textarea {
+    width: 100%; border: 1px solid #cbd5e1; border-radius: 10px;
+    padding: 9px 11px; font-size: 14px; font-family: inherit; background: #fff; color: var(--text-main);
+  }
+  textarea { resize: vertical; min-height: 125px; }
 
-  #cCanvas { background: linear-gradient(180deg,#fff5f7,#ffe8d6); border: 3px solid var(--berry); border-radius: 14px; max-width: 100%; touch-action: none; }
-  .q-box { max-width: 660px; margin: 0 auto; background: #fffaf5; border: 2px solid #f0d5c8; border-radius: 16px; padding: 18px; }
-  .q-opt { width: 100%; text-align: left; background: #fff; border: 2px solid #e6cfc3; border-radius: 10px; padding: 10px 14px; margin-top: 8px; font-weight: 700; cursor: pointer; }
-  .q-opt.ok { background: #d1fae5; border-color: var(--mint); } .q-opt.ng { background: #fee2e2; border-color: #ef4444; }
+  .btn { border: none; border-radius: 10px; padding: 8px 13px; font-size: 13.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .btn-main { background: var(--accent-primary); color: #fff; }
+  .btn-sub { background: var(--accent-secondary); color: #fff; }
+  .btn-teal { background: var(--accent-teal); color: #fff; }
+  .btn-amber { background: var(--accent-amber); color: #fff; }
+  .btn-danger { background: var(--accent-danger); color: #fff; }
+  .btn-outline { background: #fff; color: var(--accent-primary); border: 1px solid var(--accent-primary); }
 
-  .sudoku-6 { display: grid; grid-template-columns: repeat(6, 54px); gap: 5px; justify-content: center; margin: 14px auto; }
-  .su-cell { width: 54px; height: 54px; border-radius: 10px; border: 2px solid #e6cfc3; background: #fffaf5; font-size: 26px; display: flex; justify-content: center; align-items: center; cursor: pointer; user-select: none; }
-  .su-cell.fixed { background: #ffe6eb; border-color: #f48fb1; cursor: default; }
-  .su-cell.br-r { margin-right: 6px; } .su-cell.br-b { margin-bottom: 6px; }
+  .tip-box { background: #fff; border-radius: 12px; padding: 12px; border: 1px solid #e2e8f0; font-size: 13px; color: var(--text-sub); }
+  .tip-warning { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+  .tip-danger { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+  .tip-success { background: #f0fdf4; border-color: #bbf7d0; color: #166534; }
+  .tip-info { background: #eff6ff; border-color: #bfdbfe; color: #1e40af; }
+  .hidden { display: none !important; }
 
-  .seq-grid { display: grid; grid-template-columns: repeat(2, 130px); gap: 12px; justify-content: center; margin: 16px auto; }
-  .seq-pad { height: 110px; border-radius: 18px; border: 3px solid #f0d5c8; background: #fffaf5; font-size: 42px; cursor: pointer; }
-  .seq-pad.lit { background: #fde047; border-color: #f59e0b; box-shadow: 0 0 24px #fbbf24; }
+  .template-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
+  .tpl-btn {
+    text-align: left; background: #f8fafc; border: 1px solid #cbd5e1;
+    border-left: 4px solid var(--accent-secondary); border-radius: 10px;
+    padding: 9px 11px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  .tpl-btn span { font-size: 11px; font-weight: 400; color: var(--text-sub); }
 
-  .tarot-spread { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin: 16px 0; }
-  .t-card { width: 148px; height: 224px; border-radius: 16px; cursor: pointer; background: linear-gradient(145deg,#4c1d45,#d94e67); border: 3px solid #fde047; color: #fff; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 12px; text-align: center; }
-  .t-card.revealed { background: #fff8f3; color: var(--text-dark); border-color: var(--berry); }
+  .quick-buttons { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 6px; }
+  .quick-buttons button { border: 1px solid #cbd5e1; background: #f1f5f9; border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+  .cleaner-box { margin-top: 12px; background: #fff; border-radius: 12px; padding: 12px; border: 1px solid #e2e8f0; }
+  .cleaner-box textarea { min-height: 65px; font-size: 13px; margin-bottom: 8px; }
 
-  .mm-slots { display: flex; justify-content: center; gap: 12px; margin: 14px 0; }
-  .mm-slot { width: 64px; height: 64px; border-radius: 16px; border: 3px dashed #f48fb1; background: #fffaf5; font-size: 32px; display: flex; justify-content: center; align-items: center; cursor: pointer; }
-  .mm-palette { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 12px 0; }
-  .mm-pick { width: 56px; height: 56px; border-radius: 14px; border: 2px solid #f0d5c8; background: #fff; font-size: 28px; cursor: pointer; }
-  .mm-pick:hover { border-color: var(--berry); background: #ffe6eb; }
-  .mm-history { max-width: 460px; margin: 14px auto 0; display: flex; flex-direction: column; gap: 8px; }
-  .mm-row { background: #fffaf5; border: 1px solid #f0d5c8; border-radius: 12px; padding: 8px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 22px; }
-  .mm-badge { font-size: 14px; font-weight: 800; background: #ffe6eb; color: #b8374e; padding: 4px 12px; border-radius: 999px; }
+  .stats-table-wrap { overflow-x: auto; margin-bottom: 14px; border: 1px solid #cbd5e1; border-radius: 12px; }
+  .stats-table { width: 100%; border-collapse: collapse; text-align: center; font-size: 13px; min-width: 560px; }
+  .stats-table th, .stats-table td { padding: 8px; border-bottom: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; }
+  .stats-table th { background: #e2e8f0; }
 
-  .toast { position: fixed; bottom: 20px; right: 20px; z-index: 999; background: #4a3525; color: #fff; padding: 10px 16px; border-radius: 10px; font-weight: 700; opacity: 0; pointer-events: none; transition: 0.2s; }
+  .record-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-top: 12px; }
+  .record-card { background: #f8fafc; border-radius: 14px; padding: 14px; border: 1px solid #cbd5e1; display: flex; flex-direction: column; gap: 8px; word-break: break-word; }
+  .record-card.closed { opacity: 0.65; background: #f1f5f9; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; margin-right: 4px; }
+  .badge-metro { background: #e0f2fe; color: #0369a1; }
+  .badge-light { background: #ccfbf1; color: #0f766e; }
+  .badge-closed { background: #e2e8f0; color: #475569; }
+
+  .phrase-item { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+  .phrase-tag { display: inline-block; background: #e0f2fe; color: var(--accent-primary); font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 6px; margin-bottom: 4px; }
+  .sop-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  .sop-item { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; font-size: 13.5px; display: flex; align-items: flex-start; gap: 8px; cursor: pointer; }
+  .sop-item.checked { opacity: 0.55; text-decoration: line-through; background: #f1f5f9; }
+
+  .toast { position: fixed; right: 20px; bottom: 20px; z-index: 9999; background: #0f4c81; color: #fff; padding: 10px 16px; border-radius: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: 0.2s; }
   .toast.show { opacity: 1; }
 
-  @media (max-width: 780px) {
-    .solar-stage, .magic-box { display: none; }
-    .mobile-grid { display: grid; }
-    .rec-grid { grid-template-columns: 1fr; }
-    .grid-6 { grid-template-columns: repeat(2, 1fr); }
-    .sudoku-6 { grid-template-columns: repeat(6, 44px); }
-    .su-cell { width: 44px; height: 44px; font-size: 20px; }
+  @media (max-width: 1100px) { .grid-2 { grid-template-columns: 1fr; } .toolbox-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 768px) {
+    body { padding: 10px; }
+    #clockBox, .top-right-btns { position: static; width: 100%; justify-content: center; text-align: center; margin-bottom: 8px; }
+    h1 { font-size: 20px; }
+    .avatar-uploader { width: 48px; height: 48px; }
+    .main-tabs { grid-template-columns: repeat(2, 1fr); }
+    .grid-4, .grid-3, .stats-bar, .template-grid, .toolbox-grid { grid-template-columns: 1fr; }
+    .countdown-strip { flex-direction: column; align-items: flex-start; }
   }
+  @media (max-width: 480px) { .main-tabs { grid-template-columns: 1fr; } }
 </style>
 </head>
-<body class="theme-purr">
-<div class="stars"></div>
+<body>
 
-<div class="hud-top" id="hudTop">
-  <div class="hud-pill">🐱 Chiu Chiu 貓咪甜點小舖｜點選貓耳圓球開玩</div>
-  <div class="hud-pill">
-    <button type="button" class="hud-btn active" onclick="setTheme('purr', this)">晚安呼嚕</button>
-    <button type="button" class="hud-btn" onclick="setTheme('morning', this)">草莓晨光</button>
-    <button type="button" class="hud-btn" onclick="setTheme('noon', this)">奶油午茶</button>
-    <button type="button" class="hud-btn active" id="orbitToggle" onclick="toggleOrbit()">漫步：開</button>
-    <button type="button" class="hud-btn" id="purrBtn" onclick="togglePurr()">呼嚕音：關</button>
-    <button type="button" class="hud-btn" id="bgmBtn" onclick="toggleBgm()">貓鈴樂：關</button>
-    <button type="button" class="hud-btn active" id="sfxBtn" onclick="toggleSfx()">喵音效：開</button>
-  </div>
-</div>
-
-<div class="magic-box" id="magicBox" onclick="randomPortal()"><div class="mb-ring">📦</div><span style="font-size:11.5px; margin-top:4px; color:#fef3c7; font-weight:800;">紙箱隨機跳跳</span></div>
-
-<div id="galaxyHub" class="galaxy-hub">
-  <div class="solar-stage" id="solarStage">
-    <div class="orbit-ring ring-1"></div><div class="orbit-ring ring-2"></div><div class="orbit-ring ring-3"></div>
-    <div class="sun-cat" onclick="petSunCat()"><div class="icon">😸</div><div class="tag">貓咪店長</div></div>
-  </div>
-  <div class="mobile-grid" id="mobileGrid"></div>
-</div>
-
-<div class="hud-bottom" id="hudBottom">
-  <div class="hud-pill" id="catTip">喵嗚～摸摸中間的貓咪店長領小魚乾積分，或點周圍小舖逛逛吧！</div>
-  <div class="hud-pill">🐟 小魚乾積分：<span id="hubScore">0</span>｜🐾 摸店長：<span id="petCount">0</span> 次</div>
-</div>
-
-<div id="previewModal" class="preview-backdrop" onclick="if(event.target===this) closePreview()">
-  <div class="preview-card">
-    <div class="pv-cat-ears">🐱</div>
-    <div class="pv-orbit-badge" id="pvOrbit"></div>
-    <h3 id="pvTitle" style="margin:0 0 8px; font-size:24px;"></h3>
-    <p id="pvDesc" style="margin:0 0 14px; font-size:14px; color:#6d4f3d;"></p>
-    <div class="pv-box"><div style="font-size:13.5px; font-weight:800; color:#d94e67; margin-bottom:6px;">🐾 這間小舖有什麼好玩的</div><ul id="pvHighlights" style="margin:0; padding-left:18px; font-size:13px;"></ul></div>
-    <div class="pv-actions">
-      <button type="button" class="pv-btn-back" onclick="closePreview()">🔙 回去逛逛</button>
-      <button type="button" class="pv-btn-go" id="pvGoBtn">推門進去玩 🐾</button>
+  <div class="top-wrapper">
+    <div id="clockBox"><div id="dateLine">載入中...</div><div id="timeLine">--:--:--</div></div>
+    <div class="brand-title-wrap">
+      <label class="avatar-uploader" title="點擊更換／上傳大頭貼（自動存於瀏覽器，免另外上傳圖檔）">
+        <input type="file" id="avatarInput" accept="image/*" style="display:none;" onchange="handleAvatarUpload(event)">
+        <img id="hedwigImg" alt="嘿美大頭貼">
+        <span class="avatar-placeholder" id="avatarPlaceholder">🦉</span>
+      </label>
+      <h1>🚇 捷運客服案件智慧整理與公文工作站</h1>
+    </div>
+    <div class="subtitle">進線建檔・下班倒數・公文回覆稿產生器・結案話術庫・班別作業SOP・自動存檔與CSV匯出</div>
+    <div class="avatar-hint" onclick="document.getElementById('avatarInput').click()">點擊左側圓框選擇「嘿美_2.jpg」照片（會自動記憶）</div>
+    <div class="top-right-btns">
+      <button type="button" class="toolbox-toggle-btn" onclick="toggleToolbox()">🧰 常用工具包</button>
     </div>
   </div>
-</div>
 
-<div id="workspace" class="workspace">
-  <div class="ws-inner">
-    <div class="ws-head">
-      <h2 id="wsTitle">🐱 Chiu Chiu 貓咪甜點小舖</h2>
-      <div style="display:flex; gap:8px; align-items:center;">
-        <span style="font-weight:700;">🐟 積分：<span id="wsScore">0</span></span>
-        <button type="button" class="btn-white" onclick="backToGalaxy()">🐱 回貓咪大廳</button>
+  <!-- 四班別下班倒數橫條 -->
+  <div class="countdown-strip">
+    <div class="cd-left">
+      <strong style="font-size:13.5px; color:var(--accent-primary);">⏰ 下班倒數班別：</strong>
+      <button type="button" class="cd-btn" id="sh0" onclick="setShift(7,16,'sh0')">07:00-16:00</button>
+      <button type="button" class="cd-btn" id="sh1" onclick="setShift(10,19,'sh1')">10:00-19:00</button>
+      <button type="button" class="cd-btn" id="sh2" onclick="setShift(11,20,'sh2')">11:00-20:00</button>
+      <button type="button" class="cd-btn" id="sh3" onclick="setShift(14,23,'sh3')">14:00-23:00</button>
+    </div>
+    <div class="cd-right">
+      <span id="cdStatus" style="font-size:13px; font-weight:700; color:var(--text-sub);">計算中...</span>
+      <span class="cd-time-big" id="cdClock">--:--:--</span>
+      <div class="cd-bar"><div class="cd-fill" id="cdFill"></div></div>
+      <span id="cdPct" style="font-size:12.5px; font-weight:700; color:var(--accent-teal);">0%</span>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div id="toolboxDrawer" class="toolbox-drawer">
+      <div class="toolbox-grid">
+        <div class="toolbox-col"><h3>內部系統⚙️</h3><div class="toolbox-links">
+          <a href="https://tw-ecp-krtc.qbicloud.com/ecp/" target="_blank">➹ 話機系統</a>
+          <a href="http://prod.krtco.com.tw/erp/ds/jsp/dsjjeip.jsp" target="_blank">➹ EIP系統</a>
+          <a href="http://erp.krtc.com.tw/erp/login" target="_blank">➹ ERP系統</a>
+          <a href="http://192.168.220.3:8888/index_M.asp" target="_blank">➹ 後送平台</a>
+          <a href="https://wwwback.krtc.com.tw/manage/" target="_blank">➹ 意見信箱</a>
+        </div></div>
+        <div class="toolbox-col"><h3>FB小編工具🐋</h3><div class="toolbox-links">
+          <a href="https://tw.piliapp.com/emoji/list/" target="_blank">➹ Emoji列表</a>
+          <a href="https://picsee.io/" target="_blank">➹ PicSee縮網址</a>
+          <a href="https://www.canva.com/" target="_blank">➹ Canva製圖</a>
+        </div></div>
+        <div class="toolbox-col"><h3>捷運/輕軌🚉</h3><div class="toolbox-links">
+          <a href="https://www.krtc.com.tw/" target="_blank">➹ 高捷官網</a>
+          <a href="https://www.krtc.com.tw/Guide/guide_map" target="_blank">➹ 路線導覽圖</a>
+          <a href="https://activity.krtc.com.tw/InWebArea/Train_Default.aspx" target="_blank">➹ 輕軌動態查詢</a>
+        </div></div>
+        <div class="toolbox-col"><h3>MeNGo月票🥭</h3><div class="toolbox-links">
+          <a href="https://www.men-go.tw/" target="_blank">➹ MeNGo官網</a>
+          <a href="https://www.facebook.com/MenGoTw" target="_blank">➹ MeNGo粉專</a>
+        </div></div>
+        <div class="toolbox-col"><h3>其它網站🪧</h3><div class="toolbox-links">
+          <a href="https://www.i-pass.com.tw/" target="_blank">➹ 一卡通官網</a>
+          <a href="https://www.easycard.com.tw" target="_blank">➹ 悠遊卡官網</a>
+          <a href="https://www.railway.gov.tw/tra-tip-web/tip" target="_blank">➹ 臺鐵官網</a>
+          <a href="https://www.thsrc.com.tw/" target="_blank">➹ 高鐵官網</a>
+        </div></div>
       </div>
     </div>
 
-    <div class="stage-card">
-      <div id="p1" class="panel">
-        <div class="bar-row"><h3>🐈 喵掌出餐舖（6 選 4）</h3><div style="display:flex; gap:6px;"><span class="tag">⏳ <span id="g1Time">60</span>s</span><span class="tag">🔥 <span id="g1Combo">0</span></span><span class="tag">⭐ <span id="g1Score">0</span></span><button type="button" class="btn-main" id="g1StartBtn" onclick="startG1()">開店接單</button></div></div>
-        <div class="order-box"><div id="g1Cat" style="font-weight:800; color:#b8374e;">🐱 準備接單</div><div id="g1Order" style="font-size:20px; font-weight:800;">點擊「開店接單」！</div><div id="g1Steps"></div></div>
-        <div class="grid-6" id="g1Btns"></div>
+    <nav class="main-tabs">
+      <button type="button" class="tab-btn active" onclick="switchMainTab('tab-record', this)">☎ 1. 進線紀錄與後送建檔</button>
+      <button type="button" class="tab-btn" onclick="switchMainTab('tab-doc', this)">📝 2. 公文與回覆稿產生器</button>
+      <button type="button" class="tab-btn" onclick="switchMainTab('tab-phrases', this)">💬 3. 結案與簡訊話術庫</button>
+      <button type="button" class="tab-btn" onclick="switchMainTab('tab-sop', this)">📋 4. 班別業務與作業SOP</button>
+    </nav>
+
+    <!-- 分頁 1 -->
+    <div id="tab-record" class="tab-panel active">
+      <div class="stats-bar">
+        <div class="stat-card"><span class="stat-label">📋 今日總案件數</span><span class="stat-value" id="statTotal">0</span></div>
+        <div class="stat-card metro"><span class="stat-label">🚇 捷運系統案件</span><span class="stat-value" id="statMetro">0</span></div>
+        <div class="stat-card light"><span class="stat-label">🚊 輕軌系統案件</span><span class="stat-value" id="statLight">0</span></div>
+        <div class="stat-card pending"><span class="stat-label">⏳ 待處理未結案</span><span class="stat-value" id="statPending" style="color:#d97706;">0</span></div>
       </div>
 
-      <div id="p2" class="panel">
-        <div class="bar-row"><h3>🐾 貓咪翻翻樂</h3><div style="display:flex; gap:6px;"><button class="btn-sub active" id="ms4" onclick="setMem(4)">4×4</button><button class="btn-sub" id="ms6" onclick="setMem(6)">6×6</button><button class="btn-sub" id="ms8" onclick="setMem(8)">8×8</button><span class="tag">步數 <span id="g2Moves">0</span></span><button class="btn-main" onclick="initG2()">洗牌</button></div></div>
-        <div class="mem-grid mg-4" id="memGrid"></div>
-      </div>
-
-      <div id="p3" class="panel">
-        <div class="bar-row"><h3>😻 呼嚕試吃間（無提示配方）</h3><button class="btn-main" onclick="evalRecipe()">🐾 請貓咪試吃評分</button></div>
-        <div class="rec-grid">
-          <div>
-            <div class="sl-box">🧈 奶油：<span id="vb">50</span>g <input type="range" id="rb" min="10" max="120" value="50" oninput="updRec()"></div>
-            <div class="sl-box">☁️ 棉花糖：<span id="vm">120</span>g <input type="range" id="rm" min="50" max="280" value="120" oninput="updRec()"></div>
-            <div class="sl-box">🍪 餅乾：<span id="vc">150</span>g <input type="range" id="rc" min="60" max="320" value="150" oninput="updRec()"></div>
-            <div class="sl-box">🍒 果乾：<span id="vf">50</span>g <input type="range" id="rf" min="10" max="160" value="50" oninput="updRec()"></div>
+      <div class="grid-2">
+        <div class="card">
+          <h2>☎ 快速新增進線與後送紀錄（localStorage 自動存檔）</h2>
+          <div class="grid-4">
+            <div><div class="section-title">系統別</div><select id="systemType" onchange="updateTemplate()"><option value="捷運">捷運</option><option value="輕軌">輕軌</option></select></div>
+            <div><div class="section-title">案件類型</div><select id="category" onchange="updateTemplate()"><option value="●營運-">●營運-</option><option value="●票證-">●票證-</option><option value="●車站設施-">●車站設施-</option><option value="●列車設備-">●列車設備-</option><option value="●空調-">●空調-</option><option value="●人員-">●人員-</option><option value="●其他-">●其他-</option></select></div>
+            <div><div class="section-title">進線管道</div><select id="channelType"><option value="進線電話">進線電話</option><option value="意見信箱">意見信箱</option><option value="臉書私訊">臉書私訊</option><option value="市府陳情信">市府陳情信</option><option value="手寫意見表">手寫意見表</option></select></div>
+            <div><div class="section-title">轉派單位</div><select id="targetUnit"><option value="不轉派">不轉派</option><option value="T11運務">T11運務</option><option value="T13車務">T13車務</option><option value="T14站務">T14站務</option><option value="T15票務">T15票務</option><option value="T2維修">T2維修</option><option value="D2財務">D2財務</option><option value="L1輕軌">L1輕軌</option><option value="S1工安">S1工安</option></select></div>
           </div>
-          <div class="res-box" id="recRes"><div style="font-size:48px;">🐱</div><p>調整克數送給貓咪試吃員！</p></div>
-        </div>
-      </div>
 
-      <div id="p4" class="panel">
-        <div class="bar-row"><h3>🧺 接接貓咪籃</h3><div style="display:flex; gap:6px;"><span class="tag">⏳ <span id="g4Time">30</span>s</span><span class="tag">⭐ <span id="g4Score">0</span></span><button class="btn-main" id="g4StartBtn" onclick="startG4()">開始</button></div></div>
-        <div style="display:flex; flex-direction:column; align-items:center; gap:10px;"><canvas id="cCanvas" width="560" height="300"></canvas><div style="display:flex; gap:14px;"><button class="btn-sub" onclick="mvB(-45)">⬅️ 左</button><button class="btn-sub" onclick="mvB(45)">右 ➡️</button></div></div>
-      </div>
+          <div class="grid-3" style="margin-top:4px;">
+            <div><div class="section-title">處理狀態</div><select id="caseType" onchange="handleCaseTypeChange()"><option value="一般諮詢">一般諮詢</option><option value="開後送">開後送</option><option value="遺失物協尋">遺失物協尋</option><option value="受傷理賠">受傷理賠</option></select></div>
+            <div><div class="section-title">制式格式預覽</div><div class="row"><input type="text" id="templateText" readonly style="flex:1; background:#f1f5f9; font-weight:700; color:#0f4c81;"><button type="button" class="btn btn-main" onclick="copyTemplate()">複製</button></div></div>
+            <div><div class="section-title">電子票證卡號（10/11/16碼）</div><input type="text" id="cardNumber" placeholder="輸入純數字卡號" maxlength="20" oninput="validateCard()"></div>
+          </div>
 
-      <div id="p5" class="panel">
-        <div class="bar-row"><h3>🎓 貓博士問答（20 抽 5）</h3><div style="display:flex; gap:6px;"><span class="tag">題號 <span id="g5Idx">1</span>/5</span><button class="btn-main" onclick="initG5()">換一組題</button></div></div>
-        <div class="q-box" id="qBox"></div>
-      </div>
+          <div id="cardWarning" class="tip-box hidden" style="margin-top:8px;"></div>
+          <div class="section-title">話務／後送內容紀錄</div>
+          <textarea id="callContent" placeholder="請輸入旅客詢問或反映內容..."></textarea>
 
-      <div id="p6" class="panel">
-        <div class="bar-row"><h3>🍰 甜點 6×6 大數獨</h3><div style="display:flex; gap:6px;"><button class="btn-sub" onclick="checkSudoku()">🐾 檢查答案</button><button class="btn-main" onclick="initSudoku()">換新盤面</button></div></div>
-        <p style="text-align:center; margin:0; font-size:13.5px;">點擊空格循環切換 🧈 / 🍓 / 🍪 / 🐱 / 🐟 / 🍵，讓<strong>每行、每列、每個 2×3 區塊</strong>都不重複！</p>
-        <div class="sudoku-6" id="sudokuGrid"></div>
-      </div>
+          <div id="followupReminderWrap" class="tip-box tip-warning hidden" style="margin-top:8px;"><strong>【開後送提醒】</strong> 姓名不可填全名；FB 私訊開後送請選「意見信箱」；異音振動需同時轉派維修處及工安處。</div>
+          <div id="injuryReminderWrap" class="tip-box tip-danger hidden" style="margin-top:8px;"><strong>【受傷理賠提醒】</strong> 理賠約 5～7 個工作天；請先用公文陳核確認回覆內容後再致電旅客。</div>
 
-      <div id="p7" class="panel">
-        <div class="bar-row"><h3>🔔 喵音記憶力</h3><div style="display:flex; gap:6px;"><span class="tag">關卡 <span id="seqLvl">0</span></span><button class="btn-main" onclick="startSeq()">開始挑戰</button></div></div>
-        <p style="text-align:center;" id="seqMsg">按下「開始挑戰」，跟著貓咪發光順序點擊！</p>
-        <div class="seq-grid"><button class="seq-pad" id="sp0" onclick="tapSeq(0)">🧈</button><button class="seq-pad" id="sp1" onclick="tapSeq(1)">🍓</button><button class="seq-pad" id="sp2" onclick="tapSeq(2)">🍪</button><button class="seq-pad" id="sp3" onclick="tapSeq(3)">🐱</button></div>
-      </div>
+          <div style="margin-top:10px;">
+            <div class="section-title">⚡ 常用簡短回覆（點擊插入）</div>
+            <div class="quick-buttons">
+              <button type="button" onclick="appendText('詢問月票相關事宜，已向旅客說明完成。')">詢問月票</button>
+              <button type="button" onclick="appendText('詢問遺失物協尋事宜，已協助查詢並回覆。')">遺失物</button>
+              <button type="button" onclick="appendText('進線後掛斷電話。')">進線後掛斷電話</button>
+              <button type="button" onclick="appendText('「Garmin手錶悠遊卡」X站順/逆行感應顯示不支援票種')">Garmin手錶悠遊卡</button>
+            </div>
+          </div>
 
-      <div id="p8" class="panel">
-        <div class="bar-row"><h3>🔮 貓咪塔羅屋（78 張正逆位）</h3><button class="btn-main" onclick="initTarot()">🐾 重新洗牌抽 3 張</button></div>
-        <div class="tarot-spread" id="tarotSpread"></div>
-        <div id="tarotResult" style="text-align:center;"></div>
-      </div>
-
-      <div id="p9" class="panel">
-        <div class="bar-row">
-          <h3>🔐 貓咪猜密碼（1A2B 邏輯推理）</h3>
-          <div style="display:flex; gap:6px; align-items:center;">
-            <span class="tag">剩餘機會：<span id="mmLeft">8</span> 次</span>
-            <button type="button" class="btn-main" onclick="initMM()">換新密碼</button>
+          <div class="row" style="justify-content:flex-end; margin-top:12px;">
+            <button type="button" class="btn btn-main" onclick="saveRecord()">💾 儲存紀錄</button>
+            <button type="button" class="btn btn-danger" onclick="resetForm()">清空表單</button>
           </div>
         </div>
-        <p style="text-align:center; margin:0; font-size:13.5px;">系統隨機藏了 <strong>4 個不重複</strong>的貓咪甜點密碼！<strong>A</strong>＝圖案與位置都對、<strong>B</strong>＝圖案對但位置錯。</p>
-        <div class="mm-slots" id="mmSlots"></div>
-        <div class="mm-palette" id="mmPalette"></div>
-        <div style="text-align:center; display:flex; justify-content:center; gap:10px;">
-          <button type="button" class="btn-sub" onclick="clearMMInput()">清空重選</button>
-          <button type="button" class="btn-main" id="mmSubmitBtn" onclick="submitMM()">🐾 送出猜測</button>
+
+        <div class="card card-preview">
+          <h2>📑 後送常用範例庫（共 8 則・一鍵帶入）</h2>
+          <div class="template-grid">
+            <button type="button" class="tpl-btn" onclick="applyPresetCase(0)">反映輕軌/捷運車廂悶熱(車號）<span>輕軌｜●空調-｜T2維修</span></button>
+            <button type="button" class="tpl-btn" onclick="applyPresetCase(1)">反映悠遊卡遭捷運鎖卡<span>捷運｜●票證-｜T15票務</span></button>
+            <button type="button" class="tpl-btn" onclick="applyPresetCase(2)">反映捷運/輕軌駕駛長未留意旅客上下車<span>捷運｜●人員-｜T13車務</span></button>
+            <button type="button" class="tpl-btn" onclick="applyPresetCase(3)">嘉獎XX站XX人員<span>捷運｜●車站設施-｜T14站務</span></button>
+            <button type="button" class="tpl-btn" onclick="applyPresetCase(4)">反映票卡遭輕軌鎖卡欲申請解卡費<span>輕軌｜●票證-｜L1輕軌</span></button>
+            <button type="button" class="tpl-btn" onclick="applyPresetCase(5)">反映於XX站摔傷欲申請理賠<span>捷運｜●營運-｜T14站務</span></button>
+            <button type="button" class="tpl-btn" onclick="applyPresetCase(6)">反映輕軌售票機異常未找零欲申請退費<span>輕軌｜●票證-｜L1輕軌</span></button>
+            <button type="button" class="tpl-btn" onclick="applyPresetCase(7)">反映輕軌加值機異常欲申請退費<span>輕軌｜●票證-｜L1輕軌</span></button>
+          </div>
+
+          <div class="cleaner-box">
+            <div class="section-title" style="margin-top:0;">🧹 文字格式清理器</div>
+            <textarea id="cleanInput" placeholder="貼上文字清除空格或轉 <br/> 換行..."></textarea>
+            <div class="row">
+              <button type="button" class="btn btn-sub" onclick="cleanSpaces()">清除空格</button>
+              <button type="button" class="btn btn-teal" onclick="convertLineBreaks()">轉 &lt;br/&gt;</button>
+              <button type="button" class="btn btn-outline" onclick="copyById('cleanInput')">複製結果</button>
+            </div>
+          </div>
         </div>
-        <div class="mm-history" id="mmHistory"></div>
+      </div>
+
+      <div class="card">
+        <h2>📚 今日進線紀錄與統計（支援一鍵匯出 CSV）</h2>
+        <div class="stats-table-wrap"><table class="stats-table" id="categoryStatsTable"><thead><tr><th>系統別</th><th>●營運-</th><th>●票證-</th><th>●車站設施-</th><th>●列車設備-</th><th>●空調-</th><th>●人員-</th><th>●其他-</th><th>合計</th></tr></thead><tbody id="categoryStatsBody"></tbody></table></div>
+        <div class="row" style="justify-content:space-between;">
+          <input type="text" id="searchInput" style="max-width:300px;" placeholder="🔍 搜尋關鍵字或卡號..." oninput="renderRecords()">
+          <div class="row">
+            <button type="button" class="btn btn-amber" onclick="exportToCSV()">📥 匯出 CSV</button>
+            <button type="button" class="btn btn-outline" onclick="copyStatsTable()">📊 複製統計表</button>
+            <button type="button" class="btn btn-danger" onclick="clearAllRecords()">🗑️ 清空全部</button>
+          </div>
+        </div>
+        <div id="recordList" class="record-grid"></div>
+      </div>
+    </div>
+
+    <!-- 分頁 2 -->
+    <div id="tab-doc" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>📝 意見信箱／意見表／1999陳情公文產生器</h2>
+          <div class="grid-3">
+            <div>
+              <div class="section-title">案件類型</div>
+              <select id="docType" onchange="onDocTypeChange()">
+                <option value="email">官網旅客意見信箱</option>
+                <option value="form">車站旅客意見表</option>
+                <option value="1999">市府1999人民陳情案件</option>
+              </select>
+            </div>
+            <div>
+              <div class="section-title">來信／來文日期</div>
+              <input type="text" id="docDate" value="115.12.19" placeholder="例：115.12.19" oninput="generateOfficialDoc()">
+            </div>
+            <div>
+              <div class="section-title">主旨括號分類 ()</div>
+              <select id="docCategory" onchange="generateOfficialDoc()">
+                <option value="其他-">其他-</option>
+                <option value="人員管理與服務-">人員管理與服務-</option>
+                <option value="營運-">營運-</option>
+                <option value="電聯車部分-">電聯車部分-</option>
+                <option value="周邊環境-">周邊環境-</option>
+                <option value="車站設施-">車站設施-</option>
+                <option value="票證-">票證-</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div><div class="section-title">來信主旨／補充說明（接在分類後面）</div><input type="text" id="docSubject" placeholder="例：反映空調溫度" oninput="generateOfficialDoc()"></div>
+            <div><div class="section-title">後送案編</div><input type="text" id="docForwardNo" placeholder="無則留白" oninput="generateOfficialDoc()"></div>
+          </div>
+          <div class="section-title">旅客意見內容</div>
+          <textarea id="docContent" style="min-height:90px;" placeholder="貼上旅客反映內容..." oninput="generateOfficialDoc()"></textarea>
+          <div class="section-title">客服回覆內容（一、的說明）</div>
+          <textarea id="docReplyBody" style="min-height:100px;" placeholder="輸入回覆給旅客的說明..." oninput="generateOfficialDoc()"></textarea>
+        </div>
+
+        <div class="card card-preview">
+          <h2>📄 自動生成結果（一鍵複製）</h2>
+          <div class="section-title">1. 公文主旨</div>
+          <div class="row">
+            <input type="text" id="outDocTitle" readonly style="flex:1; font-weight:700; color:#0f4c81;">
+            <button type="button" class="btn btn-main" onclick="copyById('outDocTitle')">複製主旨</button>
+          </div>
+          <div class="section-title">2. 公文 HTML 內文</div>
+          <textarea id="outDocHtml" readonly style="min-height:135px; font-family:monospace; font-size:12px;"></textarea>
+          <button type="button" class="btn btn-sub" style="margin-top:6px;" onclick="copyById('outDocHtml')">複製 HTML</button>
+          <div class="section-title" style="margin-top:14px;">3. 完整回覆稿（意見信箱結案呈核公文後，貼至意見信箱平台使用）</div>
+          <textarea id="outFullReply" readonly style="min-height:185px; font-size:13px;"></textarea>
+          <button type="button" class="btn btn-teal" style="margin-top:6px;" onclick="copyById('outFullReply')">複製完整回覆稿</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 分頁 3 -->
+    <div id="tab-phrases" class="tab-panel">
+      <div class="grid-2">
+        <div class="card"><h2>💬 後送平台結案話術庫</h2><div id="closingPhrasesList"></div></div>
+        <div class="card card-preview"><h2>📱 退費簡訊與特殊情境話術</h2><div id="smsPhrasesList"></div></div>
+      </div>
+    </div>
+
+    <!-- 分頁 4 -->
+    <div id="tab-sop" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="row" style="justify-content:space-between; border-bottom:2px solid #e2e8f0; padding-bottom:8px; margin-bottom:10px;">
+            <h2 style="margin:0; border:none; padding:0;">⏰ 每日班別業務檢核清單</h2>
+            <button type="button" class="btn btn-outline" onclick="resetSopChecks()">重置今日勾選</button>
+          </div>
+          <div class="section-title">🌅 總機業務</div><ul class="sop-list" id="sopMorningList"></ul>
+          <div class="section-title">🌇 午班業務</div><ul class="sop-list" id="sopAfternoonList"></ul>
+          <div class="section-title">📩 意見信箱＋意見表＋臉書小編</div><ul class="sop-list" id="sopOtherList"></ul>
+        </div>
+        <div class="card card-preview">
+          <h2>📌 案件處理關鍵提醒事項</h2>
+          <div class="tip-box tip-warning" style="margin-bottom:10px;"><strong>1. 後送平台記得結案：</strong><br>回覆民眾或呈核完畢後，記得回到後送平台將案件狀態改為「結案」並存檔，避免遺漏在未結案清單中。</div>
+          <div class="tip-box" style="margin-bottom:10px;"><strong>2. 多部門轉派案件確認：</strong><br>若案件同時轉派兩個以上單位（例如異音振動轉維修與工安），須確認「每個部門」皆已回覆結案後才辦理客服結案。</div>
+          <div class="tip-box" style="margin-bottom:10px;"><strong>3. 簡訊與個資核對提醒：</strong><br>發送退費簡訊前，請再次核對金額、日期及領取站點是否取消夜班；後送欄位姓名不可填全名或電話。</div>
+          <div class="tip-box"><strong>4. 時效與交接追蹤：</strong><br>陳情信與需寄 Mail 或開後送之案件，限辦日請提前一日作業；致電未接或需二次回覆案件，記得於平台與追蹤檔登打歷程。</div>
+        </div>
       </div>
     </div>
   </div>
-</div>
 
-<div id="toast" class="toast"></div>
+  <div id="toast" class="toast"></div>
 
 <script>
-  const KEY = "chiuChiuCatShop_v5";
-  let sfxOn = true, orbitOn = true, orbitPaused = false, purrOn = false, bgmOn = false, purrCtx = null, bgmTimer = null;
-  let app = { score: 0, pets: 0 };
-  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) app = { ...app, ...s }; } catch (e) {}
-  function saveApp() { localStorage.setItem(KEY, JSON.stringify(app)); document.getElementById("hubScore").textContent = app.score; document.getElementById("wsScore").textContent = app.score; document.getElementById("petCount").textContent = app.pets; }
-  function addPts(n) { app.score += n; saveApp(); }
-  function toast(m) { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 2000); }
+  const STORAGE_KEY = "metroServiceCases_v11";
+  const SHIFT_KEY = "metroShift_v1";
+  const SOP_KEY = "metroSopChecks_v1";
+  const AVATAR_KEY = "metroAvatarBase64_v1";
+  const CATEGORIES = ["●營運-", "●票證-", "●車站設施-", "●列車設備-", "●空調-", "●人員-", "●其他-"];
 
-  // 更柔和的「喵嗚」聲（若有上傳無版權 meow.mp3 到同資料夾會優先播放真實貓叫，否則使用柔和低通濾波合成音）
-  function meow(high = false) {
-    if (!sfxOn) return;
-    const realMeow = new Audio("meow.mp3");
-    realMeow.volume = 0.55;
-    realMeow.play().catch(() => {
+  // 嘿美大頭貼上傳與 localStorage 自動記憶
+  function loadSavedAvatar() {
+    try {
+      const dataUrl = localStorage.getItem(AVATAR_KEY);
+      if (dataUrl) {
+        const img = document.getElementById("hedwigImg");
+        img.src = dataUrl;
+        img.style.display = "block";
+        document.getElementById("avatarPlaceholder").style.display = "none";
+      }
+    } catch (e) {}
+  }
+  function handleAvatarUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      showToast("⚠️ 請選擇圖片檔案（JPG/PNG）");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const dataUrl = e.target.result;
       try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
-        o.type = "sine";
-        f.type = "lowpass";
-        f.frequency.value = 1800;
-        const base = high ? 580 : 460;
-        o.frequency.setValueAtTime(base, ctx.currentTime);
-        o.frequency.exponentialRampToValueAtTime(base + 220, ctx.currentTime + 0.14);
-        o.frequency.exponentialRampToValueAtTime(base - 50, ctx.currentTime + 0.34);
-        g.gain.setValueAtTime(0.001, ctx.currentTime);
-        g.gain.linearRampToValueAtTime(0.11, ctx.currentTime + 0.06);
-        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.36);
-        o.connect(f); f.connect(g); g.connect(ctx.destination);
-        o.start(); o.stop(ctx.currentTime + 0.38);
-      } catch (e) {}
-    });
+        localStorage.setItem(AVATAR_KEY, dataUrl);
+      } catch (err) {
+        showToast("圖片較大，本次可顯示但重整後可能需重選");
+      }
+      const img = document.getElementById("hedwigImg");
+      img.src = dataUrl;
+      img.style.display = "block";
+      document.getElementById("avatarPlaceholder").style.display = "none";
+      showToast("✅ 已更新並記住大頭貼！");
+    };
+    reader.readAsDataURL(file);
   }
 
-  // 修復：切換「喵音效」時同步切換按鈕顏色（active）
-  function toggleSfx() {
-    sfxOn = !sfxOn;
-    const btn = document.getElementById("sfxBtn");
-    btn.textContent = sfxOn ? "喵音效：開" : "喵音效：關";
-    btn.classList.toggle("active", sfxOn);
-    if (sfxOn) meow(true);
+  let shiftCfg = { s: 7, e: 16, id: "sh0" };
+  try { const sv = JSON.parse(localStorage.getItem(SHIFT_KEY)); if (sv) shiftCfg = sv; } catch (e) {}
+  function setShift(s, e, id) {
+    shiftCfg = { s, e, id }; localStorage.setItem(SHIFT_KEY, JSON.stringify(shiftCfg));
+    ["sh0","sh1","sh2","sh3"].forEach(k => document.getElementById(k).classList.toggle("active", k === id));
+    updCountdown();
   }
-
-  // 升級：柔和低頻濾波版貓咪呼嚕音（不再像刺耳電流雜音）
-  function togglePurr() {
-    const b = document.getElementById("purrBtn");
-    if (!purrOn) {
-      purrCtx = new (window.AudioContext || window.webkitAudioContext)();
-      const o = purrCtx.createOscillator();
-      const filter = purrCtx.createBiquadFilter();
-      const lfo = purrCtx.createOscillator();
-      const lg = purrCtx.createGain();
-      const mg = purrCtx.createGain();
-
-      o.type = "sine";
-      o.frequency.value = 52;
-      filter.type = "lowpass";
-      filter.frequency.value = 140;
-
-      lfo.type = "sine";
-      lfo.frequency.value = 1.6;
-      lg.gain.value = 0.04;
-      mg.gain.value = 0.05;
-
-      lfo.connect(lg); lg.connect(mg.gain);
-      o.connect(filter); filter.connect(mg); mg.connect(purrCtx.destination);
-      o.start(); lfo.start();
-      purrOn = true; b.textContent = "呼嚕音：開"; b.classList.add("active");
+  function updCountdown() {
+    const now = new Date();
+    const st = new Date(now); st.setHours(shiftCfg.s, 0, 0, 0);
+    const ed = new Date(now); ed.setHours(shiftCfg.e, 0, 0, 0);
+    const fmt = sec => `${String(Math.floor(sec/3600)).padStart(2,"0")}:${String(Math.floor((sec%3600)/60)).padStart(2,"0")}:${String(sec%60).padStart(2,"0")}`;
+    if (now < st) {
+      document.getElementById("cdStatus").textContent = `距 ${String(shiftCfg.s).padStart(2,"0")}:00 上班還有`;
+      document.getElementById("cdClock").textContent = fmt(Math.floor((st-now)/1000));
+      document.getElementById("cdFill").style.width = "0%"; document.getElementById("cdPct").textContent = "0%";
+    } else if (now >= ed) {
+      document.getElementById("cdStatus").textContent = "🎉 已下班，辛苦了！";
+      document.getElementById("cdClock").textContent = "00:00:00";
+      document.getElementById("cdFill").style.width = "100%"; document.getElementById("cdPct").textContent = "100%";
     } else {
-      if (purrCtx) purrCtx.close();
-      purrOn = false; b.textContent = "呼嚕音：關"; b.classList.remove("active");
+      const pct = Math.min(100, Math.round(((now-st)/(ed-st))*100));
+      document.getElementById("cdStatus").textContent = `距 ${String(shiftCfg.e).padStart(2,"0")}:00 下班還剩`;
+      document.getElementById("cdClock").textContent = fmt(Math.floor((ed-now)/1000));
+      document.getElementById("cdFill").style.width = `${pct}%`; document.getElementById("cdPct").textContent = `${pct}%`;
     }
   }
 
-  function toggleBgm() {
-    const b = document.getElementById("bgmBtn");
-    if (!bgmOn) {
-      const ctx = new (window.AudioContext || window.webkitAudioContext)(); const ns = [523.25,659.25,783.99,659.25,587.33,739.99,880]; let i = 0;
-      bgmTimer = setInterval(() => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = "sine"; o.frequency.value = ns[i++%ns.length]; g.gain.setValueAtTime(0.03, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+0.9); o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime+0.9); }, 950);
-      bgmOn = true; b.textContent = "貓鈴樂：開"; b.classList.add("active");
-    } else { clearInterval(bgmTimer); bgmOn = false; b.textContent = "貓鈴樂：關"; b.classList.remove("active"); }
-  }
-  function setTheme(name, el) { document.body.className = `theme-${name}`; el.parentElement.querySelectorAll(".hud-btn").forEach(b => { if(["晚安呼嚕","草莓晨光","奶油午茶"].includes(b.textContent)) b.classList.remove("active"); }); el.classList.add("active"); }
-  function toggleOrbit() { orbitOn = !orbitOn; document.getElementById("orbitToggle").textContent = orbitOn ? "漫步：開" : "漫步：停"; document.getElementById("orbitToggle").classList.toggle("active", orbitOn); }
-
-  const PLANETS = [
-    { id:1, orbit:"🧶 喵喵小棧・內圈區", name:"喵掌出餐舖", icon:"🐈", bg:"#e11d48", rx:140, ry:90, spd:0.006, ang:0, desc:"限時 60 秒內完成最多份手作雪Q餅！", highlights:["6 選 4 隨機打亂原料位置","多款貓咪客人輪流點單","連續答對累積 Combo 加分"] },
-    { id:2, orbit:"🧶 喵喵小棧・內圈區", name:"貓咪翻翻樂", icon:"🐾", bg:"#059669", rx:140, ry:90, spd:0.006, ang:Math.PI, desc:"三種難度的貓咪烘焙配對翻牌挑戰。", highlights:["支援 4×4 / 6×6 / 8×8","即時計算步數與配對進度","內建防連點保護"] },
-    { id:3, orbit:"🍪 奶油中庭・中圈區", name:"呼嚕試吃間", icon:"😻", bg:"#d97706", rx:235, ry:150, spd:0.004, ang:0.5, desc:"無提示自由調整雪Q餅配方比例。", highlights:["自由拉動四項原料克數","貓咪試吃員給出即時評語","挑戰隱藏版五星黃金比例"] },
-    { id:4, orbit:"🍪 奶油中庭・中圈區", name:"接接貓咪籃", icon:"🧺", bg:"#0284c7", rx:235, ry:150, spd:0.004, ang:2.6, desc:"移動貓耳籃接住掉落食材並閃避焦塊。", highlights:["滑鼠與觸控按鈕皆可操控","稀有貓掌福袋 5 秒雙倍加分","節奏輕快隨時紓壓"] },
-    { id:5, orbit:"🍪 奶油中庭・中圈區", name:"貓博士問答", icon:"🎓", bg:"#7c3aed", rx:235, ry:150, spd:0.004, ang:4.7, desc:"雪Q餅製作秘訣與保存常識快問快答。", highlights:["內建 20 題完整烘焙題庫","每次隨機抽出 5 題","答對即獲喵嗚音效與積分"] },
-    { id:6, orbit:"🍓 甜點閣樓・外圈區", name:"甜點6×6數獨", icon:"🍰", bg:"#db2777", rx:345, ry:215, spd:0.0028, ang:0.9, desc:"升級版 6×6 貓咪甜點圖示邏輯數獨！", highlights:["每行、每列與 2×3 宮格不重複","六種可愛甜點與貓咪圖示","多組進階盤面隨選挑戰"] },
-    { id:7, orbit:"🍓 甜點閣樓・外圈區", name:"喵音記憶力", icon:"🔔", bg:"#0d9488", rx:345, ry:215, spd:0.0028, ang:2.5, desc:"進階版閃爍序列短期記憶極限挑戰。", highlights:["每過一關序列自動加長","結合燈光與喵嗚音高提示","挑戰你的最高通關數"] },
-    { id:8, orbit:"🍓 甜點閣樓・外圈區", name:"貓咪塔羅屋", icon:"🔮", bg:"#4f46e5", rx:345, ry:215, spd:0.0028, ang:4.1, desc:"收錄完整 78 張大小阿爾克那塔羅牌。", highlights:["22 大阿爾克那＋56 小阿爾克那","支援隨機正位與逆位解析","推薦今日幸運雪Q餅口味"] },
-    { id:9, orbit:"🍓 甜點閣樓・外圈區", name:"貓咪猜密碼", icon:"🔐", bg:"#ea580c", rx:345, ry:215, spd:0.0028, ang:5.5, desc:"高難度 1A2B 邏輯推理！破解貓咪烤箱的四碼甜點密碼。", highlights:["8 次機會破解 4 個不重複圖案","精準提示 A（位置圖案對）與 B（圖案對）","完整保留每一次猜測推理紀錄"] }
+  const PRESET_CASES = [
+    { systemType:"輕軌", category:"●空調-", channelType:"意見信箱", targetUnit:"T2維修", caseType:"開後送", content:"旅客來信反映於XX站搭乘輕軌列車，感到車廂內十分悶熱疑似未開空調，以上煩請維修處協助查證，謝謝。【備註：疑似車號XX車】" },
+    { systemType:"捷運", category:"●票證-", channelType:"進線電話", targetUnit:"T15票務", caseType:"開後送", content:"旅客進線反映持悠遊卡搭乘捷運後，後續搭乘台鐵時遭告知鎖卡，望請協助解卡，以上煩請票務中心協助查證，謝謝。【解卡地點：XX站】" },
+    { systemType:"捷運", category:"●人員-", channelType:"意見信箱", targetUnit:"T13車務", caseType:"開後送", content:"旅客來信反映於XX站月台欲進車廂時，關門警示音響起即關門，希望駕駛長多加留意旅客上下車狀況，以上煩請車務中心協助查證，謝謝。" },
+    { systemType:"捷運", category:"●車站設施-", channelType:"意見信箱", targetUnit:"T14站務", caseType:"開後送", content:"旅客來信反映XX站人員服務十分用心且環境整潔，特此來信表揚予以嘉獎，以上煩請站務中心協助查證，謝謝。" },
+    { systemType:"輕軌", category:"●票證-", channelType:"進線電話", targetUnit:"L1輕軌", caseType:"開後送", content:"旅客進線反映票卡遭輕軌鎖卡，欲申請確認搭乘紀錄及退還解卡費事宜，以上煩請輕軌處協助查證，謝謝。" },
+    { systemType:"捷運", category:"●營運-", channelType:"進線電話", targetUnit:"T14站務", caseType:"受傷理賠", content:"旅客進線反映於XX站內不慎摔傷並已就醫，欲詢問保險理賠申請事宜，以上煩請站務中心及財會處協助查證，謝謝。" },
+    { systemType:"輕軌", category:"●票證-", channelType:"進線電話", targetUnit:"L1輕軌", caseType:"開後送", content:"旅客進線反映於輕軌XX站購票機投入金額後異常未找零，欲申請退費，以上煩請輕軌處協助查證，謝謝。【退費站點：XX站】" },
+    { systemType:"輕軌", category:"●票證-", channelType:"進線電話", targetUnit:"L1輕軌", caseType:"開後送", content:"旅客進線反映於輕軌XX站操作加值機異常未成功入帳，欲申請退費，以上煩請輕軌處協助查證，謝謝。【退費站點：XX站】" }
   ];
 
-  const stage = document.getElementById("solarStage"), mGrid = document.getElementById("mobileGrid");
-  const pEls = PLANETS.map(p => {
-    const el = document.createElement("div"); el.className = "planet-node";
-    el.innerHTML = `<div class="p-orb" style="background:radial-gradient(circle at 30% 30%, #fff4, ${p.bg});">${p.icon}</div><div class="p-label">${p.name}</div>`;
-    el.onmouseenter = () => orbitPaused = true; el.onmouseleave = () => orbitPaused = false; el.onclick = () => showPreview(p.id);
-    stage.appendChild(el);
-    const mc = document.createElement("div"); mc.className = "m-card"; mc.innerHTML = `<span class="ico">${p.icon}</span><span class="nm">${p.name}</span>`; mc.onclick = () => showPreview(p.id); mGrid.appendChild(mc);
-    return el;
-  });
-  function animateOrbits() {
-    const cx = stage.clientWidth/2, cy = stage.clientHeight/2;
-    PLANETS.forEach((p,i) => { if(orbitOn && !orbitPaused) p.ang += p.spd; pEls[i].style.left = `${cx+Math.cos(p.ang)*p.rx}px`; pEls[i].style.top = `${cy+Math.sin(p.ang)*p.ry}px`; });
-    requestAnimationFrame(animateOrbits);
-  }
-  animateOrbits();
-
-  function showPreview(id) {
-    const p = PLANETS.find(x => x.id === id); if (!p) return; meow();
-    document.getElementById("pvOrbit").textContent = p.orbit; document.getElementById("pvTitle").textContent = `${p.icon} ${p.name}`;
-    document.getElementById("pvDesc").textContent = p.desc; document.getElementById("pvHighlights").innerHTML = p.highlights.map(h=>`<li>${h}</li>`).join("");
-    document.getElementById("pvGoBtn").onclick = () => { closePreview(); window.open(`${window.location.href.split("?")[0]}?planet=${p.id}`, "_blank"); };
-    document.getElementById("previewModal").classList.add("show");
-  }
-  function closePreview() { document.getElementById("previewModal").classList.remove("show"); }
-  function petSunCat() { meow(true); app.pets++; addPts(5); document.getElementById("catTip").textContent = "喵嗚！+5 小魚乾積分～"; }
-  function randomPortal() { meow(true); showPreview(PLANETS[Math.floor(Math.random()*PLANETS.length)].id); }
-
-  function openPlanet(id) {
-    document.getElementById("galaxyHub").style.display = "none"; document.getElementById("hudTop").style.display = "none";
-    document.getElementById("hudBottom").style.display = "none"; document.getElementById("magicBox").style.display = "none";
-    document.getElementById("workspace").classList.add("active");
-    document.querySelectorAll(".panel").forEach(el => el.classList.remove("active")); document.getElementById(`p${id}`).classList.add("active");
-    const f = PLANETS.find(x => x.id === id); document.title = `${f.name}｜Chiu Chiu 貓咪甜點小舖`; document.getElementById("wsTitle").textContent = `${f.icon} ${f.name}`;
-    if (id === 8) initTarot(); if (id === 9) initMM();
-  }
-  function backToGalaxy() {
-    meow(); const base = window.location.href.split("?")[0];
-    if (window.location.search.includes("planet=")) { window.location.href = base; return; }
-    document.getElementById("workspace").classList.remove("active"); document.getElementById("galaxyHub").style.display = "flex";
-    document.getElementById("hudTop").style.display = "flex"; document.getElementById("hudBottom").style.display = "flex"; document.getElementById("magicBox").style.display = "";
-  }
-
-  // 遊戲 1：6選4出餐
-  const R1 = [{ name:"🍓 蔓越莓雪Q餅", s:[["🧈","奶油"],["☁️","棉花糖"],["🍪","餅乾"],["🍒","蔓越莓"]], d:[["🌶️","辣椒粉"],["🧄","蒜泥"]] }, { name:"🍵 抹茶雪Q餅", s:[["🧈","奶油"],["🍵","抹茶粉"],["☁️","棉花糖"],["🥜","堅果"]], d:[["🧂","海鹽"],["🍋","檸檬"]] }];
-  let g1T=null, g1L=60, g1S=0, g1C=0, g1St=0, g1R=false;
-  function startG1() { if(g1R) return; g1R=true; g1L=60; g1S=0; g1C=0; document.getElementById("g1StartBtn").disabled=true; nextG1(); g1T=setInterval(()=>{ g1L--; document.getElementById("g1Time").textContent=g1L; if(g1L<=0){ clearInterval(g1T); g1R=false; document.getElementById("g1StartBtn").disabled=false; addPts(g1S); meow(true); toast(`結束！+${g1S}分`); } },1000); }
-  function nextG1() { g1St=0; const r=R1[Math.floor(Math.random()*R1.length)]; document.getElementById("g1Order").textContent=r.name; document.getElementById("g1Steps").innerHTML=r.s.map((x,i)=>`<span class="step-dot" id="sd${i}">${i+1}.${x[1]}</span>`).join(""); const p=[...r.s.map((x,i)=>({e:x[0],l:x[1],k:i})),...r.d.map(x=>({e:x[0],l:x[1],k:-1}))].sort(()=>Math.random()-0.5); document.getElementById("g1Btns").innerHTML=p.map(x=>`<button class="ing-btn" onclick="tapG1(${x.k})"><span style="font-size:28px;">${x.e}</span><span>${x.l}</span></button>`).join(""); }
-  function tapG1(k) { if(!g1R) return; if(k===g1St){ document.getElementById(`sd${g1St}`).classList.add("done"); g1St++; meow(g1St===4); if(g1St===4){ g1C++; g1S+=15+g1C*2; document.getElementById("g1Score").textContent=g1S; document.getElementById("g1Combo").textContent=g1C; nextG1(); } } else { g1C=0; document.getElementById("g1Combo").textContent=0; toast("順序錯囉！"); } }
-
-  // 遊戲 2：翻牌
-  const IC = ["🐱","🐾","🐟","🧈","☁️","🍪","🍒","🍵","🍫","🥛","🎁","🍓","🥭","🥜","🍯","🍋","☕","🥨","🧀","🎂","🧁","🍩","🥐","🥞","🧇","🍨","🍮","🍎","🍇","🍑","🍍","🍬"];
-  let mSize=4, mF=[], mM=0, mMov=0, mLock=false;
-  function setMem(n) { mSize=n; [4,6,8].forEach(x=>document.getElementById(`ms${x}`).classList.toggle("active",x===n)); initG2(); }
-  function initG2() {
-    const g=document.getElementById("memGrid"); g.className=`mem-grid mg-${mSize}`; const pr=mSize*mSize/2; const dk=[...IC.slice(0,pr),...IC.slice(0,pr)].sort(()=>Math.random()-0.5);
-    mF=[]; mM=0; mMov=0; mLock=false; document.getElementById("g2Moves").textContent=0; g.innerHTML="";
-    dk.forEach(ic=>{ const c=document.createElement("div"); c.className="mem-c"; c.dataset.ic=ic; c.textContent="🐾"; c.onclick=()=>{ if(mLock||c.classList.contains("flipped")||c.classList.contains("matched")) return; c.classList.add("flipped"); c.textContent=ic; mF.push(c); if(mF.length===2){ mMov++; document.getElementById("g2Moves").textContent=mMov; const [a,b]=mF; if(a.dataset.ic===b.dataset.ic){ a.classList.add("matched"); b.classList.add("matched"); mF=[]; mM++; meow(); if(mM===pr){ addPts(pr*8); toast(`過關！+${pr*8}分`); } } else { mLock=true; setTimeout(()=>{ a.classList.remove("flipped"); b.classList.remove("flipped"); a.textContent="🐾"; b.textContent="🐾"; mF=[]; mLock=false; },480); } } }; g.appendChild(c); });
-  }
-
-  // 遊戲 3：配方
-  function updRec() { ["b","m","c","f"].forEach(k=>document.getElementById(`v${k}`).textContent=document.getElementById(`r${k}`).value); }
-  function evalRecipe() { const b=+rb.value, m=+rm.value, c=+rc.value, f=+rf.value; const br=b/m, sr=(c+f)/m; let emo="😸", msg="口感順口！+40分", pts=40; if(br>=0.25&&br<=0.38&&sr>=1.45&&sr<=1.85&&f>=45){ emo="😻"; msg="⭐⭐⭐⭐⭐ 完美黃金比例！+70分"; pts=70; } meow(pts===70); addPts(pts); document.getElementById("recRes").innerHTML=`<div style="font-size:48px;">${emo}</div><h3>${msg}</h3>`; }
-
-  // 遊戲 4：接接樂
-  const cv=document.getElementById("cCanvas"), cx=cv.getContext("2d"); let bx=240, g4S=0, g4L=30, g4R=false, items=[], g4A=null, g4I=null, dbl=0;
-  function mvB(d) { bx=Math.max(10,Math.min(cv.width-80,bx+d)); }
-  cv.addEventListener("mousemove",e=>{ const r=cv.getBoundingClientRect(); bx=Math.max(10,Math.min(cv.width-80,(e.clientX-r.left)*(cv.width/r.width)-35)); });
-  function startG4() { if(g4R) return; g4R=true; g4S=0; g4L=30; items=[]; dbl=0; document.getElementById("g4StartBtn").disabled=true; g4I=setInterval(()=>{ g4L--; document.getElementById("g4Time").textContent=g4L; if(g4L<=0){ g4R=false; clearInterval(g4I); cancelAnimationFrame(g4A); document.getElementById("g4StartBtn").disabled=false; addPts(Math.max(0,g4S)); meow(true); toast(`結束！+${Math.max(0,g4S)}分`); } },1000); loopG4(); }
-  function loopG4() { if(!g4R) return; cx.clearRect(0,0,cv.width,cv.height); const isD=Date.now()<dbl; if(Math.random()<0.05){ items.push({x:Math.random()*(cv.width-30)+10,y:0,s:2.8+Math.random()*2,...[{i:"🍪",v:10},{i:"🍓",v:15},{i:"🐾",v:30,sp:1},{i:"💣",v:-15}][Math.floor(Math.random()*4)]}); } cx.fillStyle=isD?"#f59e0b":"#d94e67"; cx.beginPath(); cx.roundRect(bx,cv.height-36,70,26,8); cx.fill(); cx.font="26px sans-serif"; for(let i=items.length-1;i>=0;i--){ const it=items[i]; it.y+=it.s; cx.fillText(it.i,it.x,it.y); if(it.y>cv.height-44&&it.y<cv.height-10&&it.x>bx-18&&it.x<bx+65){ if(it.sp){dbl=Date.now()+5000;meow(true);} g4S+=(it.v>0&&isD)?it.v*2:it.v; document.getElementById("g4Score").textContent=g4S; items.splice(i,1); } else if(it.y>cv.height+20) items.splice(i,1); } g4A=requestAnimationFrame(loopG4); }
-
-  // 遊戲 5：知識王
-  const Q20 = [["融化奶油與棉花糖該用什麼火候？",["大火","小火慢融","常溫"],1],["雪Q餅常用哪種酥脆餅乾？",["奇福餅乾","海綿蛋糕","濕吐司"],0],["表面撒奶粉的目的為何？",["增加奶香並防黏","讓餅乾變辣","純染色"],0],["最佳切塊時機？",["滾燙時","微溫定型時","冷凍三天後"],1],["平衡甜膩最適合加入？",["蔓越莓乾","醬油膏","胡椒"],0]];
-  let q5=[], qi=0, qs=0;
-  function initG5() { q5=[...Q20].sort(()=>Math.random()-0.5).slice(0,5); qi=0; qs=0; renderG5(); }
-  function renderG5() { const b=document.getElementById("qBox"); if(qi>=5){ addPts(qs*20); meow(true); b.innerHTML=`<h3>完成！答對 ${qs}/5 題（+${qs*20} 分）</h3>`; return; } document.getElementById("g5Idx").textContent=qi+1; const it=q5[qi]; b.innerHTML=`<div style="font-weight:800;margin-bottom:8px;">${qi+1}. ${it[0]}</div>`+it[1].map((o,i)=>`<button class="q-opt" onclick="ansG5(${i},this)">${o}</button>`).join(""); }
-  function ansG5(i,el) { if(i===q5[qi][2]){ el.classList.add("ok"); qs++; meow(true); } else el.classList.add("ng"); setTimeout(()=>{ qi++; renderG5(); },600); }
-
-  // 遊戲 6：升級版 6×6 甜點大數獨
-  const SU6_SYMS = ["", "🧈", "🍓", "🍪", "🐱", "🐟", "🍵"];
-  const SU6_PUZZLES = [
-    [[1,0,3,0,5,0],[0,5,0,1,0,3],[2,0,4,0,6,0],[0,6,0,2,0,4],[3,0,5,0,1,0],[0,1,0,3,0,5]],
-    [[0,2,0,4,0,6],[4,0,6,0,2,0],[0,3,0,5,0,1],[5,0,1,0,3,0],[0,4,0,6,0,2],[6,0,2,0,4,0]]
+  const CLOSING_PHRASES = [
+    { tag:"意見信箱", text:"本案【客服中心】已依主辦單位查證結果，E-mail回覆民眾，結案。" },
+    { tag:"致電回覆", text:"本案【客服中心】已依主辦單位查證結果，致電回覆民眾，結案。" },
+    { tag:"簡訊回覆", text:"本案【客服中心】已依主辦單位查證結果，簡訊回覆民眾，結案。" },
+    { tag:"臉書私訊", text:"本案【客服中心】已依主辦單位查證結果，臉書私訊回覆民眾，結案。" },
+    { tag:"交通局陳情", text:"本案【客服中心】已依主辦單位查證結果，回覆予交通局，結案。" },
+    { tag:"不需回覆", text:"本案【客服中心】已有主辦單位查證結果，不需回覆民眾，結案。" },
+    { tag:"受傷理賠公文", text:"本案【客服中心】已依主辦單位查證結果，開立公文，待公文呈核完成後聯繫旅客，先行結案。" }
   ];
-  let suB=[], suF=[];
-  function initSudoku() {
-    const p=SU6_PUZZLES[Math.floor(Math.random()*SU6_PUZZLES.length)];
-    suB=p.map(r=>[...r]); suF=p.map(r=>r.map(v=>v!==0)); renderSudoku();
+
+  const SMS_PHRASES = [
+    { tag:"車站領取退費簡訊", text:"您好，有關您加值失敗乙案，經查屬實，*XX/XX起*可持票卡及身份證件至R15生態園區站(服務時間:07:00~22:00)領取100元退費，另因您於加值過程中移開票卡導致加值失敗，建請日後於設備加值未完成前，請勿移動票卡，謝謝。高雄捷運公司敬覆" },
+    { tag:"匯款退費簡訊 (1/2)", text:"您好，有關您加值失敗乙案，經查屬實，煩請將您的匯款帳戶封面(下方墊張白紙，並在空白處簽名及身分證字號)E-mail至以下2個信箱:1. krtc7938888@krtco.com.tw 2. krtc7938888@yahoo.com.tw ，主旨:ATIM加值失敗序號XX之匯款資料。(1/2)" },
+    { tag:"匯款退費簡訊 (2/2)", text:"並請在Mail後進線客服中心07-7938888(服務時間:07:00-23:00)告知客服人員以利匯款退費XX元予您，謝謝。高雄捷運公司敬覆(2/2)" }
+  ];
+
+  const SOP_MORNING = [
+    "早上到班整理小白板",
+    "07:00 統計前日話務進線量（CB202）回報群組",
+    "08:00 開啟總機（17:00 關閉總機）",
+    "08:00 後（假日09:00後）發送退費簡訊",
+    "09:30-10:00 統整早10未結案案件，並於第4、5天上午寄送後送跟催信",
+    "15:30-16:00 印出二線結案單轉交"
+  ];
+  const SOP_AFTERNOON = [
+    "17:00 後登打當日總機報表並擦除小白板",
+    "18:00 前確認 CCMAIL 新進陳情信",
+    "18:00 後確認認同卡與 AVM 退費表",
+    "20:00 登打 R16 旅諮與蜜柑店業績總表",
+    "22:50 彙整後送案件分析表寄主管"
+  ];
+  const SOP_OTHER = [
+    "15:00 左右簽收車站手寫意見表（核對訖點M3與封籤、蓋章押日期、分類建檔）",
+    "意見信箱：處理中/英文版來信並呈核公文",
+    "臉書小編：回覆私訊留言"
+  ];
+
+  function showToast(m) { const t=document.getElementById("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(showToast.t); showToast.t=setTimeout(()=>t.classList.remove("show"),1800); }
+  function toggleToolbox() { document.getElementById("toolboxDrawer").classList.toggle("show"); }
+  function switchMainTab(id, el) { document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active")); el.classList.add("active"); document.querySelectorAll(".tab-panel").forEach(p=>p.classList.remove("active")); document.getElementById(id).classList.add("active"); }
+  function updateClock() { const n=new Date(); document.getElementById("dateLine").textContent=`${n.getFullYear()}/${String(n.getMonth()+1).padStart(2,"0")}/${String(n.getDate()).padStart(2,"0")}`; document.getElementById("timeLine").textContent=`${String(n.getHours()).padStart(2,"0")}:${String(n.getMinutes()).padStart(2,"0")}:${String(n.getSeconds()).padStart(2,"0")}`; }
+  function updateTemplate() { document.getElementById("templateText").value = document.getElementById("category").value; }
+  function copyTemplate() { navigator.clipboard.writeText(document.getElementById("templateText").value).then(()=>showToast("已複製分類前綴")); }
+  function copyById(id) { navigator.clipboard.writeText(document.getElementById(id).value).then(()=>showToast("已複製到剪貼簿")); }
+  function copyText(t) { navigator.clipboard.writeText(t).then(()=>showToast("已複製話術")); }
+  function handleCaseTypeChange() { const v=document.getElementById("caseType").value; document.getElementById("followupReminderWrap").classList.toggle("hidden",v!=="開後送"); document.getElementById("injuryReminderWrap").classList.toggle("hidden",v!=="受傷理賠"); }
+  function appendText(t) { const el=document.getElementById("callContent"); el.value = el.value.trim() ? `${el.value}\n${t}` : t; }
+  function cleanSpaces() { const el=document.getElementById("cleanInput"); el.value=el.value.replace(/[\s\u3000]+/g,""); showToast("已清除空格"); }
+  function convertLineBreaks() { const el=document.getElementById("cleanInput"); el.value=el.value.replace(/\r?\n/g,"<br/>"); showToast("已轉為 <br/>"); }
+  function validateCard() { const v=document.getElementById("cardNumber").value.trim(), b=document.getElementById("cardWarning"); if(!v){b.className="tip-box hidden";return;} if(!/^\d+$/.test(v)){b.className="tip-box tip-danger";b.textContent="⚠️ 只能輸入純數字";return;} if(v.length===16&&["3","4","5"].includes(v[0])){b.className="tip-box tip-danger";b.textContent="🚨 可能是信用卡號！請確認票證內碼";}else if([10,11,16].includes(v.length)){b.className="tip-box tip-success";b.textContent="✅ 符合電子票證常見長度";}else{b.className="tip-box tip-warning";b.textContent=`目前 ${v.length} 碼`;} }
+  function applyPresetCase(i) { const p=PRESET_CASES[i]; document.getElementById("systemType").value=p.systemType; document.getElementById("category").value=p.category; document.getElementById("channelType").value=p.channelType; document.getElementById("targetUnit").value=p.targetUnit; document.getElementById("caseType").value=p.caseType; document.getElementById("callContent").value=p.content; updateTemplate(); handleCaseTypeChange(); showToast("已套用範例"); }
+
+  function getRecs() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]"); } catch(e){ return []; } }
+  function setRecs(r) { localStorage.setItem(STORAGE_KEY, JSON.stringify(r)); updateStats(); }
+  function saveRecord() {
+    const c=document.getElementById("callContent").value.trim(); if(!c) return showToast("⚠️ 請輸入內容（不可空白送出）");
+    const n=new Date(), recs=getRecs();
+    const dateStr = `${n.getFullYear()}/${String(n.getMonth()+1).padStart(2,"0")}/${String(n.getDate()).padStart(2,"0")}`;
+    recs.push({
+      id:Date.now(), order:recs.length+1, date:dateStr,
+      time:`${String(n.getHours()).padStart(2,"0")}:${String(n.getMinutes()).padStart(2,"0")}`,
+      systemType:document.getElementById("systemType").value,
+      category:document.getElementById("category").value,
+      channelType:document.getElementById("channelType").value,
+      targetUnit:document.getElementById("targetUnit").value,
+      caseType:document.getElementById("caseType").value,
+      cardNumber:document.getElementById("cardNumber").value.trim(),
+      content:c, isClosed:false
+    });
+    setRecs(recs); renderRecords(); resetForm(); showToast("✅ 已儲存至瀏覽器（重整不遺失）");
   }
-  function renderSudoku() {
-    const g=document.getElementById("sudokuGrid"); g.innerHTML="";
-    for(let r=0;r<6;r++) for(let c=0;c<6;c++){
-      const d=document.createElement("div");
-      d.className="su-cell"+(suF[r][c]?" fixed":"")+(c===2?" br-r":"")+(r===1||r===3?" br-b":"");
-      d.textContent=SU6_SYMS[suB[r][c]];
-      if(!suF[r][c]) d.onclick=()=>{ suB[r][c]=(suB[r][c]+1)%7; meow(); renderSudoku(); };
-      g.appendChild(d);
-    }
-  }
-  function checkSudoku() {
-    for(let i=0;i<6;i++){
-      const row=new Set(suB[i]), col=new Set(suB.map(r=>r[i]));
-      if(row.has(0)||row.size<6||col.has(0)||col.size<6) return toast("還有空白或行／列重複喔！");
-    }
-    for(let br=0;br<6;br+=2) for(let bc=0;bc<6;bc+=3){
-      const box=new Set([suB[br][bc],suB[br][bc+1],suB[br][bc+2],suB[br+1][bc],suB[br+1][bc+1],suB[br+1][bc+2]]);
-      if(box.size<6) return toast("2×3 方格內有重複圖示喔！");
-    }
-    meow(true); addPts(100); toast("🎉 6×6 甜點大數獨過關！獲得 +100 積分！");
+  function toggleClose(id) { const recs=getRecs(), t=recs.find(r=>r.id===id); if(t){ t.isClosed=!t.isClosed; setRecs(recs); renderRecords(); } }
+  function deleteRec(id) { if(!confirm("確定刪除這筆紀錄？")) return; setRecs(getRecs().filter(r=>r.id!==id)); renderRecords(); showToast("已刪除"); }
+  function resetForm() { document.getElementById("callContent").value=""; document.getElementById("cardNumber").value=""; document.getElementById("cardWarning").className="tip-box hidden"; }
+  function clearAllRecords() { if(!confirm("確定清空所有紀錄？此動作無法復原。")) return; localStorage.removeItem(STORAGE_KEY); updateStats(); renderRecords(); showToast("已清空全部紀錄"); }
+
+  function exportToCSV() {
+    const recs = getRecs();
+    if (!recs.length) return showToast("⚠️ 目前沒有紀錄可匯出");
+    const esc = v => `"${String(v ?? "").replace(/"/g, '""').replace(/\r?\n/g, " ")}"`;
+    const headers = ["通數","日期","時間","系統別","案件類型","進線管道","轉派單位","處理狀態","票證卡號","狀態","內容紀錄"];
+    const rows = recs.map(r => [r.order, r.date || "", r.time, r.systemType, r.category, r.channelType, r.targetUnit, r.caseType, r.cardNumber ? `'${r.cardNumber}` : "", r.isClosed ? "已結案" : "未結案", r.content].map(esc).join(","));
+    const csvContent = "\uFEFF" + headers.join(",") + "\n" + rows.join("\n");
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const n = new Date();
+    const fname = `捷運客服進線紀錄_${n.getFullYear()}${String(n.getMonth()+1).padStart(2,"0")}${String(n.getDate()).padStart(2,"0")}.csv`;
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = fname; a.click();
+    showToast(`📥 已匯出 ${fname}`);
   }
 
-  // 遊戲 7：喵音記憶力
-  let seq=[], uSeq=[], seqLock=true;
-  function startSeq() { seq=[]; uSeq=[]; nextSeq(); }
-  function nextSeq() { uSeq=[]; seq.push(Math.floor(Math.random()*4)); document.getElementById("seqLvl").textContent=seq.length; seqLock=true; seq.forEach((p,i)=>setTimeout(()=>{ const el=document.getElementById(`sp${p}`); el.classList.add("lit"); meow(p>1); setTimeout(()=>el.classList.remove("lit"),360); if(i===seq.length-1) setTimeout(()=>{seqLock=false; document.getElementById("seqMsg").textContent="🐾 換你點！";},420); },(i+1)*650)); }
-  function tapSeq(i) { if(seqLock||!seq.length) return; uSeq.push(i); meow(i>1); if(uSeq[uSeq.length-1]!==seq[uSeq.length-1]){ addPts((seq.length-1)*15); toast(`止步第 ${seq.length} 關！`); seq=[]; seqLock=true; return; } if(uSeq.length===seq.length) setTimeout(nextSeq,550); }
+  function updateStats() {
+    const recs=getRecs();
+    document.getElementById("statTotal").textContent=recs.length;
+    document.getElementById("statMetro").textContent=recs.filter(r=>r.systemType==="捷運").length;
+    document.getElementById("statLight").textContent=recs.filter(r=>r.systemType==="輕軌").length;
+    document.getElementById("statPending").textContent=recs.filter(r=>!r.isClosed).length;
+    const mC={}, lC={}; CATEGORIES.forEach(c=>{mC[c]=0;lC[c]=0;});
+    recs.forEach(r=>{ if(CATEGORIES.includes(r.category)){ if(r.systemType==="捷運") mC[r.category]++; else lC[r.category]++; } });
+    document.getElementById("categoryStatsBody").innerHTML = `<tr><th>捷運</th>${CATEGORIES.map(c=>`<td>${mC[c]}</td>`).join("")}<td>${Object.values(mC).reduce((a,b)=>a+b,0)}</td></tr><tr><th>輕軌</th>${CATEGORIES.map(c=>`<td>${lC[c]}</td>`).join("")}<td>${Object.values(lC).reduce((a,b)=>a+b,0)}</td></tr>`;
+  }
+  function copyStatsTable() { navigator.clipboard.writeText(Array.from(document.querySelectorAll("#categoryStatsTable tr")).map(r=>Array.from(r.children).map(c=>c.innerText).join("\t")).join("\n")).then(()=>showToast("已複製統計表")); }
+  function renderRecords() {
+    const kw=document.getElementById("searchInput").value.trim().toLowerCase();
+    const list=getRecs().filter(r=>!kw||r.content.toLowerCase().includes(kw)||(r.cardNumber&&r.cardNumber.includes(kw)));
+    document.getElementById("recordList").innerHTML = list.map(r=>`
+      <div class="record-card ${r.isClosed?"closed":""}">
+        <div class="row" style="justify-content:space-between;"><strong>第 ${r.order} 通</strong> (${r.time}) <span><span class="badge ${r.systemType==="捷運"?"badge-metro":"badge-light"}">${r.systemType}</span>${r.isClosed?`<span class="badge badge-closed">已結案</span>`:""}</span></div>
+        <div style="font-size:12px; color:#475569;">${r.category}｜${r.channelType}｜${r.targetUnit}</div>
+        <div style="font-size:13.5px;">${escapeHtml(r.content)}</div>
+        <div class="row" style="margin-top:4px;">
+          <button type="button" class="btn btn-teal" style="padding:4px 9px; font-size:12px;" onclick="toggleClose(${r.id})">${r.isClosed?"重開":"結案"}</button>
+          <button type="button" class="btn btn-danger" style="padding:4px 9px; font-size:12px;" onclick="deleteRec(${r.id})">刪除</button>
+        </div>
+      </div>`).join("") || `<div class="tip-box">尚無符合條件的紀錄</div>`;
+  }
+  function escapeHtml(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 
-  // 遊戲 8：78張塔羅
-  const MAJOR_22 = [["愚者","勇敢跨出第一步","猶豫不決"],["魔術師","創意爆發","分散精力"],["女祭司","相信直覺","過度多疑"],["女皇","豐盛溫暖","記得休息"],["皇帝","穩定掌控","固執己見"],["教皇","貴人指點","打破成規"],["戀人","合作和諧","面臨抉擇"],["戰車","衝勁十足","穩住節奏"],["力量","溫柔堅定","自信不足"],["隱者","沉澱充電","適度交流"],["命運之輪","好運降臨","靜待風起"],["正義","公平回報","客觀面對"],["吊人","換位思考","主動調整"],["死神","迎接新生","放下包袱"],["節制","身心平衡","調節作息"],["惡魔","留意誘惑","找回自由"],["高塔","突發變化","提早防範"],["星星","希望滿滿","別失信心"],["月亮","感受敏銳","看清事實"],["太陽","大吉滿分","補眠充電"],["審判","收穫時刻","自我肯定"],["世界","圓滿達成","再堅持一下"]];
-  const TAROT_78 = [...MAJOR_22.map(m=>({name:m[0],type:"大阿爾克那",up:m[1],rev:m[2]})), ...[["權杖","行動"],["聖杯","情感"],["寶劍","思緒"],["錢幣","財運"]].flatMap(s=>["A","2","3","4","5","6","7","8","9","10","侍者","騎士","皇后","國王"].map(r=>({name:`${s[0]}${r}`,type:"小阿爾克那",up:`${s[1]}順遂推進！`,rev:`${s[1]}宜放慢腳步檢視。`})))];
-  function initTarot() {
-    const pick=[...TAROT_78].sort(()=>Math.random()-0.5).slice(0,3); const w=document.getElementById("tarotSpread"); w.innerHTML=""; document.getElementById("tarotResult").innerHTML="";
-    pick.forEach(c=>{ const rev=Math.random()<0.5; const el=document.createElement("div"); el.className="t-card"; el.innerHTML=`<div style="font-size:40px;">🐾</div><div>點擊翻開</div>`; el.onclick=()=>{ if(el.classList.contains("revealed")) return; meow(true); addPts(10); el.classList.add("revealed"); el.innerHTML=`<div style="font-size:11px;">${c.type}</div><div style="font-size:18px;font-weight:800;color:#b8374e;margin:6px 0;">${c.name}</div><div style="font-size:12px;">（${rev?"逆位":"正位"}）</div><div style="font-size:12px;margin-top:8px;">${rev?c.rev:c.up}</div>`; }; w.appendChild(el); });
+  function onDocTypeChange() {
+    const t = document.getElementById("docType").value, dEl = document.getElementById("docDate");
+    dEl.value = t === "email" ? "115.12.19" : (t === "form" ? "115.12.16" : "2026.12.17");
+    generateOfficialDoc();
   }
-
-  // 遊戲 9：貓咪猜密碼（1A2B 邏輯推理）
-  const MM_POOL = ["🐱", "🧈", "🍓", "🍪", "🐟", "🍵"];
-  let mmSecret = [], mmInput = [], mmLeft = 8, mmDone = false;
-  function initMM() {
-    mmSecret = [...MM_POOL].sort(()=>Math.random()-0.5).slice(0,4);
-    mmInput = []; mmLeft = 8; mmDone = false;
-    document.getElementById("mmLeft").textContent = mmLeft;
-    document.getElementById("mmHistory").innerHTML = "";
-    document.getElementById("mmSubmitBtn").disabled = false;
-    renderMMSlots();
-    document.getElementById("mmPalette").innerHTML = MM_POOL.map(ic => `<button type="button" class="mm-pick" onclick="pickMM('${ic}')">${ic}</button>`).join("");
-  }
-  function renderMMSlots() {
-    document.getElementById("mmSlots").innerHTML = [0,1,2,3].map(i => `<div class="mm-slot" onclick="removeMM(${i})">${mmInput[i] || ""}</div>`).join("");
-  }
-  function pickMM(ic) {
-    if (mmDone || mmInput.length >= 4) return;
-    if (mmInput.includes(ic)) return toast("密碼不會重複圖案喔！");
-    meow(); mmInput.push(ic); renderMMSlots();
-  }
-  function removeMM(i) { if (mmDone || !mmInput[i]) return; mmInput.splice(i,1); renderMMSlots(); }
-  function clearMMInput() { mmInput = []; renderMMSlots(); }
-  function submitMM() {
-    if (mmDone) return;
-    if (mmInput.length < 4) return toast("請選滿 4 個不重複的貓咪甜點圖案！");
-    let A = 0, B = 0;
-    mmInput.forEach((ic, idx) => { if (ic === mmSecret[idx]) A++; else if (mmSecret.includes(ic)) B++; });
-    mmLeft--; document.getElementById("mmLeft").textContent = mmLeft;
-    const row = document.createElement("div"); row.className = "mm-row";
-    row.innerHTML = `<span>${mmInput.join(" ")}</span><span class="mm-badge">${A}A ${B}B</span>`;
-    document.getElementById("mmHistory").prepend(row);
-    if (A === 4) {
-      mmDone = true; document.getElementById("mmSubmitBtn").disabled = true;
-      const pts = 50 + mmLeft * 15; addPts(pts); meow(true);
-      toast(`🎉 破解成功！獲得 +${pts} 小魚乾積分！`);
-    } else if (mmLeft <= 0) {
-      mmDone = true; document.getElementById("mmSubmitBtn").disabled = true;
-      toast(`😢 機會用完囉！正確密碼是：${mmSecret.join(" ")}`);
-    } else { meow(); }
-    mmInput = []; renderMMSlots();
+  function generateOfficialDoc() {
+    const t = document.getElementById("docType").value;
+    const d = document.getElementById("docDate").value.trim() || (t === "1999" ? "2026.12.17" : (t === "form" ? "115.12.16" : "115.12.19"));
+    const cat = document.getElementById("docCategory").value, s = document.getElementById("docSubject").value.trim();
+    const f = document.getElementById("docForwardNo").value.trim() || "無", c = document.getElementById("docContent").value, r = document.getElementById("docReplyBody").value;
+    let label = t === "form" ? "車站旅客意見表反映事項" : (t === "1999" ? "市府1999人民陳情案件" : "官網旅客意見信箱反映事項");
+    const titleStr = `${d}${label} (${cat}${s})`;
+    document.getElementById("outDocTitle").value = titleStr;
+    document.getElementById("outDocHtml").value = `<div style="font-family:'標楷體',sans-serif;"><p><b>主旨：</b>${titleStr}</p><p><b>內容：</b>${escapeHtml(c).replace(/\n/g,"<br/>")}</p><p><b>後送案編：</b>${escapeHtml(f)}</p><p><b>回覆內容：</b>${escapeHtml(r).replace(/\n/g,"<br/>")}</p></div>`;
+    document.getElementById("outFullReply").value = `您好：\n\n首先感謝您於百忙之中來信予以指教，對於您來信內容，回覆如下：\n\n一、${r}\n\n二、因民眾來信非常踴躍，導致信箱回覆系統忙碌，無法及時回覆各位旅客之來信，為避免造成您之久候，若您尚有其他急需回覆之相關疑問或建議，歡迎您可於服務時間內來電本公司客服話務中心洽詢(07-7938888，服務時間:07:00~23:00)，將有專業、親切之客服人員專人為您提供完整、詳細之服務及解答，謝謝。\n\n三、本公司將以期能提供所有旅客更為安全、可靠、便捷、舒適之大眾運輸服務為目標，再次感謝您對高雄捷運之支持與鼓勵，祝您一切順心愉快。\n\n高雄捷運公司 敬覆\n(本公司之回覆信件帳號為系統自動設定，請勿回信予該帳號，謝謝)`;
   }
 
-  saveApp(); initG2(); initG5(); initSudoku(); initMM();
-  const dp = Number(new URLSearchParams(window.location.search).get("planet"));
-  if (dp >= 1 && dp <= 9) openPlanet(dp);
+  function getSopState() { try { return JSON.parse(localStorage.getItem(SOP_KEY) || "{}"); } catch(e){ return {}; } }
+  function toggleSop(key, checked) { const st = getSopState(); st[key] = checked; localStorage.setItem(SOP_KEY, JSON.stringify(st)); }
+  function resetSopChecks() { if(!confirm("確定重置今日所有檢核勾選？")) return; localStorage.removeItem(SOP_KEY); renderPhrasesAndSop(); showToast("已重置勾選狀態"); }
+
+  function renderPhrasesAndSop() {
+    document.getElementById("closingPhrasesList").innerHTML = CLOSING_PHRASES.map(p=>`<div class="phrase-item"><div><span class="phrase-tag">${p.tag}</span><div>${p.text}</div></div><button type="button" class="btn btn-outline" onclick="copyText('${p.text}')">複製</button></div>`).join("");
+    document.getElementById("smsPhrasesList").innerHTML = SMS_PHRASES.map(p=>`<div class="phrase-item"><div><span class="phrase-tag">${p.tag}</span><div>${p.text}</div></div><button type="button" class="btn btn-sub" onclick="copyText('${p.text}')">複製</button></div>`).join("");
+    const st = getSopState();
+    const mk = (arr, prefix) => arr.map((t, i) => {
+      const k = `${prefix}_${i}`, ck = !!st[k];
+      return `<label class="sop-item ${ck?"checked":""}"><input type="checkbox" ${ck?"checked":""} onchange="this.parentElement.classList.toggle('checked',this.checked); toggleSop('${k}',this.checked)"><span>${t}</span></label>`;
+    }).join("");
+    document.getElementById("sopMorningList").innerHTML = mk(SOP_MORNING, "m");
+    document.getElementById("sopAfternoonList").innerHTML = mk(SOP_AFTERNOON, "a");
+    document.getElementById("sopOtherList").innerHTML = mk(SOP_OTHER, "o");
+  }
+
+  loadSavedAvatar();
+  updateClock(); setInterval(updateClock, 1000);
+  setShift(shiftCfg.s, shiftCfg.e, shiftCfg.id); setInterval(updCountdown, 1000);
+  updateTemplate(); updateStats(); renderRecords(); generateOfficialDoc(); renderPhrasesAndSop();
 </script>
 <!-- 程式碼完整結尾標記 -->
 </body>
