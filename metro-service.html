@@ -17,7 +17,7 @@
     background: var(--bg-main); margin: 0; padding: 16px; color: var(--text-main); line-height: 1.6;
   }
   .top-wrapper {
-    max-width: 1440px; margin: 0 auto 14px auto;
+    max-width: 1480px; margin: 0 auto 14px auto;
     background: linear-gradient(135deg, #0f4c81 0%, #1e6091 100%);
     color: #fff; border-radius: 18px; padding: 18px 24px;
     box-shadow: 0 8px 20px rgba(15, 76, 129, 0.15);
@@ -39,31 +39,22 @@
   .toolbox-toggle-btn:hover { background: rgba(255,255,255,0.3); }
 
   /* 標題與可點擊上傳的嘿美圓形大頭貼 */
-  .brand-title-wrap {
-    display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap;
-  }
+  .brand-title-wrap { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
   .avatar-uploader {
     position: relative; width: 58px; height: 58px; border-radius: 50%;
-    border: 3px solid rgba(255, 255, 255, 0.92);
-    background: rgba(255,255,255,0.2);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-    cursor: pointer; overflow: hidden;
-    display: flex; justify-content: center; align-items: center;
-    flex-shrink: 0; transition: transform 0.2s;
+    border: 3px solid rgba(255, 255, 255, 0.92); background: rgba(255,255,255,0.2);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25); cursor: pointer; overflow: hidden;
+    display: flex; justify-content: center; align-items: center; flex-shrink: 0; transition: transform 0.2s;
   }
   .avatar-uploader:hover { transform: scale(1.06); }
   .avatar-uploader img { width: 100%; height: 100%; object-fit: cover; display: none; }
   .avatar-placeholder { font-size: 26px; line-height: 1; }
-  .avatar-hint {
-    font-size: 11px; color: #e2e8f0; margin-top: 2px; cursor: pointer; text-decoration: underline;
-  }
-
   h1 { margin: 0; text-align: center; font-size: 24px; font-weight: 700; }
   .subtitle { font-size: 13px; color: #cbd5e1; margin-top: 3px; text-align: center; }
 
-  /* 下班倒數計時橫條 */
+  /* 四班別下班倒數橫條 */
   .countdown-strip {
-    max-width: 1440px; margin: 0 auto 14px auto;
+    max-width: 1480px; margin: 0 auto 14px auto;
     background: #fff; border: 1px solid var(--border-soft); border-radius: 14px;
     padding: 10px 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
     box-shadow: 0 3px 10px rgba(15,23,42,0.04);
@@ -79,11 +70,12 @@
   .cd-bar { width: 120px; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
   .cd-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #0284c7, #0d9488); transition: width 0.5s; }
 
-  .layout { max-width: 1440px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
-  .main-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  /* 主要版面與五分頁 */
+  .layout { max-width: 1480px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+  .main-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
   .tab-btn {
     background: #fff; border: 2px solid var(--border-soft); border-radius: 14px;
-    padding: 12px 10px; font-size: 14.5px; font-weight: 700; color: var(--text-sub); cursor: pointer; text-align: center;
+    padding: 11px 8px; font-size: 14px; font-weight: 700; color: var(--text-sub); cursor: pointer; text-align: center;
   }
   .tab-btn.active { background: var(--accent-primary); border-color: var(--accent-primary); color: #fff; }
   .tab-panel { display: none; flex-direction: column; gap: 16px; }
@@ -109,10 +101,12 @@
   .stat-card.metro { border-left-color: #0284c7; }
   .stat-card.light { border-left-color: #0d9488; }
   .stat-card.pending { border-left-color: #d97706; }
+  .stat-card.danger { border-left-color: #dc2626; }
   .stat-label { font-size: 13.5px; font-weight: 700; color: var(--text-sub); }
   .stat-value { font-size: 24px; font-weight: 800; color: var(--text-main); }
 
   .grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; }
+  .grid-2-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 
@@ -122,13 +116,14 @@
   .section-title { font-size: 13.5px; font-weight: 700; margin: 10px 0 5px; }
   .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
-  input[type="text"], input[type="number"], select, textarea {
+  input[type="text"], input[type="datetime-local"], select, textarea {
     width: 100%; border: 1px solid #cbd5e1; border-radius: 10px;
     padding: 9px 11px; font-size: 14px; font-family: inherit; background: #fff; color: var(--text-main);
   }
-  textarea { resize: vertical; min-height: 125px; }
+  textarea { resize: vertical; min-height: 120px; }
 
-  .btn { border: none; border-radius: 10px; padding: 8px 13px; font-size: 13.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .btn { border: none; border-radius: 10px; padding: 8px 13px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; transition: 0.15s; }
+  .btn:hover { filter: brightness(0.95); }
   .btn-main { background: var(--accent-primary); color: #fff; }
   .btn-sub { background: var(--accent-secondary); color: #fff; }
   .btn-teal { background: var(--accent-teal); color: #fff; }
@@ -140,7 +135,6 @@
   .tip-warning { background: #fffbeb; border-color: #fde68a; color: #92400e; }
   .tip-danger { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
   .tip-success { background: #f0fdf4; border-color: #bbf7d0; color: #166534; }
-  .tip-info { background: #eff6ff; border-color: #bfdbfe; color: #1e40af; }
   .hidden { display: none !important; }
 
   .template-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
@@ -165,10 +159,13 @@
   .record-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-top: 12px; }
   .record-card { background: #f8fafc; border-radius: 14px; padding: 14px; border: 1px solid #cbd5e1; display: flex; flex-direction: column; gap: 8px; word-break: break-word; }
   .record-card.closed { opacity: 0.65; background: #f1f5f9; }
-  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; margin-right: 4px; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
   .badge-metro { background: #e0f2fe; color: #0369a1; }
   .badge-light { background: #ccfbf1; color: #0f766e; }
   .badge-closed { background: #e2e8f0; color: #475569; }
+  .badge-days4 { background: #fee2e2; color: #991b1b; }
+  .badge-days5 { background: #dc2626; color: #fff; }
+  .badge-normal { background: #f1f5f9; color: #475569; }
 
   .phrase-item { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
   .phrase-tag { display: inline-block; background: #e0f2fe; color: var(--accent-primary); font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 6px; margin-bottom: 4px; }
@@ -176,10 +173,80 @@
   .sop-item { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; font-size: 13.5px; display: flex; align-items: flex-start; gap: 8px; cursor: pointer; }
   .sop-item.checked { opacity: 0.55; text-decoration: line-through; background: #f1f5f9; }
 
+  /* 待辦 / 追蹤清單 */
+  .todo-input-row { display: flex; gap: 8px; margin-bottom: 10px; }
+  .todo-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; max-height: 280px; overflow-y: auto; }
+  .todo-item {
+    background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px 10px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13.5px;
+  }
+  .todo-item label { display: flex; align-items: center; gap: 8px; flex: 1; cursor: pointer; word-break: break-word; }
+  .todo-item.done { opacity: 0.55; text-decoration: line-through; background: #f1f5f9; }
+
+  /* 後送案件追蹤與列印 */
+  .tr-filter-grid { display: grid; grid-template-columns: 1.2fr 1.5fr 0.7fr 0.8fr 0.8fr 0.7fr; gap: 10px; align-items: end; }
+  .tr-chip-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tr-chip {
+    display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px;
+    border-radius: 999px; border: 1px solid #cbd5e1; background: #f8fafc;
+    font-size: 12px; font-weight: 700; cursor: pointer; user-select: none;
+  }
+  .tr-chip.selected { background: #e0f2fe; border-color: #0284c7; color: #0f4c81; }
+  .tr-chip input { margin: 0; accent-color: var(--accent-primary); }
+
+  .tr-table-wrap { overflow-x: auto; border: 1px solid var(--border-soft); border-radius: 12px; background: #fff; }
+  .tr-table { width: 100%; border-collapse: collapse; min-width: 1120px; font-size: 13px; }
+  .tr-table th {
+    background: linear-gradient(180deg, #0f4c81, #1e6091); color: #fff;
+    padding: 10px 6px; font-weight: 700; text-align: center; white-space: nowrap;
+  }
+  .tr-table td { padding: 7px 6px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; }
+  .tr-table tr:nth-child(even) td { background: #f8fafc; }
+  .tr-table tr.tr-row-wait td { background: #fffbeb !important; }
+  .tr-table tr.tr-row-other td { background: #f0fdf4 !important; }
+  .tr-table tr.tr-row-done td { background: #e2e8f0 !important; color: #475569; }
+  .tr-inline { padding: 5px 7px !important; font-size: 12.5px !important; border-radius: 8px !important; }
+  .tr-actions { display: flex; gap: 4px; justify-content: center; }
+  .tr-actions .btn { padding: 4px 8px; font-size: 12px; }
+
+  .compare-fold { margin-top: 10px; border: 1px solid #cbd5e1; border-radius: 12px; background: #f8fafc; padding: 10px 12px; }
+  .compare-fold summary { cursor: pointer; font-weight: 700; font-size: 13.5px; color: var(--accent-primary); }
+  .tr-chip-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .tr-case-chip { background: #e0f2fe; color: #0f4c81; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+
+  .print-sheet-wrap { overflow-x: auto; border: 1px solid var(--border-soft); border-radius: 12px; background: #fff; padding: 8px; }
+  .print-sheet-table { width: 100%; min-width: 1060px; border-collapse: collapse; table-layout: fixed; font-size: 13px; }
+  .print-sheet-table th, .print-sheet-table td { border: 1px solid #94a3b8; padding: 0; vertical-align: middle; }
+  .print-sheet-table th { background: #e2e8f0; color: #0f172a; padding: 7px 4px; font-weight: 700; text-align: center; }
+  .print-sheet-input, .print-sheet-textarea {
+    width: 100%; border: none; background: transparent; padding: 5px 6px;
+    font-size: 13px; font-family: inherit; outline: none; resize: none; min-height: 36px;
+  }
+
+  /* 彈窗 */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5);
+    display: flex; align-items: center; justify-content: center; padding: 18px; z-index: 999;
+  }
+  .modal-panel {
+    width: min(860px, 96vw); max-height: 92vh; overflow: auto;
+    background: #fff; border-radius: 18px; box-shadow: 0 20px 48px rgba(0,0,0,0.2);
+  }
+  .modal-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 20px; background: #f1f5f9; border-bottom: 1px solid #cbd5e1;
+  }
+  .modal-header h2 { margin: 0; font-size: 18px; color: var(--accent-primary); border: none; padding: 0; }
+  .modal-body { padding: 18px 20px; }
+
   .toast { position: fixed; right: 20px; bottom: 20px; z-index: 9999; background: #0f4c81; color: #fff; padding: 10px 16px; border-radius: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: 0.2s; }
   .toast.show { opacity: 1; }
 
-  @media (max-width: 1100px) { .grid-2 { grid-template-columns: 1fr; } .toolbox-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 1180px) {
+    .grid-2, .grid-2-eq, .tr-filter-grid { grid-template-columns: 1fr; }
+    .toolbox-grid { grid-template-columns: repeat(2, 1fr); }
+    .main-tabs { grid-template-columns: repeat(3, 1fr); }
+  }
   @media (max-width: 768px) {
     body { padding: 10px; }
     #clockBox, .top-right-btns { position: static; width: 100%; justify-content: center; text-align: center; margin-bottom: 8px; }
@@ -204,8 +271,7 @@
       </label>
       <h1>🚇 捷運客服案件智慧整理與公文工作站</h1>
     </div>
-    <div class="subtitle">進線建檔・下班倒數・公文回覆稿產生器・結案話術庫・班別作業SOP・自動存檔與CSV匯出</div>
-    <div class="avatar-hint" onclick="document.getElementById('avatarInput').click()">點擊左側圓框選擇「嘿美_2.jpg」照片（會自動記憶）</div>
+    <div class="subtitle">進線建檔・後送追蹤與2027假日版・結案話術・公文回覆稿・班別SOP與待辦佈達</div>
     <div class="top-right-btns">
       <button type="button" class="toolbox-toggle-btn" onclick="toggleToolbox()">🧰 常用工具包</button>
     </div>
@@ -261,14 +327,16 @@
       </div>
     </div>
 
+    <!-- 依指定順序排列：1進線 2後送 3結案話術 4公文 5班別 -->
     <nav class="main-tabs">
-      <button type="button" class="tab-btn active" onclick="switchMainTab('tab-record', this)">☎ 1. 進線紀錄與後送建檔</button>
-      <button type="button" class="tab-btn" onclick="switchMainTab('tab-doc', this)">📝 2. 公文與回覆稿產生器</button>
-      <button type="button" class="tab-btn" onclick="switchMainTab('tab-phrases', this)">💬 3. 結案與簡訊話術庫</button>
-      <button type="button" class="tab-btn" onclick="switchMainTab('tab-sop', this)">📋 4. 班別業務與作業SOP</button>
+      <button type="button" class="tab-btn active" onclick="switchMainTab('tab-record', this)">☎ 1. 進線紀錄建檔</button>
+      <button type="button" class="tab-btn" onclick="switchMainTab('tab-tracker', this)">📊 2. 後送追蹤與列印</button>
+      <button type="button" class="tab-btn" onclick="switchMainTab('tab-phrases', this)">💬 3. 結案與簡訊話術</button>
+      <button type="button" class="tab-btn" onclick="switchMainTab('tab-doc', this)">📝 4. 公文與回覆稿</button>
+      <button type="button" class="tab-btn" onclick="switchMainTab('tab-sop', this)">📋 5. 班別作業SOP</button>
     </nav>
 
-    <!-- 分頁 1 -->
+    <!-- 分頁 1：進線紀錄建檔 -->
     <div id="tab-record" class="tab-panel active">
       <div class="stats-bar">
         <div class="stat-card"><span class="stat-label">📋 今日總案件數</span><span class="stat-value" id="statTotal">0</span></div>
@@ -356,7 +424,121 @@
       </div>
     </div>
 
-    <!-- 分頁 2 -->
+    <!-- 分頁 2：後送追蹤與列印（內建 2026+2027 國定假日） -->
+    <div id="tab-tracker" class="tab-panel">
+      <div class="stats-bar">
+        <div class="stat-card"><span class="stat-label">📋 篩選後總筆數</span><span class="stat-value" id="trStatTotal">0</span></div>
+        <div class="stat-card pending"><span class="stat-label">⚠️ 滿 4 個工作天</span><span class="stat-value" id="trStatDays4" style="color:#d97706;">0</span></div>
+        <div class="stat-card danger"><span class="stat-label">🚨 5 個工作天以上</span><span class="stat-value" id="trStatDays5" style="color:#dc2626;">0</span></div>
+        <div class="stat-card light"><span class="stat-label">✅ 今日已結案</span><span class="stat-value" id="trStatClosedToday" style="color:#0d9488;">0</span></div>
+      </div>
+
+      <div class="card">
+        <h2>📥 快速貼上匯入與備份（內建 2026＋2027 國定假日）</h2>
+        <textarea id="trPasteArea" style="min-height:110px;" placeholder="請貼上從後送系統複製的多筆案件文字或 Excel TSV 資料（不包含任何預設個資）…"></textarea>
+        <div class="row" style="margin-top:10px;">
+          <button type="button" class="btn btn-main" onclick="trImportFromPaste()">貼上資料匯入</button>
+          <button type="button" class="btn btn-sub" onclick="trPasteFromClipboard()">從剪貼簿貼上</button>
+          <button type="button" class="btn btn-teal" onclick="trExportFullBackup()">匯出完整備份 JSON</button>
+          <button type="button" class="btn btn-outline" onclick="trTriggerBackupImport()">匯入完整備份</button>
+          <button type="button" class="btn btn-outline" onclick="trEditHolidays()">設定假日 (<span id="trHolidayCount">0</span>)</button>
+          <input type="file" id="trBackupInput" class="hidden" accept=".json,application/json" onchange="trImportBackupJson(event)">
+        </div>
+      </div>
+
+      <div class="card card-preview">
+        <h2>🔎 條件篩選與前次比對</h2>
+        <div class="tr-filter-grid">
+          <div><div class="section-title">關鍵字</div><input type="text" id="trKeyword" placeholder="案號、姓名、主旨、人員" oninput="trRender()"></div>
+          <div><div class="section-title">業務屬性（可複選）</div><div id="trAttrFilters" class="tr-chip-group"></div></div>
+          <div><div class="section-title">後送天數</div><select id="trDaysFilter" onchange="trRender()"><option value="">全部</option><option value="4">4 天以上</option><option value="5">5 天以上</option></select></div>
+          <div><div class="section-title">二線結案</div><select id="trSecondFilter" onchange="trRender()"></select></div>
+          <div><div class="section-title">進度</div><select id="trProgressFilter" onchange="trRender()"></select></div>
+          <div><div class="section-title">結案狀態</div><select id="trCloseFilter" onchange="trRender()"><option value="">全部</option><option value="open">未結案</option><option value="closed">已結案</option></select></div>
+        </div>
+        <details class="compare-fold">
+          <summary>🧭 前次／本次匯入比對（抓出消失案件）</summary>
+          <div id="trCompareInfo" style="font-size:12.5px; color:#475569; margin-top:6px;">尚無比對紀錄。</div>
+          <div id="trDisappearedList" class="tr-chip-list"></div>
+          <div class="row" style="margin-top:8px;">
+            <button type="button" class="btn btn-outline" onclick="trSetCompareMode('missing')">只看消失案件</button>
+            <button type="button" class="btn btn-outline" onclick="trSetCompareMode('')">顯示全部</button>
+            <button type="button" class="btn btn-danger" onclick="trCloseDisappeared()">一鍵勾選消失案件結案</button>
+          </div>
+        </details>
+        <div class="row" style="margin-top:10px;">
+          <button type="button" class="btn btn-outline" onclick="trResetFilters()">清除篩選</button>
+          <button type="button" class="btn btn-sub" onclick="trRecalcDays()">重算工作天數</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row" style="justify-content:space-between; border-bottom:2px solid #e2e8f0; padding-bottom:8px; margin-bottom:10px;">
+          <h2 style="margin:0; border:none; padding:0;">📋 主表｜未結案（<span id="trOpenCount">0</span> 筆）</h2>
+          <div class="row">
+            <button type="button" class="btn btn-main" onclick="trOpenModal('create')">新增案件</button>
+            <button type="button" class="btn btn-amber" onclick="trExportCsv(false)">📥 匯出主表 CSV</button>
+            <button type="button" class="btn btn-outline" onclick="trRestoreSnapshot()">還原安全快照</button>
+            <button type="button" class="btn btn-danger" onclick="trClearAll()">清空全部</button>
+          </div>
+        </div>
+        <div class="tr-table-wrap">
+          <table class="tr-table">
+            <thead>
+              <tr><th>登錄日期</th><th>案件編號</th><th>登錄人員</th><th>旅客姓名</th><th>業務屬性</th><th>意見主旨</th><th>天數</th><th>二線結案</th><th>進度</th><th>聯絡資訊</th><th>結案</th><th>操作</th></tr>
+            </thead>
+            <tbody id="trOpenBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card card-preview">
+        <div class="row" style="justify-content:space-between; border-bottom:2px solid #e2e8f0; padding-bottom:8px; margin-bottom:10px;">
+          <h2 style="margin:0; border:none; padding:0;">🗄️ 已結案區（<span id="trClosedCount">0</span> 筆）</h2>
+          <div class="row">
+            <button type="button" class="btn btn-amber" onclick="trExportCsv(true)">📥 匯出已結案 CSV</button>
+            <button type="button" class="btn btn-danger" onclick="trClearClosed()">一鍵刪除已結案區</button>
+          </div>
+        </div>
+        <div class="tr-table-wrap">
+          <table class="tr-table">
+            <thead>
+              <tr><th>登錄日期</th><th>案件編號</th><th>登錄人員</th><th>旅客姓名</th><th>業務屬性</th><th>意見主旨</th><th>天數</th><th>二線結案</th><th>進度</th><th>聯絡資訊</th><th>結案</th><th>操作</th></tr>
+            </thead>
+            <tbody id="trClosedBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row" style="justify-content:space-between; border-bottom:2px solid #e2e8f0; padding-bottom:8px; margin-bottom:10px;">
+          <h2 style="margin:0; border:none; padding:0;">🖨️ 今日結案列印表（A4 橫式）</h2>
+          <div class="row">
+            <button type="button" class="btn btn-main" onclick="trPrintDailySheet()">列印今日結案表</button>
+            <button type="button" class="btn btn-outline" onclick="trCopyDailyTsv()">複製 TSV</button>
+            <button type="button" class="btn btn-danger" onclick="trClearDailyDrafts()">清空手動草稿</button>
+          </div>
+        </div>
+        <div class="print-sheet-wrap">
+          <table class="print-sheet-table">
+            <thead>
+              <tr><th style="width:4%">項次</th><th style="width:6%">日期</th><th style="width:10%">後送案件</th><th style="width:7%">立案人</th><th style="width:9%">來源</th><th style="width:26%">意見主旨</th><th style="width:8%">客服處理情況</th><th style="width:7%">交接人員</th><th style="width:14%">主辦結案日期</th><th style="width:9%">客服結案日期</th></tr>
+            </thead>
+            <tbody id="trPrintBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 分頁 3：結案與簡訊話術 -->
+    <div id="tab-phrases" class="tab-panel">
+      <div class="grid-2">
+        <div class="card"><h2>💬 後送平台結案話術庫</h2><div id="closingPhrasesList"></div></div>
+        <div class="card card-preview"><h2>📱 退費簡訊與特殊情境話術</h2><div id="smsPhrasesList"></div></div>
+      </div>
+    </div>
+
+    <!-- 分頁 4：公文與回覆稿 -->
     <div id="tab-doc" class="tab-panel">
       <div class="grid-2">
         <div class="card">
@@ -414,15 +596,7 @@
       </div>
     </div>
 
-    <!-- 分頁 3 -->
-    <div id="tab-phrases" class="tab-panel">
-      <div class="grid-2">
-        <div class="card"><h2>💬 後送平台結案話術庫</h2><div id="closingPhrasesList"></div></div>
-        <div class="card card-preview"><h2>📱 退費簡訊與特殊情境話術</h2><div id="smsPhrasesList"></div></div>
-      </div>
-    </div>
-
-    <!-- 分頁 4 -->
+    <!-- 分頁 5：班別作業SOP ＋ 新增：待辦/追蹤清單 ＋ 近期佈達/MEMO -->
     <div id="tab-sop" class="tab-panel">
       <div class="grid-2">
         <div class="card">
@@ -442,54 +616,112 @@
           <div class="tip-box"><strong>4. 時效與交接追蹤：</strong><br>陳情信與需寄 Mail 或開後送之案件，限辦日請提前一日作業；致電未接或需二次回覆案件，記得於平台與追蹤檔登打歷程。</div>
         </div>
       </div>
+
+      <!-- 新增兩個方便記錄的欄位：待辦 / 追蹤清單 及 近期佈達 / MEMO -->
+      <div class="grid-2-eq">
+        <div class="card">
+          <div class="row" style="justify-content:space-between; border-bottom:2px solid #e2e8f0; padding-bottom:8px; margin-bottom:10px;">
+            <h2 style="margin:0; border:none; padding:0;">✅ 待辦 / 追蹤清單</h2>
+            <button type="button" class="btn btn-outline" onclick="clearDoneTodos()">清除已完成</button>
+          </div>
+          <div class="todo-input-row">
+            <input type="text" id="todoInput" placeholder="輸入待辦事項或需追蹤案件（按 Enter 新增）…" onkeydown="if(event.key==='Enter') addTodo()">
+            <button type="button" class="btn btn-main" onclick="addTodo()">新增</button>
+          </div>
+          <ul class="todo-list" id="todoList"></ul>
+        </div>
+
+        <div class="card card-preview">
+          <div class="row" style="justify-content:space-between; border-bottom:2px solid #e2e8f0; padding-bottom:8px; margin-bottom:10px;">
+            <h2 style="margin:0; border:none; padding:0;">📢 近期佈達 / MEMO</h2>
+            <div class="row">
+              <button type="button" class="btn btn-outline" onclick="copyById('memoArea')">複製</button>
+              <button type="button" class="btn btn-danger" onclick="clearMemo()">清空</button>
+            </div>
+          </div>
+          <textarea id="memoArea" style="min-height:240px;" placeholder="可記錄近期公司佈達、活動注意事項、臨時交接或個人 MEMO（輸入後自動存於瀏覽器）…" oninput="saveMemo()"></textarea>
+          <div style="font-size:12px; color:#64748b; margin-top:6px;">已開啟自動存檔（localStorage），按 F5 重整或關閉重開皆會保留內容。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 後送案件編輯彈窗 -->
+  <div id="trModal" class="modal-overlay hidden" onclick="if(event.target===this) trCloseModal()">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="trModalTitle">✍️ 新增案件</h2>
+        <button type="button" class="btn btn-outline" onclick="trCloseModal()">關閉</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="trEditId">
+        <div class="grid-3">
+          <div><div class="section-title">登錄日期</div><input type="datetime-local" id="trMDate"></div>
+          <div><div class="section-title">案件編號</div><input type="text" id="trMCaseNo" placeholder="例如：261220-001"></div>
+          <div><div class="section-title">登錄人員</div><input type="text" id="trMOwner" placeholder="輸入姓名"></div>
+        </div>
+        <div class="grid-3" style="margin-top:6px;">
+          <div><div class="section-title">旅客姓名</div><input type="text" id="trMName" placeholder="建議勿填全名"></div>
+          <div><div class="section-title">業務屬性</div><select id="trMAttr"></select></div>
+          <div><div class="section-title">手動天數（留白自動算）</div><input type="text" id="trMDays" placeholder="留白＝自動計算"></div>
+        </div>
+        <div class="section-title">意見主旨</div>
+        <textarea id="trMSubject" style="min-height:80px;" placeholder="輸入意見主旨"></textarea>
+        <div class="grid-3" style="margin-top:6px;">
+          <div><div class="section-title">二線結案</div><select id="trMSecond"></select></div>
+          <div><div class="section-title">進度</div><select id="trMProgress"></select></div>
+          <div><div class="section-title">聯絡資訊</div><input type="text" id="trMContact" placeholder="備註或聯絡紀錄"></div>
+        </div>
+        <div class="row" style="justify-content:flex-end; margin-top:14px;">
+          <button type="button" class="btn btn-outline" onclick="trCloseModal()">取消</button>
+          <button type="button" class="btn btn-main" onclick="trSaveModal()">💾 儲存案件</button>
+        </div>
+      </div>
     </div>
   </div>
 
   <div id="toast" class="toast"></div>
 
 <script>
+  // ====== 全域鍵名管理 ======
   const STORAGE_KEY = "metroServiceCases_v11";
   const SHIFT_KEY = "metroShift_v1";
   const SOP_KEY = "metroSopChecks_v1";
+  const TODO_KEY = "metroTodoList_v1";
+  const MEMO_KEY = "metroMemoText_v1";
   const AVATAR_KEY = "metroAvatarBase64_v1";
   const CATEGORIES = ["●營運-", "●票證-", "●車站設施-", "●列車設備-", "●空調-", "●人員-", "●其他-"];
 
-  // 嘿美大頭貼上傳與 localStorage 自動記憶
-  function loadSavedAvatar() {
-    try {
-      const dataUrl = localStorage.getItem(AVATAR_KEY);
-      if (dataUrl) {
-        const img = document.getElementById("hedwigImg");
-        img.src = dataUrl;
-        img.style.display = "block";
-        document.getElementById("avatarPlaceholder").style.display = "none";
-      }
-    } catch (e) {}
+  function showToast(m) {
+    const t = document.getElementById("toast"); t.textContent = m; t.classList.add("show");
+    clearTimeout(showToast.t); showToast.t = setTimeout(() => t.classList.remove("show"), 2000);
   }
-  function handleAvatarUpload(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-    if (!file.type.startsWith("image/")) {
-      showToast("⚠️ 請選擇圖片檔案（JPG/PNG）");
-      return;
-    }
-    const reader = new FileReader();
-    reader.onload = function(e) {
-      const dataUrl = e.target.result;
-      try {
-        localStorage.setItem(AVATAR_KEY, dataUrl);
-      } catch (err) {
-        showToast("圖片較大，本次可顯示但重整後可能需重選");
-      }
-      const img = document.getElementById("hedwigImg");
-      img.src = dataUrl;
-      img.style.display = "block";
-      document.getElementById("avatarPlaceholder").style.display = "none";
-      showToast("✅ 已更新並記住大頭貼！");
-    };
-    reader.readAsDataURL(file);
+  function escapeHtml(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+  function downloadFile(content, filename, type) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([content], { type }));
+    a.download = filename; document.body.appendChild(a); a.click(); document.body.removeChild(a);
   }
 
+  // 嘿美大頭貼
+  function loadSavedAvatar() {
+    try {
+      const d = localStorage.getItem(AVATAR_KEY);
+      if (d) { const img = document.getElementById("hedwigImg"); img.src = d; img.style.display = "block"; document.getElementById("avatarPlaceholder").style.display = "none"; }
+    } catch (e) {}
+  }
+  function handleAvatarUpload(e) {
+    const f = e.target.files[0]; if (!f || !f.type.startsWith("image/")) return showToast("⚠️ 請選擇圖片檔");
+    const r = new FileReader();
+    r.onload = ev => {
+      try { localStorage.setItem(AVATAR_KEY, ev.target.result); } catch (err) {}
+      const img = document.getElementById("hedwigImg"); img.src = ev.target.result; img.style.display = "block";
+      document.getElementById("avatarPlaceholder").style.display = "none"; showToast("✅ 已更新大頭貼！");
+    };
+    r.readAsDataURL(f);
+  }
+
+  // 四班別下班倒數
   let shiftCfg = { s: 7, e: 16, id: "sh0" };
   try { const sv = JSON.parse(localStorage.getItem(SHIFT_KEY)); if (sv) shiftCfg = sv; } catch (e) {}
   function setShift(s, e, id) {
@@ -498,26 +730,37 @@
     updCountdown();
   }
   function updCountdown() {
-    const now = new Date();
-    const st = new Date(now); st.setHours(shiftCfg.s, 0, 0, 0);
-    const ed = new Date(now); ed.setHours(shiftCfg.e, 0, 0, 0);
+    const n = new Date(), st = new Date(n), ed = new Date(n);
+    st.setHours(shiftCfg.s, 0, 0, 0); ed.setHours(shiftCfg.e, 0, 0, 0);
     const fmt = sec => `${String(Math.floor(sec/3600)).padStart(2,"0")}:${String(Math.floor((sec%3600)/60)).padStart(2,"0")}:${String(sec%60).padStart(2,"0")}`;
-    if (now < st) {
+    if (n < st) {
       document.getElementById("cdStatus").textContent = `距 ${String(shiftCfg.s).padStart(2,"0")}:00 上班還有`;
-      document.getElementById("cdClock").textContent = fmt(Math.floor((st-now)/1000));
+      document.getElementById("cdClock").textContent = fmt(Math.floor((st-n)/1000));
       document.getElementById("cdFill").style.width = "0%"; document.getElementById("cdPct").textContent = "0%";
-    } else if (now >= ed) {
+    } else if (n >= ed) {
       document.getElementById("cdStatus").textContent = "🎉 已下班，辛苦了！";
       document.getElementById("cdClock").textContent = "00:00:00";
       document.getElementById("cdFill").style.width = "100%"; document.getElementById("cdPct").textContent = "100%";
     } else {
-      const pct = Math.min(100, Math.round(((now-st)/(ed-st))*100));
+      const pct = Math.min(100, Math.round(((n-st)/(ed-st))*100));
       document.getElementById("cdStatus").textContent = `距 ${String(shiftCfg.e).padStart(2,"0")}:00 下班還剩`;
-      document.getElementById("cdClock").textContent = fmt(Math.floor((ed-now)/1000));
+      document.getElementById("cdClock").textContent = fmt(Math.floor((ed-n)/1000));
       document.getElementById("cdFill").style.width = `${pct}%`; document.getElementById("cdPct").textContent = `${pct}%`;
     }
   }
 
+  function toggleToolbox() { document.getElementById("toolboxDrawer").classList.toggle("show"); }
+  function switchMainTab(id, el) {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active")); el.classList.add("active");
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active")); document.getElementById(id).classList.add("active");
+  }
+  function updateClock() {
+    const n = new Date();
+    document.getElementById("dateLine").textContent = `${n.getFullYear()}/${String(n.getMonth()+1).padStart(2,"0")}/${String(n.getDate()).padStart(2,"0")}`;
+    document.getElementById("timeLine").textContent = `${String(n.getHours()).padStart(2,"0")}:${String(n.getMinutes()).padStart(2,"0")}:${String(n.getSeconds()).padStart(2,"0")}`;
+  }
+
+  // ====== 分頁 1：進線紀錄 ======
   const PRESET_CASES = [
     { systemType:"輕軌", category:"●空調-", channelType:"意見信箱", targetUnit:"T2維修", caseType:"開後送", content:"旅客來信反映於XX站搭乘輕軌列車，感到車廂內十分悶熱疑似未開空調，以上煩請維修處協助查證，謝謝。【備註：疑似車號XX車】" },
     { systemType:"捷運", category:"●票證-", channelType:"進線電話", targetUnit:"T15票務", caseType:"開後送", content:"旅客進線反映持悠遊卡搭乘捷運後，後續搭乘台鐵時遭告知鎖卡，望請協助解卡，以上煩請票務中心協助查證，謝謝。【解卡地點：XX站】" },
@@ -528,48 +771,6 @@
     { systemType:"輕軌", category:"●票證-", channelType:"進線電話", targetUnit:"L1輕軌", caseType:"開後送", content:"旅客進線反映於輕軌XX站購票機投入金額後異常未找零，欲申請退費，以上煩請輕軌處協助查證，謝謝。【退費站點：XX站】" },
     { systemType:"輕軌", category:"●票證-", channelType:"進線電話", targetUnit:"L1輕軌", caseType:"開後送", content:"旅客進線反映於輕軌XX站操作加值機異常未成功入帳，欲申請退費，以上煩請輕軌處協助查證，謝謝。【退費站點：XX站】" }
   ];
-
-  const CLOSING_PHRASES = [
-    { tag:"意見信箱", text:"本案【客服中心】已依主辦單位查證結果，E-mail回覆民眾，結案。" },
-    { tag:"致電回覆", text:"本案【客服中心】已依主辦單位查證結果，致電回覆民眾，結案。" },
-    { tag:"簡訊回覆", text:"本案【客服中心】已依主辦單位查證結果，簡訊回覆民眾，結案。" },
-    { tag:"臉書私訊", text:"本案【客服中心】已依主辦單位查證結果，臉書私訊回覆民眾，結案。" },
-    { tag:"交通局陳情", text:"本案【客服中心】已依主辦單位查證結果，回覆予交通局，結案。" },
-    { tag:"不需回覆", text:"本案【客服中心】已有主辦單位查證結果，不需回覆民眾，結案。" },
-    { tag:"受傷理賠公文", text:"本案【客服中心】已依主辦單位查證結果，開立公文，待公文呈核完成後聯繫旅客，先行結案。" }
-  ];
-
-  const SMS_PHRASES = [
-    { tag:"車站領取退費簡訊", text:"您好，有關您加值失敗乙案，經查屬實，*XX/XX起*可持票卡及身份證件至R15生態園區站(服務時間:07:00~22:00)領取100元退費，另因您於加值過程中移開票卡導致加值失敗，建請日後於設備加值未完成前，請勿移動票卡，謝謝。高雄捷運公司敬覆" },
-    { tag:"匯款退費簡訊 (1/2)", text:"您好，有關您加值失敗乙案，經查屬實，煩請將您的匯款帳戶封面(下方墊張白紙，並在空白處簽名及身分證字號)E-mail至以下2個信箱:1. krtc7938888@krtco.com.tw 2. krtc7938888@yahoo.com.tw ，主旨:ATIM加值失敗序號XX之匯款資料。(1/2)" },
-    { tag:"匯款退費簡訊 (2/2)", text:"並請在Mail後進線客服中心07-7938888(服務時間:07:00-23:00)告知客服人員以利匯款退費XX元予您，謝謝。高雄捷運公司敬覆(2/2)" }
-  ];
-
-  const SOP_MORNING = [
-    "早上到班整理小白板",
-    "07:00 統計前日話務進線量（CB202）回報群組",
-    "08:00 開啟總機（17:00 關閉總機）",
-    "08:00 後（假日09:00後）發送退費簡訊",
-    "09:30-10:00 統整早10未結案案件，並於第4、5天上午寄送後送跟催信",
-    "15:30-16:00 印出二線結案單轉交"
-  ];
-  const SOP_AFTERNOON = [
-    "17:00 後登打當日總機報表並擦除小白板",
-    "18:00 前確認 CCMAIL 新進陳情信",
-    "18:00 後確認認同卡與 AVM 退費表",
-    "20:00 登打 R16 旅諮與蜜柑店業績總表",
-    "22:50 彙整後送案件分析表寄主管"
-  ];
-  const SOP_OTHER = [
-    "15:00 左右簽收車站手寫意見表（核對訖點M3與封籤、蓋章押日期、分類建檔）",
-    "意見信箱：處理中/英文版來信並呈核公文",
-    "臉書小編：回覆私訊留言"
-  ];
-
-  function showToast(m) { const t=document.getElementById("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(showToast.t); showToast.t=setTimeout(()=>t.classList.remove("show"),1800); }
-  function toggleToolbox() { document.getElementById("toolboxDrawer").classList.toggle("show"); }
-  function switchMainTab(id, el) { document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active")); el.classList.add("active"); document.querySelectorAll(".tab-panel").forEach(p=>p.classList.remove("active")); document.getElementById(id).classList.add("active"); }
-  function updateClock() { const n=new Date(); document.getElementById("dateLine").textContent=`${n.getFullYear()}/${String(n.getMonth()+1).padStart(2,"0")}/${String(n.getDate()).padStart(2,"0")}`; document.getElementById("timeLine").textContent=`${String(n.getHours()).padStart(2,"0")}:${String(n.getMinutes()).padStart(2,"0")}:${String(n.getSeconds()).padStart(2,"0")}`; }
   function updateTemplate() { document.getElementById("templateText").value = document.getElementById("category").value; }
   function copyTemplate() { navigator.clipboard.writeText(document.getElementById("templateText").value).then(()=>showToast("已複製分類前綴")); }
   function copyById(id) { navigator.clipboard.writeText(document.getElementById(id).value).then(()=>showToast("已複製到剪貼簿")); }
@@ -584,42 +785,22 @@
   function getRecs() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]"); } catch(e){ return []; } }
   function setRecs(r) { localStorage.setItem(STORAGE_KEY, JSON.stringify(r)); updateStats(); }
   function saveRecord() {
-    const c=document.getElementById("callContent").value.trim(); if(!c) return showToast("⚠️ 請輸入內容（不可空白送出）");
+    const c=document.getElementById("callContent").value.trim(); if(!c) return showToast("⚠️ 請輸入內容");
     const n=new Date(), recs=getRecs();
-    const dateStr = `${n.getFullYear()}/${String(n.getMonth()+1).padStart(2,"0")}/${String(n.getDate()).padStart(2,"0")}`;
-    recs.push({
-      id:Date.now(), order:recs.length+1, date:dateStr,
-      time:`${String(n.getHours()).padStart(2,"0")}:${String(n.getMinutes()).padStart(2,"0")}`,
-      systemType:document.getElementById("systemType").value,
-      category:document.getElementById("category").value,
-      channelType:document.getElementById("channelType").value,
-      targetUnit:document.getElementById("targetUnit").value,
-      caseType:document.getElementById("caseType").value,
-      cardNumber:document.getElementById("cardNumber").value.trim(),
-      content:c, isClosed:false
-    });
-    setRecs(recs); renderRecords(); resetForm(); showToast("✅ 已儲存至瀏覽器（重整不遺失）");
+    recs.push({ id:Date.now(), order:recs.length+1, date:`${n.getFullYear()}/${String(n.getMonth()+1).padStart(2,"0")}/${String(n.getDate()).padStart(2,"0")}`, time:`${String(n.getHours()).padStart(2,"0")}:${String(n.getMinutes()).padStart(2,"0")}`, systemType:document.getElementById("systemType").value, category:document.getElementById("category").value, channelType:document.getElementById("channelType").value, targetUnit:document.getElementById("targetUnit").value, caseType:document.getElementById("caseType").value, cardNumber:document.getElementById("cardNumber").value.trim(), content:c, isClosed:false });
+    setRecs(recs); renderRecords(); resetForm(); showToast("✅ 已儲存紀錄");
   }
   function toggleClose(id) { const recs=getRecs(), t=recs.find(r=>r.id===id); if(t){ t.isClosed=!t.isClosed; setRecs(recs); renderRecords(); } }
-  function deleteRec(id) { if(!confirm("確定刪除這筆紀錄？")) return; setRecs(getRecs().filter(r=>r.id!==id)); renderRecords(); showToast("已刪除"); }
+  function deleteRec(id) { if(!confirm("確定刪除這筆紀錄？")) return; setRecs(getRecs().filter(r=>r.id!==id)); renderRecords(); }
   function resetForm() { document.getElementById("callContent").value=""; document.getElementById("cardNumber").value=""; document.getElementById("cardWarning").className="tip-box hidden"; }
-  function clearAllRecords() { if(!confirm("確定清空所有紀錄？此動作無法復原。")) return; localStorage.removeItem(STORAGE_KEY); updateStats(); renderRecords(); showToast("已清空全部紀錄"); }
-
+  function clearAllRecords() { if(!confirm("確定清空全部進線紀錄？")) return; localStorage.removeItem(STORAGE_KEY); updateStats(); renderRecords(); }
   function exportToCSV() {
-    const recs = getRecs();
-    if (!recs.length) return showToast("⚠️ 目前沒有紀錄可匯出");
-    const esc = v => `"${String(v ?? "").replace(/"/g, '""').replace(/\r?\n/g, " ")}"`;
-    const headers = ["通數","日期","時間","系統別","案件類型","進線管道","轉派單位","處理狀態","票證卡號","狀態","內容紀錄"];
-    const rows = recs.map(r => [r.order, r.date || "", r.time, r.systemType, r.category, r.channelType, r.targetUnit, r.caseType, r.cardNumber ? `'${r.cardNumber}` : "", r.isClosed ? "已結案" : "未結案", r.content].map(esc).join(","));
-    const csvContent = "\uFEFF" + headers.join(",") + "\n" + rows.join("\n");
-    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-    const n = new Date();
-    const fname = `捷運客服進線紀錄_${n.getFullYear()}${String(n.getMonth()+1).padStart(2,"0")}${String(n.getDate()).padStart(2,"0")}.csv`;
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob); a.download = fname; a.click();
-    showToast(`📥 已匯出 ${fname}`);
+    const recs=getRecs(); if(!recs.length) return showToast("⚠️ 無紀錄可匯出");
+    const esc = v => `"${String(v??"").replace(/"/g,'""').replace(/\r?\n/g," ")}"`;
+    const headers=["通數","日期","時間","系統別","案件類型","進線管道","轉派單位","處理狀態","票證卡號","狀態","內容紀錄"];
+    const csv="\uFEFF"+headers.join(",")+"\n"+recs.map(r=>[r.order,r.date||"",r.time,r.systemType,r.category,r.channelType,r.targetUnit,r.caseType,r.cardNumber?`'${r.cardNumber}`:"",r.isClosed?"已結案":"未結案",r.content].map(esc).join(",")).join("\n");
+    downloadFile(csv, `捷運客服進線紀錄_${trTodayStr()}.csv`, "text/csv;charset=utf-8;"); showToast("📥 已匯出 CSV（UTF-8 BOM）");
   }
-
   function updateStats() {
     const recs=getRecs();
     document.getElementById("statTotal").textContent=recs.length;
@@ -634,57 +815,418 @@
   function renderRecords() {
     const kw=document.getElementById("searchInput").value.trim().toLowerCase();
     const list=getRecs().filter(r=>!kw||r.content.toLowerCase().includes(kw)||(r.cardNumber&&r.cardNumber.includes(kw)));
-    document.getElementById("recordList").innerHTML = list.map(r=>`
-      <div class="record-card ${r.isClosed?"closed":""}">
-        <div class="row" style="justify-content:space-between;"><strong>第 ${r.order} 通</strong> (${r.time}) <span><span class="badge ${r.systemType==="捷運"?"badge-metro":"badge-light"}">${r.systemType}</span>${r.isClosed?`<span class="badge badge-closed">已結案</span>`:""}</span></div>
-        <div style="font-size:12px; color:#475569;">${r.category}｜${r.channelType}｜${r.targetUnit}</div>
-        <div style="font-size:13.5px;">${escapeHtml(r.content)}</div>
-        <div class="row" style="margin-top:4px;">
-          <button type="button" class="btn btn-teal" style="padding:4px 9px; font-size:12px;" onclick="toggleClose(${r.id})">${r.isClosed?"重開":"結案"}</button>
-          <button type="button" class="btn btn-danger" style="padding:4px 9px; font-size:12px;" onclick="deleteRec(${r.id})">刪除</button>
-        </div>
-      </div>`).join("") || `<div class="tip-box">尚無符合條件的紀錄</div>`;
+    document.getElementById("recordList").innerHTML = list.map(r=>`<div class="record-card ${r.isClosed?"closed":""}"><div class="row" style="justify-content:space-between;"><strong>第 ${r.order} 通</strong> (${r.time}) <span><span class="badge ${r.systemType==="捷運"?"badge-metro":"badge-light"}">${r.systemType}</span>${r.isClosed?`<span class="badge badge-closed">已結案</span>`:""}</span></div><div style="font-size:12px; color:#475569;">${r.category}｜${r.channelType}｜${r.targetUnit}</div><div style="font-size:13.5px;">${escapeHtml(r.content)}</div><div class="row"><button type="button" class="btn btn-teal" style="padding:4px 9px; font-size:12px;" onclick="toggleClose(${r.id})">${r.isClosed?"重開":"結案"}</button><button type="button" class="btn btn-danger" style="padding:4px 9px; font-size:12px;" onclick="deleteRec(${r.id})">刪除</button></div></div>`).join("") || `<div class="tip-box">尚無符合條件的紀錄</div>`;
   }
-  function escapeHtml(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 
-  function onDocTypeChange() {
-    const t = document.getElementById("docType").value, dEl = document.getElementById("docDate");
-    dEl.value = t === "email" ? "115.12.19" : (t === "form" ? "115.12.16" : "2026.12.17");
-    generateOfficialDoc();
+  // ====== 分頁 2：後送追蹤與列印（含 2026+2027 國定假日版） ======
+  const TR_KEYS = {
+    data: "metroTracker_v1_data",
+    holidays: "metroTracker_v2_holidays",
+    drafts: "metroTracker_v1_printDrafts",
+    snaps: "metroTracker_v1_importSnaps",
+    compare: "metroTracker_v1_lastCompare",
+    safety: "metroTracker_v1_safety"
+  };
+  // 預設含 2026＋2027（民國 116 年）人事行政總處核定國定假日與補假日
+  const TR_DEFAULT_HOLIDAYS = [
+    // 2026 國定假日
+    "2026-01-01","2026-02-16","2026-02-17","2026-02-18","2026-02-19","2026-02-20","2026-02-27",
+    "2026-04-03","2026-04-06","2026-05-01","2026-06-19","2026-09-25","2026-09-28","2026-10-09","2026-10-26","2026-12-25",
+    // 2027（民國 116 年）國定假日與平日補假
+    "2027-01-01",
+    "2027-02-04","2027-02-05","2027-02-08","2027-02-09","2027-02-10",
+    "2027-03-01",
+    "2027-04-05","2027-04-06",
+    "2027-04-30",
+    "2027-06-09",
+    "2027-09-15",
+    "2027-09-28",
+    "2027-10-11",
+    "2027-10-25",
+    "2027-12-24",
+    "2027-12-31"
+  ];
+  const TR_ATTRS = ["預設","話務","意見表","臉書私訊","意見信箱","市府人民陳情信"];
+  const TR_SECONDS = ["","單位已結案","等待其他單位"];
+  const TR_PROGRESS = ["","待聯繫","我已完成","夥伴已完成","待二線再次回覆","待公文審核後聯繫"];
+  const TR_HEADERS = ["登錄日期","案件編號","登錄人員","旅客姓名","業務屬性","意見主旨","後送天數","二線結案","進度","聯絡資訊","結案","結案日期"];
+
+  let trCases = [], trDrafts = {}, trSnaps = {}, trCompare = { baseDate:"", currentDate:"", disappeared:[] }, trCompareMode = "";
+
+  function trTodayStr() { const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; }
+  function trNormDate(v) {
+    if(!v) return ""; const s=String(v).trim().replace("T"," ").replace(/-/g,"/");
+    const m=s.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})(?:\s+(\d{1,2}):(\d{2}))?/);
+    return m ? `${m[1]}/${m[2].padStart(2,"0")}/${m[3].padStart(2,"0")} ${(m[4]||"00").padStart(2,"0")}:${(m[5]||"00").padStart(2,"0")}` : s;
   }
+  function trGetHolidays() { try { const a=JSON.parse(localStorage.getItem(TR_KEYS.holidays)); return Array.isArray(a)&&a.length?a:TR_DEFAULT_HOLIDAYS.slice(); } catch(e){ return TR_DEFAULT_HOLIDAYS.slice(); } }
+  function trCalcDays(item) {
+    if(item.manualDays!=="" && item.manualDays!=null && !isNaN(Number(item.manualDays))) return Number(item.manualDays);
+    const dStr=trNormDate(item.date); if(!dStr) return "";
+    const start=new Date(`${dStr.slice(0,10).replace(/\//g,"-")}T00:00:00`); if(isNaN(start)) return "";
+    const end=new Date(`${item.closed&&item.closeDate?item.closeDate:trTodayStr()}T00:00:00`);
+    if(start>end) return 0;
+    const hSet=new Set(trGetHolidays()); let cnt=0, cur=new Date(start); cur.setDate(cur.getDate()+1);
+    while(cur<=end){ const key=`${cur.getFullYear()}-${String(cur.getMonth()+1).padStart(2,"0")}-${String(cur.getDate()).padStart(2,"0")}`; if(cur.getDay()!==0&&cur.getDay()!==6&&!hSet.has(key)) cnt++; cur.setDate(cur.getDate()+1); }
+    return cnt;
+  }
+  function trNormItem(r={}) {
+    const it = {
+      id: r.id || r.caseNo || `c_${Date.now()}_${Math.random().toString(36).slice(2,7)}`,
+      date: trNormDate(r.date || r["登錄日期"]),
+      caseNo: String(r.caseNo || r["案件編號"] || "").trim(),
+      owner: String(r.owner || r["登錄人員"] || "").trim(),
+      name: String(r.name || r["旅客姓名"] || "").trim(),
+      attr: TR_ATTRS.includes(String(r.attr || r["業務屬性"] || "").trim()) ? String(r.attr || r["業務屬性"]).trim() : "預設",
+      subject: String(r.subject || r["意見主旨"] || "").trim(),
+      secondClose: String(r.secondClose || r["二線結案"] || "").trim(),
+      progress: String(r.progress || r["進度"] || "").trim(),
+      contact: String(r.contact || r["聯絡資訊"] || "").trim(),
+      manualDays: String(r.manualDays ?? r["手動後送天數"] ?? "").trim(),
+      closed: r.closed===true || r["結案"]==="是",
+      closeDate: String(r.closeDate || r["結案日期"] || "").trim()
+    };
+    if(it.closed && !it.closeDate) it.closeDate = trTodayStr();
+    if(!it.closed) it.closeDate = "";
+    it.days = trCalcDays(it);
+    return it;
+  }
+  function trSort(list) { return [...list].sort((a,b)=>(trNormDate(a.date)).localeCompare(trNormDate(b.date)) || a.caseNo.localeCompare(b.caseNo)); }
+  function trSave() { try { localStorage.setItem(TR_KEYS.data, JSON.stringify(trCases)); localStorage.setItem(TR_KEYS.snaps, JSON.stringify(trSnaps)); localStorage.setItem(TR_KEYS.compare, JSON.stringify(trCompare)); } catch(e){ showToast("⚠️ 儲存空間不足，請先匯出備份"); } }
+  function trLoad() {
+    try { const d=JSON.parse(localStorage.getItem(TR_KEYS.data)); trCases=Array.isArray(d)?trSort(d.map(trNormItem)):[]; } catch(e){ trCases=[]; }
+    try { trDrafts=JSON.parse(localStorage.getItem(TR_KEYS.drafts))||{}; } catch(e){ trDrafts={}; }
+    try { trSnaps=JSON.parse(localStorage.getItem(TR_KEYS.snaps))||{}; } catch(e){ trSnaps={}; }
+    try { trCompare=JSON.parse(localStorage.getItem(TR_KEYS.compare))||{baseDate:"",currentDate:"",disappeared:[]}; } catch(e){}
+  }
+  function trPushSafety(reason) {
+    try {
+      const arr=JSON.parse(localStorage.getItem(TR_KEYS.safety)||"[]");
+      arr.unshift({ reason, at:new Date().toISOString(), cases:trCases, holidays:trGetHolidays(), drafts:trDrafts });
+      localStorage.setItem(TR_KEYS.safety, JSON.stringify(arr.slice(0,5)));
+    } catch(e){}
+  }
+  function trRestoreSnapshot() {
+    const arr=JSON.parse(localStorage.getItem(TR_KEYS.safety)||"[]");
+    if(!arr.length) return showToast("目前沒有安全快照");
+    if(!confirm(`還原最近快照？(${arr[0].reason})`)) return;
+    trCases=trSort((arr[0].cases||[]).map(trNormItem)); trSave(); trRender(); showToast("✅ 已還原快照");
+  }
+
+  function trParseLine(line) {
+    const s=line.replace(/\s+/g," ").trim(); if(!s) return null;
+    if(line.includes("\t")){
+      const c=line.split("\t").map(v=>v.trim());
+      if(c[0]==="登錄日期"||c[0]==="案件編號") return null;
+      return trNormItem({ date:c[0], caseNo:c[1], owner:c[2], name:c[3], attr:c[4], subject:c[5], manualDays:c[6], secondClose:c[7], progress:c[8], contact:c[9], closed:c[10]==="是", closeDate:c[11] });
+    }
+    const m=s.match(/^(\d{4}\/\d{2}\/\d{2})\s+(\d{2}:\d{2})\s+([A-Za-z0-9\-]+)\s+(\S+)\s+(.+)$/);
+    if(!m) return null;
+    let [, date, time, caseNo, owner, tail]=m;
+    ["已轉派","新轉派","未轉派"].forEach(w=>{ if(tail.endsWith(w)) tail=tail.slice(0,-w.length).trim(); });
+    ["處理中","已結案"].forEach(w=>{ if(tail.endsWith(w)) tail=tail.slice(0,-w.length).trim(); });
+    let attr="預設";
+    for(const a of TR_ATTRS.filter(x=>x!=="預設")){
+      if(tail===a || tail.startsWith(a+" ")){ attr=a; tail=tail.slice(a.length).trim(); break; }
+    }
+    const sm=tail.match(/(反映|表示|詢問|建議|申請|欲確認|陳情|通知|抱怨|反應|希望)/);
+    let name="", subject=tail;
+    if(sm){ const i=tail.indexOf(sm[0]); name=tail.slice(0,i).trim(); subject=tail.slice(i).trim(); }
+    return trNormItem({ date:`${date} ${time}`, caseNo, owner, name, attr, subject });
+  }
+  function trImportFromPaste() {
+    const raw=document.getElementById("trPasteArea").value.trim(); if(!raw) return showToast("⚠️ 請先貼上資料");
+    const parsed=raw.split(/\r?\n/).map(trParseLine).filter(Boolean);
+    if(!parsed.length) return showToast("⚠️ 偵測不到可匯入格式");
+    const today=trTodayStr(), curNos=[...new Set(parsed.map(x=>x.caseNo).filter(Boolean))];
+    const prevDate=Object.keys(trSnaps).filter(d=>d!==today).sort().pop()||"";
+    const prevNos=prevDate?(trSnaps[prevDate]||[]):[];
+    const curSet=new Set(curNos);
+    trCompare={ baseDate:prevDate, currentDate:today, disappeared:prevNos.filter(n=>!curSet.has(n)) };
+    trSnaps[today]=curNos;
+
+    const map=new Map(trCases.map(x=>[x.caseNo||x.id, x]));
+    let add=0, upd=0;
+    parsed.forEach(it=>{
+      const k=it.caseNo||it.id;
+      if(map.has(k)){
+        const old=map.get(k); upd++;
+        map.set(k, trNormItem({ ...old, ...it, id:old.id, attr:old.attr!=="預設"?old.attr:it.attr, secondClose:old.secondClose||it.secondClose, progress:old.progress||it.progress, contact:old.contact||it.contact, manualDays:old.manualDays||it.manualDays, closed:old.closed||it.closed, closeDate:old.closeDate||it.closeDate }));
+      } else { add++; map.set(k, it); }
+    });
+    trCases=trSort([...map.values()]); trSave(); trRender();
+    document.getElementById("trPasteArea").value=""; showToast(`已匯入：新增 ${add} 筆、更新 ${upd} 筆`);
+  }
+  async function trPasteFromClipboard() { try { document.getElementById("trPasteArea").value=await navigator.clipboard.readText(); } catch(e){ showToast("請手動貼上"); } }
+
+  function trEditHolidays() {
+    const inp=prompt("輸入假日日期（YYYY-MM-DD，逗號分隔）；留空恢復預設 2026＋2027 國定假日：", trGetHolidays().join(", "));
+    if(inp===null) return;
+    const list=[...new Set(inp.split(/[\n,，\s]+/).map(v=>v.trim().replace(/\//g,"-")).filter(v=>/^\d{4}-\d{2}-\d{2}$/.test(v)))].sort();
+    if(!list.length) localStorage.removeItem(TR_KEYS.holidays); else localStorage.setItem(TR_KEYS.holidays, JSON.stringify(list));
+    trRecalcDays();
+  }
+  function trRecalcDays() { trCases=trCases.map(trNormItem); trSave(); trRender(); showToast("已重算工作天數"); }
+  function trSetCompareMode(m) { trCompareMode=m; trRender(); }
+  function trCloseDisappeared() {
+    const set=new Set(trCompare.disappeared||[]); if(!set.size) return showToast("無消失案件");
+    const ts=trCases.filter(x=>set.has(x.caseNo)&&!x.closed); if(!ts.length) return showToast("這批案件皆已結案");
+    if(!confirm(`確定勾選結案 ${ts.length} 筆？`)) return;
+    trPushSafety("批次結案消失案件"); ts.forEach(x=>{ x.closed=true; x.closeDate=trTodayStr(); }); trSave(); trRender(); showToast(`已結案 ${ts.length} 筆`);
+  }
+  function trResetFilters() {
+    document.getElementById("trKeyword").value=""; document.getElementById("trDaysFilter").value="";
+    document.getElementById("trSecondFilter").value=""; document.getElementById("trProgressFilter").value="";
+    document.getElementById("trCloseFilter").value=""; trCompareMode="";
+    document.querySelectorAll('input[name="trAttr"]').forEach(el=>{ el.checked=false; el.parentElement.classList.remove("selected"); });
+    trRender();
+  }
+  function trFiltered() {
+    const kw=document.getElementById("trKeyword").value.trim().toLowerCase();
+    const attrs=Array.from(document.querySelectorAll('input[name="trAttr"]:checked')).map(x=>x.value);
+    const days=document.getElementById("trDaysFilter").value, sc=document.getElementById("trSecondFilter").value, pr=document.getElementById("trProgressFilter").value, cl=document.getElementById("trCloseFilter").value;
+    const dSet=new Set(trCompare.disappeared||[]);
+    return trCases.filter(it=>{
+      if(kw && !`${it.caseNo} ${it.name} ${it.subject} ${it.owner} ${it.contact}`.toLowerCase().includes(kw)) return false;
+      if(attrs.length && !attrs.includes(it.attr)) return false;
+      if(days && Number(it.days)<Number(days)) return false;
+      if(sc && it.secondClose!==sc) return false;
+      if(pr && it.progress!==pr) return false;
+      if(cl==="open" && it.closed) return false;
+      if(cl==="closed" && !it.closed) return false;
+      if(trCompareMode==="missing" && !dSet.has(it.caseNo)) return false;
+      return true;
+    });
+  }
+  function trUpdateField(id, f, v) {
+    const it=trCases.find(x=>x.id===id); if(!it) return;
+    if(f==="closed"){ it.closed=!!v; it.closeDate=it.closed?trTodayStr():""; } else it[f]=v;
+    it.days=trCalcDays(it); trSave(); trRender();
+  }
+  function trDelete(id) { if(!confirm("確定刪除此筆？")) return; trPushSafety("刪除單筆"); trCases=trCases.filter(x=>x.id!==id); trSave(); trRender(); }
+  function trClearClosed() { const n=trCases.filter(x=>x.closed).length; if(!n) return showToast("無已結案資料"); if(!confirm(`確定刪除 ${n} 筆已結案？`)) return; trPushSafety("清空已結案"); trCases=trCases.filter(x=>!x.closed); trSave(); trRender(); }
+  function trClearAll() { if(!confirm("確定清空全部後送案件？")) return; trPushSafety("清空全部"); trCases=[]; trSave(); trRender(); }
+
+  function trRowHtml(it) {
+    const cls = it.secondClose==="等待其他單位"?"tr-row-other":(it.secondClose==="單位已結案"?(["待聯繫","待公文審核後聯繫","待二線再次回覆"].includes(it.progress)?"tr-row-wait":(["我已完成","夥伴已完成"].includes(it.progress)?"tr-row-done":"")):"");
+    const db = it.days>=5?`badge-days5`:(it.days===4?`badge-days4`:`badge-normal`);
+    return `<tr class="${cls}">
+      <td>${escapeHtml(it.date)}</td><td style="font-weight:700;color:#0f4c81;white-space:nowrap;">${escapeHtml(it.caseNo)}</td>
+      <td>${escapeHtml(it.owner)}</td><td>${escapeHtml(it.name)}</td>
+      <td><select class="tr-inline" onchange="trUpdateField('${it.id}','attr',this.value)">${TR_ATTRS.map(o=>`<option ${it.attr===o?"selected":""}>${o}</option>`).join("")}</select></td>
+      <td>${escapeHtml(it.subject)}</td>
+      <td style="text-align:center;"><span class="badge ${db}">${it.days} 天</span></td>
+      <td><select class="tr-inline" onchange="trUpdateField('${it.id}','secondClose',this.value)">${TR_SECONDS.map(o=>`<option value="${o}" ${it.secondClose===o?"selected":""}>${o}</option>`).join("")}</select></td>
+      <td><select class="tr-inline" onchange="trUpdateField('${it.id}','progress',this.value)">${TR_PROGRESS.map(o=>`<option value="${o}" ${it.progress===o?"selected":""}>${o}</option>`).join("")}</select></td>
+      <td><input type="text" class="tr-inline" value="${escapeHtml(it.contact)}" onchange="trUpdateField('${it.id}','contact',this.value)"></td>
+      <td style="text-align:center;"><input type="checkbox" ${it.closed?"checked":""} onchange="trUpdateField('${it.id}','closed',this.checked)"></td>
+      <td><div class="tr-actions"><button type="button" class="btn btn-sub" onclick="trOpenModal('edit','${it.id}')">編</button><button type="button" class="btn btn-danger" onclick="trDelete('${it.id}')">刪</button></div></td>
+    </tr>`;
+  }
+  function trRender() {
+    document.getElementById("trHolidayCount").textContent = trGetHolidays().length;
+    const fil=trFiltered(), op=fil.filter(x=>!x.closed), cl=fil.filter(x=>x.closed);
+    document.getElementById("trStatTotal").textContent=fil.length;
+    document.getElementById("trStatDays4").textContent=fil.filter(x=>Number(x.days)===4).length;
+    document.getElementById("trStatDays5").textContent=fil.filter(x=>Number(x.days)>=5).length;
+    document.getElementById("trStatClosedToday").textContent=fil.filter(x=>x.closed&&x.closeDate===trTodayStr()).length;
+    document.getElementById("trOpenCount").textContent=op.length;
+    document.getElementById("trClosedCount").textContent=cl.length;
+    document.getElementById("trOpenBody").innerHTML=op.map(trRowHtml).join("")||`<tr><td colspan="12" style="text-align:center;padding:14px;color:#64748b;">尚無未結案案件</td></tr>`;
+    document.getElementById("trClosedBody").innerHTML=cl.map(trRowHtml).join("")||`<tr><td colspan="12" style="text-align:center;padding:14px;color:#64748b;">尚無已結案案件</td></tr>`;
+    const ci=document.getElementById("trCompareInfo"), dl=document.getElementById("trDisappearedList");
+    if(trCompare.baseDate){ ci.textContent=`前次 ${trCompare.baseDate} vs 本次 ${trCompare.currentDate}，共 ${trCompare.disappeared.length} 筆未再出現`; dl.innerHTML=trCompare.disappeared.map(n=>`<span class="tr-case-chip">${escapeHtml(n)}</span>`).join(""); }
+    trRenderPrintSheet();
+  }
+
+  function trOpenModal(mode, id) {
+    const isEdit=mode==="edit", it=isEdit?trCases.find(x=>x.id===id):null;
+    document.getElementById("trModalTitle").textContent=isEdit?"✍️ 編輯案件":"✍️ 新增案件";
+    document.getElementById("trEditId").value=it?it.id:"";
+    document.getElementById("trMDate").value=it?trNormDate(it.date).replace(/\//g,"-").replace(" ","T"):new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16);
+    document.getElementById("trMCaseNo").value=it?it.caseNo:"";
+    document.getElementById("trMOwner").value=it?it.owner:"";
+    document.getElementById("trMName").value=it?it.name:"";
+    document.getElementById("trMAttr").value=it?it.attr:"預設";
+    document.getElementById("trMDays").value=it?it.manualDays:"";
+    document.getElementById("trMSubject").value=it?it.subject:"";
+    document.getElementById("trMSecond").value=it?it.secondClose:"";
+    document.getElementById("trMProgress").value=it?it.progress:"";
+    document.getElementById("trMContact").value=it?it.contact:"";
+    document.getElementById("trModal").classList.remove("hidden");
+  }
+  function trCloseModal() { document.getElementById("trModal").classList.add("hidden"); }
+  function trSaveModal() {
+    const id=document.getElementById("trEditId").value;
+    const raw=trNormItem({ id:id||undefined, date:document.getElementById("trMDate").value, caseNo:document.getElementById("trMCaseNo").value, owner:document.getElementById("trMOwner").value, name:document.getElementById("trMName").value, attr:document.getElementById("trMAttr").value, manualDays:document.getElementById("trMDays").value, subject:document.getElementById("trMSubject").value, secondClose:document.getElementById("trMSecond").value, progress:document.getElementById("trMProgress").value, contact:document.getElementById("trMContact").value });
+    if(!raw.caseNo&&!raw.subject) return showToast("⚠️ 請至少填寫案號或主旨");
+    const idx=trCases.findIndex(x=>x.id===id);
+    if(idx>=0) trCases[idx]={ ...trCases[idx], ...raw, closed:trCases[idx].closed, closeDate:trCases[idx].closeDate }; else trCases.push(raw);
+    trCases=trSort(trCases); trSave(); trRender(); trCloseModal(); showToast("✅ 已儲存案件");
+  }
+
+  function trExportCsv(closedOnly) {
+    const list=trFiltered().filter(x=>x.closed===closedOnly);
+    if(!list.length) return showToast("⚠️ 無資料可匯出");
+    const esc=v=>`"${String(v??"").replace(/"/g,'""')}"`;
+    const rows=list.map(x=>[x.date,x.caseNo,x.owner,x.name,x.attr,x.subject,x.days,x.secondClose,x.progress,x.contact,x.closed?"是":"",x.closeDate].map(esc).join(","));
+    downloadFile("\uFEFF"+TR_HEADERS.join(",")+"\n"+rows.join("\n"), `${closedOnly?"已結案區":"主表_未結案"}_${trTodayStr()}.csv`, "text/csv;charset=utf-8;");
+    showToast(`📥 已匯出 CSV（${list.length} 筆）`);
+  }
+  function trExportFullBackup() {
+    downloadFile(JSON.stringify({ app:"metro_tracker", date:trTodayStr(), holidays:trGetHolidays(), cases:trCases, drafts:trDrafts }, null, 2), `後送追蹤完整備份_${trTodayStr()}.json`, "application/json;charset=utf-8;");
+    showToast("已匯出完整備份 JSON");
+  }
+  function trTriggerBackupImport() { const i=document.getElementById("trBackupInput"); i.value=""; i.click(); }
+  async function trImportBackupJson(ev) {
+    const f=ev.target.files?.[0]; if(!f) return;
+    try {
+      const p=JSON.parse(await f.text()); if(!Array.isArray(p.cases)) return showToast("⚠️ 格式不符");
+      trPushSafety("匯入備份前"); trCases=trSort(p.cases.map(trNormItem));
+      if(Array.isArray(p.holidays)) localStorage.setItem(TR_KEYS.holidays, JSON.stringify(p.holidays));
+      if(p.drafts) { trDrafts=p.drafts; localStorage.setItem(TR_KEYS.drafts, JSON.stringify(trDrafts)); }
+      trSave(); trRender(); showToast(`✅ 已匯入 ${trCases.length} 筆`);
+    } catch(e){ showToast("讀取失敗"); }
+  }
+
+  function trDraftRows() { const k=trTodayStr(); if(!Array.isArray(trDrafts[k])) trDrafts[k]=[]; return trDrafts[k]; }
+  function trUpdDraft(i, f, v) { const d=trDraftRows(); d[i]={...(d[i]||{}),[f]:v}; localStorage.setItem(TR_KEYS.drafts, JSON.stringify(trDrafts)); }
+  function trClearDailyDrafts() { if(!confirm("清空手動草稿？")) return; delete trDrafts[trTodayStr()]; localStorage.setItem(TR_KEYS.drafts, JSON.stringify(trDrafts)); trRenderPrintSheet(); }
+  function trRenderPrintSheet() {
+    const cl=trSort(trCases.filter(x=>x.closed)), dr=trDraftRows(), max=Math.max(cl.length, dr.length, 15), body=document.getElementById("trPrintBody");
+    let h="";
+    for(let i=0;i<max;i++){
+      const c=cl[i]||{}, d=dr[i]||{};
+      const dt=(c.date||"").slice(5,10), row={ date:d.date??dt, caseNo:d.caseNo??c.caseNo??"", owner:d.owner??c.owner??"", source:d.source??c.attr??"", subject:d.subject??c.subject??"", cs:d.cs??"", ho:d.ho??"", hc:d.hc??"", cc:d.cc??"" };
+      h+=`<tr><td style="text-align:center">${i+1}</td>
+        <td><input class="print-sheet-input" style="text-align:center" value="${escapeHtml(row.date)}" oninput="trUpdDraft(${i},'date',this.value)"></td>
+        <td><input class="print-sheet-input" style="text-align:center" value="${escapeHtml(row.caseNo)}" oninput="trUpdDraft(${i},'caseNo',this.value)"></td>
+        <td><input class="print-sheet-input" style="text-align:center" value="${escapeHtml(row.owner)}" oninput="trUpdDraft(${i},'owner',this.value)"></td>
+        <td><input class="print-sheet-input" style="text-align:center" value="${escapeHtml(row.source)}" oninput="trUpdDraft(${i},'source',this.value)"></td>
+        <td><textarea class="print-sheet-textarea" oninput="trUpdDraft(${i},'subject',this.value)">${escapeHtml(row.subject)}</textarea></td>
+        <td><input class="print-sheet-input" style="text-align:center" value="${escapeHtml(row.cs)}" oninput="trUpdDraft(${i},'cs',this.value)"></td>
+        <td><input class="print-sheet-input" style="text-align:center" value="${escapeHtml(row.ho)}" oninput="trUpdDraft(${i},'ho',this.value)"></td>
+        <td><input class="print-sheet-input" style="text-align:center" value="${escapeHtml(row.hc)}" oninput="trUpdDraft(${i},'hc',this.value)"></td>
+        <td><input class="print-sheet-input" style="text-align:center" value="${escapeHtml(row.cc)}" oninput="trUpdDraft(${i},'cc',this.value)"></td></tr>`;
+    }
+    body.innerHTML=h;
+  }
+  function trCollectPrintRows() {
+    return Array.from(document.querySelectorAll("#trPrintBody tr")).map((tr,i)=>{ const xs=tr.querySelectorAll("input,textarea"); return [i+1,...Array.from(xs).map(x=>x.value.trim())]; });
+  }
+  function trCopyDailyTsv() {
+    const rs=trCollectPrintRows().filter(r=>r.slice(1).some(Boolean)); if(!rs.length) return showToast("無內容可複製");
+    navigator.clipboard.writeText(["項次\t日期\t後送案件\t立案人\t來源\t意見主旨\t客服處理情況\t交接人員\t主辦結案日期\t客服結案日期",...rs.map(r=>r.join("\t"))].join("\n")).then(()=>showToast("已複製 TSV"));
+  }
+  function trPrintDailySheet() {
+    const rs=trCollectPrintRows(), w=window.open("","_blank","width=1200,height=800"); if(!w) return showToast("請允許彈出視窗");
+    w.document.write(`<!DOCTYPE html><html lang="zh-TW"><head><meta charset="UTF-8"><style>@page{size:A4 landscape;margin:10mm;}body{font-family:"Microsoft JhengHei",sans-serif;margin:0;}table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px;}th,td{border:1px solid #333;padding:4px 5px;word-break:break-word;height:30px;}th{background:#eee;text-align:center;}</style></head><body><table><thead><tr><th>項次</th><th>日期</th><th>後送案件</th><th>立案人</th><th>來源</th><th style="width:26%">意見主旨</th><th>客服處理情況</th><th>交接人員</th><th>主辦結案日期</th><th>客服結案日期</th></tr></thead><tbody>${rs.map(r=>`<tr>${r.map(v=>`<td>${escapeHtml(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></body></html>`);
+    w.document.close(); setTimeout(()=>{ w.print(); w.close(); }, 250);
+  }
+
+  function initTrackerUI() {
+    document.getElementById("trAttrFilters").innerHTML = TR_ATTRS.map(a=>`<label class="tr-chip"><input type="checkbox" name="trAttr" value="${a}" onchange="this.parentElement.classList.toggle('selected',this.checked);trRender()">${a}</label>`).join("");
+    document.getElementById("trSecondFilter").innerHTML = `<option value="">全部</option>`+TR_SECONDS.filter(Boolean).map(v=>`<option>${v}</option>`).join("");
+    document.getElementById("trProgressFilter").innerHTML = `<option value="">全部</option>`+TR_PROGRESS.filter(Boolean).map(v=>`<option>${v}</option>`).join("");
+    document.getElementById("trMAttr").innerHTML = TR_ATTRS.map(v=>`<option>${v}</option>`).join("");
+    document.getElementById("trMSecond").innerHTML = TR_SECONDS.map(v=>`<option value="${v}">${v}</option>`).join("");
+    document.getElementById("trMProgress").innerHTML = TR_PROGRESS.map(v=>`<option value="${v}">${v}</option>`).join("");
+    trLoad(); trRender();
+  }
+
+  // ====== 分頁 3：結案與簡訊話術 ======
+  const CLOSING_PHRASES = [
+    { tag:"意見信箱", text:"本案【客服中心】已依主辦單位查證結果，E-mail回覆民眾，結案。" },
+    { tag:"致電回覆", text:"本案【客服中心】已依主辦單位查證結果，致電回覆民眾，結案。" },
+    { tag:"簡訊回覆", text:"本案【客服中心】已依主辦單位查證結果，簡訊回覆民眾，結案。" },
+    { tag:"臉書私訊", text:"本案【客服中心】已依主辦單位查證結果，臉書私訊回覆民眾，結案。" },
+    { tag:"交通局陳情", text:"本案【客服中心】已依主辦單位查證結果，回覆予交通局，結案。" },
+    { tag:"不需回覆", text:"本案【客服中心】已有主辦單位查證結果，不需回覆民眾，結案。" },
+    { tag:"受傷理賠公文", text:"本案【客服中心】已依主辦單位查證結果，開立公文，待公文呈核完成後聯繫旅客，先行結案。" }
+  ];
+  const SMS_PHRASES = [
+    { tag:"車站領取退費簡訊", text:"您好，有關您加值失敗乙案，經查屬實，*XX/XX起*可持票卡及身份證件至R15生態園區站(服務時間:07:00~22:00)領取100元退費，另因您於加值過程中移開票卡導致加值失敗，建請日後於設備加值未完成前，請勿移動票卡，謝謝。高雄捷運公司敬覆" },
+    { tag:"匯款退費簡訊 (1/2)", text:"您好，有關您加值失敗乙案，經查屬實，煩請將您的匯款帳戶封面(下方墊張白紙，並在空白處簽名及身分證字號)E-mail至以下2個信箱:1. krtc7938888@krtco.com.tw 2. krtc7938888@yahoo.com.tw ，主旨:ATIM加值失敗序號XX之匯款資料。(1/2)" },
+    { tag:"匯款退費簡訊 (2/2)", text:"並請在Mail後進線客服中心07-7938888(服務時間:07:00-23:00)告知客服人員以利匯款退費XX元予您，謝謝。高雄捷運公司敬覆(2/2)" }
+  ];
+
+  // ====== 分頁 4：公文產生器 ======
+  function onDocTypeChange() { const t=document.getElementById("docType").value, d=document.getElementById("docDate"); d.value = t==="email"?"115.12.19":(t==="form"?"115.12.16":"2026.12.17"); generateOfficialDoc(); }
   function generateOfficialDoc() {
-    const t = document.getElementById("docType").value;
-    const d = document.getElementById("docDate").value.trim() || (t === "1999" ? "2026.12.17" : (t === "form" ? "115.12.16" : "115.12.19"));
-    const cat = document.getElementById("docCategory").value, s = document.getElementById("docSubject").value.trim();
-    const f = document.getElementById("docForwardNo").value.trim() || "無", c = document.getElementById("docContent").value, r = document.getElementById("docReplyBody").value;
-    let label = t === "form" ? "車站旅客意見表反映事項" : (t === "1999" ? "市府1999人民陳情案件" : "官網旅客意見信箱反映事項");
+    const t=document.getElementById("docType").value, d=document.getElementById("docDate").value.trim()||(t==="1999"?"2026.12.17":(t==="form"?"115.12.16":"115.12.19"));
+    const cat=document.getElementById("docCategory").value, s=document.getElementById("docSubject").value.trim(), f=document.getElementById("docForwardNo").value.trim()||"無";
+    const c=document.getElementById("docContent").value, r=document.getElementById("docReplyBody").value;
+    const label = t==="form"?"車站旅客意見表反映事項":(t==="1999"?"市府1999人民陳情案件":"官網旅客意見信箱反映事項");
     const titleStr = `${d}${label} (${cat}${s})`;
     document.getElementById("outDocTitle").value = titleStr;
     document.getElementById("outDocHtml").value = `<div style="font-family:'標楷體',sans-serif;"><p><b>主旨：</b>${titleStr}</p><p><b>內容：</b>${escapeHtml(c).replace(/\n/g,"<br/>")}</p><p><b>後送案編：</b>${escapeHtml(f)}</p><p><b>回覆內容：</b>${escapeHtml(r).replace(/\n/g,"<br/>")}</p></div>`;
     document.getElementById("outFullReply").value = `您好：\n\n首先感謝您於百忙之中來信予以指教，對於您來信內容，回覆如下：\n\n一、${r}\n\n二、因民眾來信非常踴躍，導致信箱回覆系統忙碌，無法及時回覆各位旅客之來信，為避免造成您之久候，若您尚有其他急需回覆之相關疑問或建議，歡迎您可於服務時間內來電本公司客服話務中心洽詢(07-7938888，服務時間:07:00~23:00)，將有專業、親切之客服人員專人為您提供完整、詳細之服務及解答，謝謝。\n\n三、本公司將以期能提供所有旅客更為安全、可靠、便捷、舒適之大眾運輸服務為目標，再次感謝您對高雄捷運之支持與鼓勵，祝您一切順心愉快。\n\n高雄捷運公司 敬覆\n(本公司之回覆信件帳號為系統自動設定，請勿回信予該帳號，謝謝)`;
   }
 
-  function getSopState() { try { return JSON.parse(localStorage.getItem(SOP_KEY) || "{}"); } catch(e){ return {}; } }
-  function toggleSop(key, checked) { const st = getSopState(); st[key] = checked; localStorage.setItem(SOP_KEY, JSON.stringify(st)); }
-  function resetSopChecks() { if(!confirm("確定重置今日所有檢核勾選？")) return; localStorage.removeItem(SOP_KEY); renderPhrasesAndSop(); showToast("已重置勾選狀態"); }
-
+  // ====== 分頁 5：班別作業 SOP ＋ 待辦/追蹤清單 ＋ 近期佈達/MEMO ======
+  const SOP_MORNING = ["早上到班整理小白板","07:00 統計前日話務進線量（CB202）回報群組","08:00 開啟總機（17:00 關閉總機）","08:00 後（假日09:00後）發送退費簡訊","09:30-10:00 統整早10未結案案件，並於第4、5天上午寄送後送跟催信","15:30-16:00 印出二線結案單轉交"];
+  const SOP_AFTERNOON = ["17:00 後登打當日總機報表並擦除小白板","18:00 前確認 CCMAIL 新進陳情信","18:00 後確認認同卡與 AVM 退費表","20:00 登打 R16 旅諮與蜜柑店業績總表","22:50 彙整後送案件分析表寄主管"];
+  const SOP_OTHER = ["15:00 左右簽收車站手寫意見表（核對訖點M3與封籤、蓋章押日期、分類建檔）","意見信箱：處理中/英文版來信並呈核公文","臉書小編：回覆私訊留言"];
+  function getSopState() { try { return JSON.parse(localStorage.getItem(SOP_KEY)||"{}"); } catch(e){ return {}; } }
+  function toggleSop(k, c) { const st=getSopState(); st[k]=c; localStorage.setItem(SOP_KEY, JSON.stringify(st)); }
+  function resetSopChecks() { if(!confirm("重置今日勾選？")) return; localStorage.removeItem(SOP_KEY); renderPhrasesAndSop(); }
   function renderPhrasesAndSop() {
     document.getElementById("closingPhrasesList").innerHTML = CLOSING_PHRASES.map(p=>`<div class="phrase-item"><div><span class="phrase-tag">${p.tag}</span><div>${p.text}</div></div><button type="button" class="btn btn-outline" onclick="copyText('${p.text}')">複製</button></div>`).join("");
     document.getElementById("smsPhrasesList").innerHTML = SMS_PHRASES.map(p=>`<div class="phrase-item"><div><span class="phrase-tag">${p.tag}</span><div>${p.text}</div></div><button type="button" class="btn btn-sub" onclick="copyText('${p.text}')">複製</button></div>`).join("");
-    const st = getSopState();
-    const mk = (arr, prefix) => arr.map((t, i) => {
-      const k = `${prefix}_${i}`, ck = !!st[k];
-      return `<label class="sop-item ${ck?"checked":""}"><input type="checkbox" ${ck?"checked":""} onchange="this.parentElement.classList.toggle('checked',this.checked); toggleSop('${k}',this.checked)"><span>${t}</span></label>`;
-    }).join("");
-    document.getElementById("sopMorningList").innerHTML = mk(SOP_MORNING, "m");
-    document.getElementById("sopAfternoonList").innerHTML = mk(SOP_AFTERNOON, "a");
-    document.getElementById("sopOtherList").innerHTML = mk(SOP_OTHER, "o");
+    const st=getSopState(), mk=(arr,pf)=>arr.map((t,i)=>{ const k=`${pf}_${i}`, ck=!!st[k]; return `<label class="sop-item ${ck?"checked":""}"><input type="checkbox" ${ck?"checked":""} onchange="this.parentElement.classList.toggle('checked',this.checked);toggleSop('${k}',this.checked)"><span>${t}</span></label>`; }).join("");
+    document.getElementById("sopMorningList").innerHTML=mk(SOP_MORNING,"m");
+    document.getElementById("sopAfternoonList").innerHTML=mk(SOP_AFTERNOON,"a");
+    document.getElementById("sopOtherList").innerHTML=mk(SOP_OTHER,"o");
   }
 
-  loadSavedAvatar();
-  updateClock(); setInterval(updateClock, 1000);
+  // 待辦 / 追蹤清單
+  function getTodos() { try { const a=JSON.parse(localStorage.getItem(TODO_KEY)); return Array.isArray(a)?a:[]; } catch(e){ return []; } }
+  function saveTodos(list) { localStorage.setItem(TODO_KEY, JSON.stringify(list)); renderTodos(); }
+  function addTodo() {
+    const inp = document.getElementById("todoInput"), text = inp.value.trim();
+    if (!text) return showToast("⚠️ 請輸入待辦內容");
+    const list = getTodos();
+    list.unshift({ id: Date.now(), text, done: false });
+    saveTodos(list); inp.value = "";
+  }
+  function toggleTodo(id) {
+    const list = getTodos(), t = list.find(x => x.id === id);
+    if (t) { t.done = !t.done; saveTodos(list); }
+  }
+  function deleteTodo(id) {
+    saveTodos(getTodos().filter(x => x.id !== id));
+  }
+  function clearDoneTodos() {
+    const list = getTodos(), left = list.filter(x => !x.done);
+    if (left.length === list.length) return showToast("目前沒有已完成的待辦事項");
+    saveTodos(left); showToast("已清除已完成項目");
+  }
+  function renderTodos() {
+    const list = getTodos();
+    document.getElementById("todoList").innerHTML = list.map(t => `
+      <li class="todo-item ${t.done ? "done" : ""}">
+        <label><input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleTodo(${t.id})"><span>${escapeHtml(t.text)}</span></label>
+        <button type="button" class="btn btn-danger" style="padding:3px 8px; font-size:12px;" onclick="deleteTodo(${t.id})">刪</button>
+      </li>`).join("") || `<li class="tip-box" style="text-align:center;">尚無待辦或追蹤事項</li>`;
+  }
+
+  // 近期佈達 / MEMO
+  function loadMemo() {
+    try { document.getElementById("memoArea").value = localStorage.getItem(MEMO_KEY) || ""; } catch (e) {}
+  }
+  function saveMemo() {
+    try { localStorage.setItem(MEMO_KEY, document.getElementById("memoArea").value); } catch (e) {}
+  }
+  function clearMemo() {
+    if (!document.getElementById("memoArea").value.trim()) return;
+    if (!confirm("確定清空近期佈達 / MEMO 內容？")) return;
+    document.getElementById("memoArea").value = ""; saveMemo(); showToast("已清空 MEMO");
+  }
+
+  loadSavedAvatar(); updateClock(); setInterval(updateClock, 1000);
   setShift(shiftCfg.s, shiftCfg.e, shiftCfg.id); setInterval(updCountdown, 1000);
   updateTemplate(); updateStats(); renderRecords(); generateOfficialDoc(); renderPhrasesAndSop();
+  initTrackerUI(); renderTodos(); loadMemo();
 </script>
 <!-- 程式碼完整結尾標記 -->
 </body>
